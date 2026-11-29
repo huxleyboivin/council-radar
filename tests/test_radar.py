@@ -576,3 +576,57 @@ def test_haf_guide_lists_sourced_agenda_items(tmp_path):
     assert "Free%20trial%20issue%20-%20Housing" in html and "FAQPage" in html
     for *_, key in guides.HAF_ITEMS:
         assert guides.S[key][1].startswith("https://") and guides.S[key][1] in html.replace("&amp;", "&")
+
+
+# --- homepage edition switch (web designer, 2026-11-29) ---
+
+def test_homepage_has_two_edition_front_door():
+    from radar import config
+    page = (config.ROOT / "site" / "index.html").read_text()
+    assert page.count(config.ANALYTICS_TAG) == 1
+    assert page.count("<h1") == 1
+    assert 'class="edpick"' in page
+    assert 'data-edpick="energy"' in page and 'data-edpick="housing"' in page
+    assert page.count('data-edpick="housing"') == 2                 # hero switch and pricing card
+    # both headlines are in the HTML; CSS shows one, chosen in <head> before paint
+    assert "Where does your council stand on energy projects?" in page and "What is your council deciding on new housing?" in page
+    assert 'setAttribute("data-edition",e)' in page
+    # energy Stripe links unchanged; housing links reused with their existing tag
+    for link in ("eVqaEZ3ZGbwjc1Qdm38Vi00", "4gM8wRfIo9ob4zobdV8Vi01"):
+        assert f"https://buy.stripe.com/{link}" in page
+    assert "https://buy.stripe.com/eVqeVfcwceIv5Ds4Px8Vi02?client_reference_id=housing" in page
+    assert "https://buy.stripe.com/4gM00l67O6bZ5DschZ8Vi03?client_reference_id=housing" in page
+    assert "billing.stripe.com/p/login/eVqaEZ3ZGbwjc1Qdm38Vi00" in page
+    assert "230 Regina Street North, Waterloo, ON" in page
+    assert '"edition_select"' in page and 'href="housing.html"' in page
+    assert "<!--HOUSINGDATA-->" in page and "<!--/HOUSINGDATA-->" in page
+
+
+def test_housing_home_data_is_injected_into_homepage(tmp_path):
+    import importlib.util
+    from radar import config
+    spec = importlib.util.spec_from_file_location("bh", config.ROOT / "samples" / "build_housing_html.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    data = {"built": "2026-11-29", "days": 30, "meetings": 4, "councils": 2, "read": 150, "rows": [
+        {"n": "City of Barrie", "r": 1, "k": 1, "h": [["2026-11-25", "General Committee"]]},
+        {"n": "City of Markham", "r": 1, "k": 3, "h": [["2026-12-08", "Committee of the Whole </script>"]]},
+        {"n": "Town of Quiet", "r": 1}]}
+    projects = mod.largest_projects((config.ROOT / "samples" / "housing-sample.md").read_text())
+    home = mod.home_data(data, projects, "November 23, 2026")
+    assert [r["n"] for r in home["rows"]] == ["City of Markham", "City of Barrie"]   # busiest first, quiet councils left out
+    assert home["projects"] and home["projects"][0]["units"] and home["projects"][0]["url"].startswith("http")
+    idx = tmp_path / "index.html"
+    idx.write_text("<p>a</p><!--HOUSINGDATA--><!--/HOUSINGDATA--><p>b</p>")
+    assert mod.inject_home(home, idx)
+    assert mod.inject_home(home, idx)                                               # idempotent: replaces, not appends
+    out = idx.read_text()
+    assert out.count('id="housing-home"') == 1 and "</script>\"" not in out and "<\\/script>" in out
+    blob = out.split('id="housing-home">', 1)[1].split("</script>", 1)[0]
+    assert json.loads(blob)["meetings"] == 4
+
+
+def test_plan_has_housing_layer():
+    from radar import config
+    js = (config.ROOT / "site" / "plan.js").read_text()
+    assert 'opts.layer === "housing"' in js and "PLAN OF HOUSING ACTIVITY" in js and "PLAN OF ENERGY DECISIONS" in js

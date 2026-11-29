@@ -50,3 +50,54 @@ trial more often. The edition picker should also capture housing developers who 
 - A housing share card (og image) with the notice sign, for LinkedIn posts aimed at planners and land-use lawyers.
 - Per-council housing lines on council pages ("N meetings with housing items in the last 30 days").
 - Link the OLT guide from housing.html, and the next housing guides (Bill 17/185, development charges, HAF) when written.
+
+## 2026-11-29: The homepage becomes a two-edition front door
+
+**What changed**
+- `site/index.html` opens with an **edition switch** above the headline: *Energy projects* (solar, wind, storage and gas)
+  or *Land development & housing* (rezonings, OPAs, subdivisions). Housing used to be one line under the fold of a page
+  that asked "Where does your council stand on energy projects?". Choosing Housing retunes the whole page in place:
+  - **Headline and lede**: "What is your council deciding on new housing?" Both versions are in the HTML; a tiny script in
+    `<head>` sets `<html data-edition>` before paint (from `?edition=housing`, `#housing`, or the visitor's last choice in
+    localStorage), and CSS shows one, so there is no flash or layout shift. Without JavaScript the page is the energy page
+    as before and the switch is hidden.
+  - **The survey plan redraws as a plan of subdivision** (`site/plan.js`, new `layer: "housing"`): the 10 councils with
+    the most meetings carrying housing items in the last 30 days, each parcel cut into building lots along a new street,
+    with a real count ("Markham, 7 meetings"), two shades split between the busiest and quietest shown, and a title block
+    "PLAN OF HOUSING ACTIVITY, updated <build date>". The radar sweep replays once on the switch (reduced motion skips it).
+  - **The council lookup card** shows housing counts (meetings with housing items, the three most recent meeting names and
+    dates, next meetings with agenda links) and a locked line for what's in the email. Never the item content.
+  - **Try chips** become the four busiest housing councils we read; the combobox shows "N housing meetings".
+  - **CTAs**: the watchlist's "Start free with these councils" opens the Start panel in Housing; "Subscribe" and both
+    pricing buttons switch to the existing housing Stripe links with their existing `client_reference_id=housing` tag.
+    Back on Energy, the energy links and their `w_`/`p_` watchlist tags are restored exactly as before.
+  - **Below the fold**: the LT2 clock hides; the "why", "who" and "how it works" copy switch to planning language; the
+    example email shows the housing sample's three largest real proposals (Markham 987, Mississauga 144, Barrie 125
+    homes), labelled as from the sample; the by-hand calculator's wording follows the edition.
+  - **Pricing**: the two edition cards are now a picker ("Price this edition" / "Your edition") and a line says which
+    edition the plans are for. Prices unchanged.
+- `samples/build_housing_html.py`: `home_data()` + `inject_home()` write the housing counts and sample projects between
+  `<!--HOUSINGDATA-->` markers in index.html each time housing.html is built (every deploy via `radar tracker`).
+- New GA4 event `edition_select` (params `edition`, `location` = hero / pricing). Existing `generate_lead`, `trial_request`
+  and click tracking unchanged; still one GTM-WGW5NBGR snippet.
+
+**Hypothesis.** Most new outreach from Nov 25 to 27 went to housing prospects (7 of 10 initial emails) (planners, land-use lawyers, builders), and
+any of them who type the domain or find us through a housing guide land on a page about energy support resolutions.
+They had to spot one line of small print to learn there's a housing edition. A switch in the first screen that says
+"this is for you too", followed by a plan of their own councils' housing activity, should raise housing trial requests
+and Stripe clicks from the homepage, without costing energy visitors anything (Energy stays the default).
+
+**Files.** site/index.html, site/plan.js, samples/build_housing_html.py, site/housing.html (rebuilt), tests/test_radar.py.
+
+**How to measure (GA4).**
+- `edition_select` events: share of homepage sessions that pick Housing, and from where (hero vs pricing).
+- `trial_request` with `edition=housing` and `generate_lead` (method subscribe) on page index.html, week over week from
+  Nov 29. Before this, housing leads could only start on housing.html.
+- Stripe: housing-product sessions (`client_reference_id=housing`) whose referrer is the homepage.
+- Landing page `index.html?edition=housing` (shareable link for housing posts and replies).
+
+**Next to try.**
+- Use `index.html?edition=housing` (or `#housing`) as the link in housing replies and Bluesky/LinkedIn posts.
+- Housing share card (og image) for `?edition=housing`, drawn from the plan of subdivision.
+- Housing lines on council pages ("N meetings with housing items in the last 30 days") so council-page visitors see both.
+- A free housing calendar flag (meetings with housing items get a mark, as ⚡ does for energy).

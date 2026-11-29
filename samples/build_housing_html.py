@@ -11,6 +11,11 @@ Since 2026-11-25 (web designer) the page opens with a housing front door:
 - the Start panel opened in the Housing edition (site/start.js), so trial requests and "skip the trial" checkouts
   go to the housing product.
 `radar tracker` rebuilds this page on every deploy, so the counts stay current.
+
+Since 2026-11-29 (web designer) `build()` also feeds the homepage's Housing edition: `home_data()` writes the councils
+with housing meetings (counts, meeting names and dates only) and the sample's largest projects between the
+<!--HOUSINGDATA--> markers in site/index.html, where the hero's edition switch redraws the survey plan, the council
+card and the example email for housing.
 """
 import html
 import json
@@ -352,7 +357,34 @@ def build(today: date | None = None) -> Path:
     page = (head + "<body>" + hero(projects, data, secs, week) + "<main>\n" + body + "\n" + cta + tail)
     out = ROOT / "site" / "housing.html"
     out.write_text(page)
+    inject_home(home_data(data, projects, week))
     return out
+
+
+# ---------------- homepage Housing edition ----------------
+
+def home_data(data: dict, projects: list[dict], week: str) -> dict:
+    """What the homepage needs for its Housing edition: only councils with housing meetings, busiest first."""
+    rows = sorted((r for r in data["rows"] if r.get("k")), key=lambda r: (-r["k"], r["n"]))
+    return {"built": data["built"], "days": data["days"], "meetings": data["meetings"], "councils": data["councils"],
+            "week": week, "rows": [{"n": r["n"], "k": r["k"], "h": r.get("h", [])} for r in rows],
+            "projects": [{k: p[k] for k in ("council", "short", "units", "what", "apps", "body", "when", "url", "src")}
+                         for p in projects[:3]]}
+
+
+def inject_home(home: dict, index: Path | None = None) -> bool:
+    index = index or ROOT / "site" / "index.html"
+    if not index.exists():
+        return False
+    s = index.read_text()
+    if "<!--HOUSINGDATA-->" not in s:
+        return False
+    blob = json.dumps(home, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    s = re.sub(r"<!--HOUSINGDATA-->.*?<!--/HOUSINGDATA-->",
+               lambda _: f'<!--HOUSINGDATA--><script type="application/json" id="housing-home">{blob}</script><!--/HOUSINGDATA-->',
+               s, flags=re.S)
+    index.write_text(s)
+    return True
 
 
 if __name__ == "__main__":
