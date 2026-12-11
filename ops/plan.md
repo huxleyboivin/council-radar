@@ -99,3 +99,15 @@ Full plan with research and sources: the "Council Radar: first customer to $100k
   (pre-RFP signals for firms that sell to municipalities), started as a collect-only beta.
 - **The bottleneck is founder time on calls and LinkedIn, not more agents.** Target by Dec 18: 6 follow-ups sent,
   1 call with Blakes, 25 LinkedIn notes, 2 reports delivered.
+
+## Decision, Dec 10, 2026: Council Radar gets the next 30 days (to Jan 9, 2027)
+Huxley delegated the call. Council Radar, because: the product already runs (150 councils daily, site, Stripe live);
+it has the only warm reply (Blakes) and 9 named decision-makers contacted; the new-councils / LT2 Window 2 timing
+is now; and its buyers pay $500 to $1,000+/month for comparable tools. AI Visibility Fix has sent nothing, still
+lacks its domain, inbox and setup (its Dec 9 report), and sells into a crowded agency market. Its scheduled tasks are
+already off; its Drive workspace is left untouched so it can restart later. Review on Jan 9 against the 30-day
+targets: 10 new-council reports delivered, 5 calls, 2 paid.
+
+LinkedIn: Huxley's free account allows only 3 personalized invitations a month, with notes of up to 200 characters.
+December's 3 are used (Neoen, Dentons, Six Nations Group). For more, send invitations without notes, message
+existing connections, or upgrade to Premium (a spending decision for Huxley).
