@@ -81,3 +81,21 @@ Paying subscribers · MRR · trial readers · calls booked · named contacts sen
 ## Update, Nov 27, 2026
 - **Third housing SEO guide live:** the Housing Accelerator Fund on council agendas (`/guides/housing-accelerator-fund-council-agendas/`, `haf_at_council` in radar/guides.py), targeting "housing accelerator fund" (590/mo). Built from 6 agenda items at Markham, Mississauga, Kitchener, London and Tweed, Nov 3 to Dec 1. Still to write: Bill 17/185/23.
 - **Enterprise pipeline:** two more land-use law groups routed for the $990 pilot (WeirFoulds, Goodmans), so template E now covers Blakes, Miller Thomson and these two. Pipeline: 22 named contacts, 6 routed, 7 emailed; 0 replies beyond Blakes. Bluesky still waits on Huxley's email confirmation click.
+
+## Reset, Dec 10, 2026 (Huxley's chat: "start a project to get the first customer, then $100k/month")
+Full plan with research and sources: the "Council Radar: first customer to $100k/month" doc in Huxley's artifacts.
+- **What went wrong (Nov 16 to Dec 10):** 51 cold sends, 1 reply (thanks only), 0 trials, 0 calls. Most early sends
+  went to role inboxes. Every Council Radar agent has been off since Nov 30 (focus moved to AI Visibility Fix), so no
+  Monday issue has gone out since Nov 23 while the collector kept saving excerpts (54 energy, 253 housing documents
+  since Nov 16, unread). Neither business has a sale.
+- **Market check:** comparable monitoring tools charge far more than $59: Gnowit Municipal Live $500/month
+  (700 Canadian municipalities, sold to GR firms), Hamlet team plans from about $1,000/month (US), Civic IQ
+  $3,588 to $10,788/year at its starter and growth tiers (pre-RFP signals for vendors). NRU, the newsletter benchmark,
+  is $409/year. Council Radar is priced like a newsletter but its best buyers buy monitoring.
+- **New lead offer:** free one-page "new council report" for up to five named councils (ops/new_council_report.md).
+  Six follow-up drafts in Gmail, one per named contact, waiting for Huxley to send.
+- **Proposed (Huxley decides):** a pricing ladder with a $149 Watch, $499 Team and $990+ pilot tier; a one-time
+  "LT2 Window 2 council readiness pack" for 5 councils; a third edition, Ontario Municipal Opportunities
+  (pre-RFP signals for firms that sell to municipalities), started as a collect-only beta.
+- **The bottleneck is founder time on calls and LinkedIn, not more agents.** Target by Dec 18: 6 follow-ups sent,
+  1 call with Blakes, 25 LinkedIn notes, 2 reports delivered.
