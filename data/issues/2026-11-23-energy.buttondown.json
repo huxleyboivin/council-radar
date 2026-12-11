@@ -1,0 +1,18 @@
+{
+ "mode": "draft",
+ "results": [
+  {
+   "tag": "active",
+   "skipped": "tag does not exist yet"
+  },
+  {
+   "tag": "trial-1",
+   "skipped": "tag does not exist yet"
+  },
+  {
+   "tag": "trial-2",
+   "skipped": "tag does not exist yet"
+  }
+ ],
+ "trial_changes": 0
+}
