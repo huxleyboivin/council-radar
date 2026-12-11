@@ -20,7 +20,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Deliver this week's issue through Buttondown
         env:
-          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY || secrets.BUTTONDOWN_API_KEY_HUXLEY }}
           RADAR_DELIVERY_MODE: ${{ vars.RADAR_DELIVERY_MODE || 'draft' }}
         run: |
           if [ -z "$BUTTONDOWN_API_KEY" ]; then echo "BUTTONDOWN_API_KEY not set; nothing to do"; exit 0; fi

@@ -19,7 +19,7 @@ plain links, adds its own unsubscribe, and keeps subscriber data out of this pub
 - Fixed: `radar digest --deliver` no longer marks findings sent when it only created a draft.
 
 ## Switch-over checklist (weekly business review owns this once the secret exists)
-1. Huxley: free Buttondown account, API key added as the `BUTTONDOWN_API_KEY` Actions secret. (Reserved: account creation.)
+1. DONE 2026-12-11: Buttondown account created; API key saved as the Actions secret `BUTTONDOWN_API_KEY_HUXLEY` (weekly.yml reads either name).
 2. In Buttondown, create tags `active`, `trial-1`, `trial-2`, `trial-ended` (tags need the Basic plan or
    higher per Buttondown's docs; if the free plan lacks tags, that's a spending decision for Huxley).
 3. Import current active and trial readers from the subscriber sheet with their tag (Buttondown import, or
