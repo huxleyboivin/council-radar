@@ -644,3 +644,7 @@ def test_plan_has_housing_layer():
     from radar import config
     js = (config.ROOT / "site" / "plan.js").read_text()
     assert 'opts.layer === "housing"' in js and "PLAN OF HOUSING ACTIVITY" in js and "PLAN OF ENERGY DECISIONS" in js
+
+
+def test_not_ontario_slugs_are_never_loaded():
+    assert "perry" not in {m["slug"] for m in cli.load_municipalities()}

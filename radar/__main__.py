@@ -20,13 +20,17 @@ import yaml
 from . import tracker, analyze, config, deliver, digest, escribe, prefilter, store
 
 
+# eScribe slugs that match an Ontario name but belong to a council elsewhere (found by reading their agendas)
+NOT_ONTARIO = {"perry"}  # pub-perry is Perry, Georgia (O.C.G.A., Houston County), not the Township of Perry
+
+
 def load_municipalities() -> list[dict]:
     munis = yaml.safe_load((config.ROOT / "municipalities.yaml").read_text()) or []
     extra = config.DATA_DIR / "discovered.yaml"
     if extra.exists():
         known = {m["slug"] for m in munis}
         munis += [m for m in (yaml.safe_load(extra.read_text()) or []) if m["slug"] not in known]
-    return munis
+    return [m for m in munis if m["slug"] not in NOT_ONTARIO]
 
 
 def excerpt_dir() -> Path:
@@ -242,7 +246,7 @@ def slug_candidates(line: str) -> list[str]:
 def cmd_discover(args) -> int:
     names_file = config.DATA_DIR / "ontario_municipalities.txt"
     names = [l.strip() for l in names_file.read_text().splitlines() if l.strip() and not l.startswith("#")]
-    known = {m["slug"] for m in load_municipalities()}
+    known = {m["slug"] for m in load_municipalities()} | NOT_ONTARIO
     fetcher = escribe.Fetcher(delay=0.5)
     found = []
     for name in names:

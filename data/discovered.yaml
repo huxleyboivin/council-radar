@@ -265,9 +265,6 @@
 - name: City of Owen Sound
   platform: escribe
   slug: owensound
-- name: Township of Perry
-  platform: escribe
-  slug: perry
 - name: Township of Perth East
   platform: escribe
   slug: pertheast
