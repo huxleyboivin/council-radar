@@ -648,3 +648,23 @@ def test_plan_has_housing_layer():
 
 def test_not_ontario_slugs_are_never_loaded():
     assert "perry" not in {m["slug"] for m in cli.load_municipalities()}
+
+
+def test_cancelled_meetings_are_tagged_and_dropped():
+    def cal(title):
+        return {"d": [{"ID": "261026ba-9b94-4596-ad2a-9a044f26cf5c", "MeetingName": "Committee Meeting",
+                       "StartDate": "2026/12/15 18:30:00", "MeetingDocumentLink": [
+                           {"Type": "Agenda", "Title": title, "Url": "FileStream.ashx?DocumentId=40032"}]}]}
+    # North Bay, Dec 15 2026: the calendar entry's only document is a "Notice of Cancellation".
+    assert escribe.parse_calendar_json(cal("Notice of Cancellation"), "northbay")[0].name == "Committee Meeting (Cancelled)"
+    # Ottawa's naming for the same thing.
+    ott = cal("Cancellation English - Audit 10 Nov 2026 (AODA) ")
+    ott["d"][0]["MeetingDocumentLink"][0]["Type"] = "AdditionalDocuments"
+    assert escribe.parse_calendar_json(ott, "ottawa")[0].name.endswith("(Cancelled)")
+    # Report titles that merely mention a cancellation leave the meeting alone.
+    for t in ("Agenda", "Tax Cancellation Report s. 357", "Report on cancellation of the 2027 budget meeting"):
+        assert escribe.parse_calendar_json(cal(t), "x")[0].name == "Committee Meeting"
+    from radar import tracker
+    assert tracker._meeting_rank("Committee Meeting (Cancelled)") == 2
+    assert tracker._meeting_rank("CANCELLED - Regular Council") == 2
+    assert tracker._meeting_rank("Regular Council") == 0

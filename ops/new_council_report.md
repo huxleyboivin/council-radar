@@ -20,8 +20,10 @@ These are each person's one permitted follow-up. Log them in outreach/log.csv (s
 1. For each named council: `python tools/outreach_check.py --coverage "<council>"`. If we don't read it
    (CiviCweb), say so and offer concierge coverage (ops/concierge.md); read its public agendas by hand only
    if Huxley agrees.
-2. Pull every excerpt for that council since 2026-11-15 from data/excerpts/ (feed energy or housing).
-   Open each source document link and read the item itself before writing about it.
+2. Draft it: `python tools/council_report.py "<council>" [--feed energy|housing]` prints every saved excerpt
+   for that council since 2026-11-15 (centred on the matching item, with the source link) and the next 3
+   meetings, skipping cancelled ones. Open each source document link and read the item itself before
+   writing its status; the draft leaves "Status: TODO" for exactly that.
 3. One page per council: council name; items since Nov 15 (date, meeting, item title, status in the
    document's own words: received / on agenda / recommended / decided, source link); any energy-siting
    protocol, CBA or support-resolution policy on file; next 3 council and planning meetings (site/cal/<slug>.ics).

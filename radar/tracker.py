@@ -160,10 +160,13 @@ _MEETING_UNLIKELY = re.compile(r"advisory|accessib|library|\bbia\b|police|o\.?p\
                               r"youth|senior|arts|health|board of management|orientation|closed", re.I)
 
 
+_CANCELLED = re.compile(r"\bcancell?ed\b", re.I)
+
+
 def _meeting_rank(name: str) -> int:
     """0 = where energy items usually come up, 2 = rarely."""
     name = name or ""
-    if _MEETING_UNLIKELY.search(name):
+    if _MEETING_UNLIKELY.search(name) or _CANCELLED.search(name):
         return 2
     return 0 if _MEETING_LIKELY.search(name) else 1
 
@@ -257,7 +260,7 @@ def council_index(public: list[dict], today: date | None = None) -> dict:
                     "SELECT meeting_id, municipality, name, start, url FROM meetings WHERE start >= ? ORDER BY start, name",
                     (today.isoformat(),)):
                 k = (muni, start, re.sub(r"\W|of|meeting", "", (name or "").lower()))
-                if k in seen_meetings:
+                if k in seen_meetings or _CANCELLED.search(name or ""):
                     continue
                 seen_meetings.add(k)
                 upcoming.setdefault(muni, []).append((_meeting_rank(name), start, name, url))

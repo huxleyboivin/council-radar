@@ -111,3 +111,9 @@ targets: 10 new-council reports delivered, 5 calls, 2 paid.
 LinkedIn: Huxley's free account allows only 3 personalized invitations a month, with notes of up to 200 characters.
 December's 3 are used (Neoen, Dentons, Six Nations Group). For more, send invitations without notes, message
 existing connections, or upgrade to Premium (a spending decision for Huxley).
+
+## Update, Dec 14, 2026
+- **First housing issue rendered** (73 items, 39 municipalities) plus energy (9 items); both went out as previews only, because the subscriber sheet has no subscribers or trial readers yet. Four days to the Dec 18 milestone: 0 paying, 0 trials, 0 calls, and no replies yet to the six Dec 10 follow-ups.
+- **New-council report is now one command** (`tools/council_report.py`), so a reply naming councils gets its report the same morning.
+- Still off since Nov 30: LT2 watch, social, link building, web designer and browser desk. Browser-desk rows (address checks, Bluesky) wait until Huxley turns it back on.
+

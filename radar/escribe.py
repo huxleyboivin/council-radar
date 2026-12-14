@@ -22,6 +22,12 @@ from . import config
 
 DOC_ID_RE = re.compile(r"filestream\.ashx\?documentid=(\d+)", re.I)
 MEETING_ID_RE = re.compile(r"meeting\.aspx\?id=([0-9a-f\-]{36})", re.I)
+# A calendar entry whose only document is a "Notice of Cancellation" (North Bay) or an
+# "AdditionalDocuments Cancellation ..." PDF (Ottawa) is a cancelled meeting. Report titles such as
+# "Tax cancellation (s. 357)" must not match, so the word has to lead the title or follow "notice of".
+CANCEL_DOC_RE = re.compile(r"notice of cancel|meeting\s+(?:is\s+|has been\s+)?cancell?ed|"
+                           r"^\W*(?:additionaldocuments\s+)?cancell?(?:ed|ation)\b", re.I)
+CANCELLED_NAME_RE = re.compile(r"\bcancell?ed\b", re.I)
 DATE_FORMATS = ("%Y/%m/%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y/%m/%d", "%Y-%m-%d",
                 "%B %d, %Y", "%b %d, %Y", "%A, %B %d, %Y")
 
@@ -145,9 +151,12 @@ def parse_calendar_json(payload, slug: str) -> list[Meeting]:
             elif MEETING_ID_RE.search(durl):
                 kind = str(_first(d, "Type", default="Agenda")) or "Agenda"
                 pages.append((kind, urljoin(base + "/", durl)))
+        name = str(_first(it, "MeetingName", "Name", "Title", "name", default="Meeting"))
+        if not CANCELLED_NAME_RE.search(name) and any(CANCEL_DOC_RE.search(d.title) for d in docs):
+            name += " (Cancelled)"
         meetings.append(Meeting(
             meeting_id=mid,
-            name=str(_first(it, "MeetingName", "Name", "Title", "name", default="Meeting")),
+            name=name,
             start=parse_date(str(_first(it, "StartDate", "Start", "start", "Date", default="") or "")),
             url=urljoin(base + "/", url),
             docs=docs,
