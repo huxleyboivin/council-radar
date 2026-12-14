@@ -1,111 +1,110 @@
 # Council Radar: Ontario Land Development & Housing
-*Sample issue · Week of November 23, 2026*
+*Sample issue · Week of December 14, 2026*
 
-**Sample issue.** Every item below is a real, public council or committee item from the past four weeks, found by the new housing filter in Council Radar's daily read of 150 Ontario councils. In its first two days the filter flagged 134 agenda and minutes documents from 65 councils. Weekly issues also read the full staff reports for unit counts, staff recommendations and outcomes. Check the council's own record before relying on an item.
+**Sample issue.** Every item below is a real, public council or committee item from the past three weeks, taken from the December 14 issue of Council Radar's housing edition. That issue carried 73 items from 39 municipalities, read from the agendas and minutes of 150 Ontario councils. Check the council's own record before relying on an item.
 
 **Why this matters now:** the councils elected on October 26 now hold the decisions on Ontario's 1.5 million-home goal. Since Bill 185 took effect in June 2024, neighbours and ratepayer groups can no longer appeal official plan and zoning decisions to the Ontario Land Tribunal (OLT). That makes the council vote the real decision point.
 
-**14 items from 11 municipalities in this sample.**
+**13 items from 11 municipalities in this sample.**
 
 ## Largest projects this month
 
-### City of Markham: 987-unit, 41- and 45-storey mixed-use plan at 2 University Boulevard (Metropia)
-*Development Services Committee 2026-11-03 · Recommendation report dated 2026-09-15 · File PLAN 23 118112*
+### City of Markham: 1,586-unit servicing allocation for Dorsay at Circa Drive and Highway 7, and 455 Ferrier Street
+*Council 2026-12-15 · Committee of the Whole recommendations*
 
-Enterprise Boulevard Inc. (c/o Metropia Developments) applied for an official plan amendment (OPA) and zoning by-law amendment (ZBLA) for 987 residential units, 825 m² of non-residential space and a new public park. The minutes record a motion moved by Mayor Frank Scarpitti to adopt the OPA, approve the ZBLA and "assign servicing allocation for a maximum of 987 residential units", with the City able to revoke it if the project doesn't proceed within three years.
+Council's agenda carries recommendations to "assign servicing allocation for a maximum of 1,161 residential units" to Dorsay Developments' site plan application, and up to 425 units to St. Mark's Koinonia Housing at 455 Ferrier Street. The City can revoke the allocation if a project doesn't proceed within three years.
 
-[Committee minutes](https://pub-markham.escribemeetings.com/Meeting.aspx?Id=e66dec2e-e341-4fb1-8a16-58c1efe1e515&Agenda=PostMinutes&lang=English)
+[Council agenda](https://pub-markham.escribemeetings.com/Meeting.aspx?Id=9fc3471a-06be-4ec1-a4ef-578e1dc08116&Agenda=Agenda&lang=English)
 
-### City of Mississauga: 13-storey, 144-unit rental building added beside an existing 20-storey tower
-*Planning and Development Committee 2026-11-23 · Public meeting recommendation report · Files OZ/OPA 26-5 W3*
+### City of Markham: 987-unit, 41- and 45-storey mixed-use plan at 2 University Boulevard (Metropia) reaches Council
+*Council 2026-12-15 · Committee of the Whole recommendation*
 
-OPA and rezoning applications for 1315 Bough Beeches Boulevard (Ward 3) "to permit a 13 storey rental apartment building containing 144 dwelling units", keeping the existing 20-storey rental building on the site.
+The recommendation to approve the OPA and ZBLA for 987 residential units, 825 m² of non-residential space and a new public park, and to "assign servicing allocation for a maximum of 987 residential units".
 
-[Committee agenda](https://pub-mississauga.escribemeetings.com/Meeting.aspx?Id=3823b957-7fa7-4f86-9be7-866f8281503a&Agenda=PostAgenda&lang=English)
+[Council agenda](https://pub-markham.escribemeetings.com/Meeting.aspx?Id=9fc3471a-06be-4ec1-a4ef-578e1dc08116&Agenda=Agenda&lang=English)
 
-### City of Barrie: 125-unit townhouse and walk-up proposal at 960 Lockhart Road goes to public meeting
-*Affordability Committee 2026-11-25 · File D30-012-2026 (Ward 10)*
+### City of Markham: 523-unit revised proposal at 7079 Yonge Street
+*Committee of the Whole 2026-12-08 · Staff memorandum*
 
-A ZBLA application by The Jones Consulting Group Ltd. for Lockhart 960 Inc. "to permit 125 residential units": 27 street townhouses, 80 back-to-back townhouses and 18 apartment units in three six-unit walk-up buildings.
+Staff recommend approving the OPA and ZBLA, with by-laws to come to a future Council without further notice, and that "servicing allocation for 523 dwelling units be assigned".
 
-[Committee agenda](https://pub-barrie.escribemeetings.com/Meeting.aspx?Id=5cceb7cf-366d-4104-b986-5bc9ba9c0b1d&Agenda=Agenda&lang=English)
+[Committee agenda](https://pub-markham.escribemeetings.com/Meeting.aspx?Id=1deb7a4e-2ea7-43c7-9dfc-b0e1bd858975&Agenda=Agenda&lang=English)
 
-## Official plan and zoning amendments
+### City of Barrie: 389-unit, two 20-storey towers proposed at 306 Yonge Street
+*Statutory public meeting 2026-12-09*
 
-### City of Ottawa: seven zoning by-law amendments go from Planning and Housing Committee to Council
-*Committee 2026-11-04 → Council 2026-11-12 · Reports ACS2026-PDB-PSX-0003, -0033, -0045, -0074, -0076*
+A rezoning from General Commercial to Mixed Use Node for "two (2) twenty (20) storey apartment buildings with a total of three hundred and eighty-nine (389) residential apartment units", asking for 0.81 parking spaces per unit and a 66 m height limit.
 
-ZBLAs for 3971 Greenbank Road (temporary), 3400 and 3428 Woodroffe Avenue, 475 Terry Fox Drive, 1345 Baseline Road, and 1740–1760 St Laurent Boulevard / 700 Mountaineer Private. Committee also considered repealing an earlier amendment for 3930 Riverside Drive (ACS2026-PDB-PS-0074). The Council agenda also lists summaries for an OPA and ZBLA at 1052–1064 St-Laurent Boulevard (ACS2026-PDB-PSX-0038), and ZBLAs at 342 Roosevelt Avenue, 560 Hazeldean Road and 2095 Dilworth Road.
+[Meeting agenda](https://pub-barrie.escribemeetings.com/Meeting.aspx?Id=c59ec8e0-2988-40b0-b653-548159f972a3&Agenda=Agenda&lang=English)
 
-[Committee agenda](https://pub-ottawa.escribemeetings.com/Meeting.aspx?Id=0e176a88-8996-4b96-bdaf-38624bd64786&Agenda=Agenda&lang=English) · [Council agenda](https://pub-ottawa.escribemeetings.com/Meeting.aspx?Id=7e8e2766-5703-4860-9fc6-7b51b4bd783a&Agenda=Agenda&lang=English)
+### City of Brampton: 207-unit townhouse subdivision at 0 Mississauga Road goes to public meeting
+*Planning and Development Committee 2026-12-07*
 
-### Township of The Archipelago: OPA No. 71 and ZBLA Z07-25 (Cheslock) move from recommendation report to adopting by-law
-*Committee of the Whole 2026-11-19 → Council 2026-11-20 · Presented by MHBC Planning*
+A ZBLA and draft plan of subdivision "to permit a total of 207 townhouse dwelling units, comprising 155 street townhouse units, 52 dual-frontage townhouse units", plus a school block and a natural heritage block.
 
-The recommendation report comes with an environmental impact study and a lake surface-water assessment. The next day's Council agenda lists the by-law adopting OPA No. 71, along with ZBLA Z03-26 (Henhoeffer-Cooley).
+[Committee agenda](https://pub-brampton.escribemeetings.com/Meeting.aspx?Id=55aea75d-e2ef-4438-a6c4-6678cf0df1b8&Agenda=Agenda&lang=English)
 
-[Committee agenda](https://pub-thearchipelago.escribemeetings.com/Meeting.aspx?Id=ad8f79e6-f009-4708-adf8-81c4b643521d&Agenda=Agenda&lang=English) · [Council agenda](https://pub-thearchipelago.escribemeetings.com/Meeting.aspx?Id=f604a387-86ab-4777-92af-eaa5be236b30&Agenda=Merged&lang=English)
+## Development charges and incentives
 
-### County of Norfolk: Courtland settlement-boundary expansion request (256 Main Street) and an OPA
-*Council 2026-11-24 · Report CDS-26-187*
+### City of Ottawa: Council adopts a development charge reduction program
+*Council 2026-12-09*
 
-The package includes a planning analysis, technical and public comments, a proposed OPA and a planning justification report, plus a deputation on the request. The same agenda carries a zoning by-law housekeeping amendment and a recommended site plan control by-law (CDS-26-191).
+Council adopted recommendations, with one dissent, to "reduce the city-wide residential Public Transit development charge by one-third" and pause residential DC indexing from March 2026 to March 2029, subject to provincial and federal approval. Council also asks the industry to withdraw its appeals of the City's DC by-laws in whole or in part.
 
-[Council agenda](https://pub-norfolkcounty.escribemeetings.com/Meeting.aspx?Id=23d35f83-db36-44a3-a784-aa847bc1644b&Agenda=Agenda&lang=English)
+[Council minutes](https://pub-ottawa.escribemeetings.com/Meeting.aspx?Id=cb22e855-a3a8-446d-a562-21c3623b8598&Agenda=PostMinutes&lang=French)
 
-### City of Kawartha Lakes: Gray Jay Developments rezoning at Logie Street, Lindsay, deferred to December
-*Council 2026-11-03 · Planning Advisory Committee recommendation PAC2026-073 · Report PLAN2026-059*
+### Town of Fort Erie: all Affordable Housing CIP incentive programs suspended
+*Council-in-Committee 2026-11-30*
 
-The Planning Advisory Committee recommended receiving the report and deferring the application to its December meeting.
+Council-in-Committee carried a motion to "temporarily suspend all three financial incentive programs under the Affordable Housing Community Improvement Plan (AHCIP), effective immediately" pending a full review. An amendment exempts an existing application at 125 Central Avenue.
 
-[Council agenda](https://pub-kawarthalakes.escribemeetings.com/Meeting.aspx?Id=0cc92f1d-6439-4920-9672-2030814d0507&Agenda=Agenda&lang=English)
+[Meeting minutes](https://pub-forterie.escribemeetings.com/Meeting.aspx?Id=e585b619-8005-43d8-8069-755fd522d0f0&Agenda=PostMinutes&lang=English)
 
-### Town of Saugeen Shores: Community Planning Permit System by-law and OPA head toward adoption
-*Council (Planning) 2026-11-23*
+### City of Oshawa: temporary sales offices stay DC-exempt for as long as zoning allows
+*Council 2026-12-14 · By-law 110-2026*
 
-Staff summarize consultation on the draft Community Planning Permit System (CPPS) by-law and OPA. They recommend amendments and ask Council for direction to proceed. A CPPS rolls zoning, site plan and minor-variance approvals into one permit, which changes how builders get approvals in town.
+An amendment to the DC by-law ends the rule that a sales office must be removed or pay commercial development charges after three years.
 
-[Council agenda](https://pub-saugeenshores.escribemeetings.com/Meeting.aspx?Id=e74759aa-4c56-4585-9f6e-97403eab76a3&Agenda=Agenda&lang=English)
+[Council agenda](https://pub-oshawa.escribemeetings.com/Meeting.aspx?Id=51728f27-a79a-45a8-9b9c-05b15dfcb8ce&Agenda=Agenda&lang=English)
 
-## Subdivisions and site plans
+## Minister's zoning orders and the OLT
 
-### City of Kawartha Lakes: subdivision agreement for 'The Stars in Bobcaygeon' Phase 1B (Three Lakes Developments)
-*Council 2026-11-03 · PAC2026-074 · Report PLAN2026-057 · File D05-2019-006 (16T-87002)*
+### Town of Oakville: Council asks the Province to revoke the four Midtown transit-oriented community MZOs
+*Special Council 2026-11-18*
 
-The recommendation is to approve the agreement at 449 Front Street West and authorize the Mayor and Clerk to sign it.
+A 14-0 vote asks the Minister of Infrastructure to "revoke Zoning Orders 01-2026, 02-2026, 03-2026, and 04-2026 for the TOC lands", which permit buildings up to 56 storeys, and asks the Minister of Municipal Affairs and Housing to approve OPA 70 unchanged.
 
-[Council agenda](https://pub-kawarthalakes.escribemeetings.com/Meeting.aspx?Id=0cc92f1d-6439-4920-9672-2030814d0507&Agenda=Agenda&lang=English)
+[Council minutes](https://pub-oakville.escribemeetings.com/Meeting.aspx?Id=fa2ad7ee-5040-4969-958c-96e6bcd79b2e&Agenda=PostMinutes&lang=English)
 
-### Town of LaSalle: site plan agreements executed in Q3 2026 (report PD-2026-43)
-*Council 2026-11-10 · Consent agenda, carried*
+### City of Hamilton: OLT appeals of the White Church and Elfrida urban boundary expansions
+*Special Council 2026-12-11 · Closed session*
 
-This is a quarterly list of signed site plan agreements, a pipeline signal for builders and trades.
+Confidential reports on appeals of applications UHOPA-25-007 and RHOPA-25-008 to bring the Elfrida lands, and the White Church lands, inside the urban boundary.
 
-[Council minutes](https://pub-lasalle.escribemeetings.com/Meeting.aspx?Id=f7db0ef3-27c6-4659-981d-d560e7079a9d&Agenda=PostMinutes&lang=English)
+[Council agenda](https://pub-hamilton.escribemeetings.com/Meeting.aspx?Id=984b6376-5e05-480d-9749-52d104e29917&Agenda=Agenda&lang=English)
 
-## Ontario Land Tribunal
+## Subdivisions, servicing and funding
 
-### City of Ottawa: OLT settlement on an OPA and ZBLA at 2175 Prince of Wales Drive
-*Committee 2026-11-04 → Council 2026-11-12 · Report ACS2026-PDB-PS-0072*
+### Town of Tillsonburg: 391-unit Victoria Wood subdivision, draft approval extension to 2029
+*Council 2026-12-14 · Report CP 2026-371*
 
-[Council agenda](https://pub-ottawa.escribemeetings.com/Meeting.aspx?Id=7e8e2766-5703-4860-9fc6-7b51b4bd783a&Agenda=Agenda&lang=English)
+Staff recommend the Town tell Oxford County it supports a two-year extension of draft approval for portions of a subdivision of up to 391 low-density units.
 
-### Municipality of Kincardine: OLT order in case OLT-25-000872 (Bremont (Kincardine) Corporation)
-*Council 2026-11-11 · Development Services report 2026-14*
+[Council agenda](https://pub-tillsonburg.escribemeetings.com/Meeting.aspx?Id=c952fac2-a0e3-420b-a1cf-c06bca506ce2&Agenda=Agenda&lang=English)
 
-[Council agenda](https://pub-kincardine.escribemeetings.com/Meeting.aspx?Id=c244001e-badf-42c6-b4a9-76ba5b2b9e1f&Agenda=Agenda&lang=English)
+### Town of Georgina: servicing reserved for a high-rise at 232 Cameron Crescent
+*Council 2026-12-09 · File SPC-2026-0002*
 
-## Parkland, fees and provincial changes
+Staff recommend moving 210 and 191 persons-equivalent of existing allocation (from a hotel and a mid-rise) to a high-rise residential proposal and reserving "up to 147.9 persons equivalent (p.e.) of additional servicing allocation", all of it rescinded if construction hasn't started by December 9, 2028.
 
-### City of Ottawa: motion for a temporary waiver on parkland dedication allocation (Councillor G. Gower), plus the Q3 cash-in-lieu of parkland report
-*Committee 2026-11-04 → Council 2026-11-12 · ACS2026-OCC-CCS-0111*
+[Council agenda](https://pub-georgina.escribemeetings.com/Meeting.aspx?Id=c5faf36f-c926-4a3b-9d80-95f167a822a0&Agenda=Agenda&lang=English)
 
-[Committee agenda](https://pub-ottawa.escribemeetings.com/Meeting.aspx?Id=0e176a88-8996-4b96-bdaf-38624bd64786&Agenda=Agenda&lang=English)
+### City of London: Housing Accelerator Fund money moved into incentive programs
+*Planning and Environment Committee 2026-12-01*
 
-### Haldimand County: correspondence on the provincial review of the OLT and "enhancing deference to municipal planning decisions"
-*Information package 2026-11-09*
+A 5-0 committee vote directs HAF reallocations, including "up to a maximum allocation of $5,185,182 for the Transit-Oriented Development (TOD) financial incentive program", plus office-to-residential conversion grants. It goes to Council next.
 
-[Information package](https://pub-haldimandcounty.escribemeetings.com/Meeting.aspx?Id=268e86db-f7ae-4401-b1e6-1253ef70bd38&Agenda=Agenda&lang=English)
+[Committee minutes](https://pub-london.escribemeetings.com/Meeting.aspx?Id=2a144f09-6219-415d-bc7b-b8a03040ed62&Agenda=PostMinutes&lang=English)
 
 ---
 *Council Radar reads public council records. AI-assisted summaries can contain errors, so always check the linked source. Not legal or planning advice.*

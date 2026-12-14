@@ -12,6 +12,22 @@ SECTIONS = [
     ("delegation", "Coming up: delegations and presentations"),
     ("other_relevant", "Also on the radar"),
 ]
+HOUSING_SECTIONS = [
+    ("opa", "Official plan amendments"),
+    ("zba", "Zoning by-law amendments"),
+    ("subdivision_condo", "Plans of subdivision and condominium"),
+    ("site_plan", "Site plans"),
+    ("minor_variance_major", "Major variances"),
+    ("servicing_allocation", "Servicing allocation"),
+    ("olt_appeal", "Ontario Land Tribunal"),
+    ("mzo", "Minister's zoning orders"),
+    ("dc_cip_incentive", "Development charges and incentives"),
+    ("target_funding", "Housing targets and funding"),
+    ("provincial_rollout", "Provincial rules, local rollout"),
+    ("other_relevant", "Also on the radar"),
+]
+SECTIONS_BY_FEED = {"housing": HOUSING_SECTIONS}
+LARGEST_MIN_UNITS = 100
 STATUS_LABEL = {"decided": "Decided", "recommended": "Staff recommendation", "on_agenda": "On agenda",
                 "presented": "Presented", "information": "For information"}
 
@@ -23,8 +39,35 @@ def _get(f, k):
         return None
 
 
+def _units(f) -> int:
+    try:
+        return int(_get(f, "units") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _item(f) -> list[str]:
+    bits = [b for b in (_get(f, "technology"),
+                        f"{_get(f, 'capacity_mw'):g} MW" if _get(f, "capacity_mw") else None,
+                        f"{_units(f):,} units" if _units(f) else None,
+                        _get(f, "proponent")) if b]
+    out = [f"### {_get(f, 'municipality')}: {_get(f, 'headline')}"]
+    meta = f"{STATUS_LABEL.get(_get(f, 'status'), 'Update')} · {_get(f, 'meeting_name') or 'Council'}"
+    if _get(f, "meeting_date"):
+        meta += f" · {_get(f, 'meeting_date')}"
+    if bits:
+        meta += " · " + " · ".join(bits)
+    out += [f"*{meta}*", "", _get(f, "summary") or ""]
+    if _get(f, "evidence"):
+        out += ["", f"> \"{_get(f, 'evidence')}\""]
+    if _get(f, "source_url"):
+        out += ["", f"[Read the source document]({_get(f, 'source_url')})"]
+    out.append("")
+    return out
+
+
 def render(findings, feed_title: str, issue_date: date | None = None, intro: str = "",
-           period_label: str = "this week") -> tuple[str, str]:
+           period_label: str = "this week", feed: str = "energy") -> tuple[str, str]:
     issue_date = issue_date or date.today()
     subject = f"{feed_title} | week of {issue_date:%B %-d, %Y}"
     lines = [f"# {feed_title}", f"*Week of {issue_date:%B %-d, %Y}*", ""]
@@ -35,27 +78,27 @@ def render(findings, feed_title: str, issue_date: date | None = None, intro: str
     if not findings:
         lines += ["No new council items matched this feed this week. We checked the published agendas "
                   "and minutes of every monitored council.", ""]
-    for key, label in SECTIONS:
-        group = [f for f in findings if _get(f, "category") == key]
+    sections = SECTIONS_BY_FEED.get(feed, SECTIONS)
+    known = {k for k, _ in sections}
+    findings = list(findings)
+    # never drop an item silently: unknown categories go under the last section
+    fallback = sections[-1][0]
+    cat = {id(f): (_get(f, "category") if _get(f, "category") in known else fallback) for f in findings}
+    used = set()
+    if feed in SECTIONS_BY_FEED:
+        big = sorted([f for f in findings if _units(f) >= LARGEST_MIN_UNITS], key=_units, reverse=True)
+        if big:
+            lines += ["## Largest projects", ""]
+            for f in big:
+                lines += _item(f)
+                used.add(id(f))
+    for key, label in sections:
+        group = sorted([f for f in findings if cat[id(f)] == key and id(f) not in used], key=_units, reverse=True)
         if not group:
             continue
         lines += [f"## {label}", ""]
         for f in group:
-            bits = [b for b in (_get(f, "technology"),
-                                f"{_get(f, 'capacity_mw'):g} MW" if _get(f, "capacity_mw") else None,
-                                _get(f, "proponent")) if b]
-            lines.append(f"### {_get(f, 'municipality')}: {_get(f, 'headline')}")
-            meta = f"{STATUS_LABEL.get(_get(f, 'status'), 'Update')} · {_get(f, 'meeting_name') or 'Council'}"
-            if _get(f, "meeting_date"):
-                meta += f" · {_get(f, 'meeting_date')}"
-            if bits:
-                meta += " · " + " · ".join(bits)
-            lines += [f"*{meta}*", "", _get(f, "summary") or ""]
-            if _get(f, "evidence"):
-                lines += ["", f"> \"{_get(f, 'evidence')}\""]
-            if _get(f, "source_url"):
-                lines += ["", f"[Read the source document]({_get(f, 'source_url')})"]
-            lines.append("")
+            lines += _item(f)
     lines += ["---",
               "*Council Radar reads public council and committee documents with AI and summarizes "
               "them. Always confirm details in the linked source before relying on them.*"]

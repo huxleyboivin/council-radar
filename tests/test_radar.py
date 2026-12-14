@@ -120,6 +120,20 @@ def test_digest_render():
     assert "## New support requests" in body and "50 MW" in body and "[Read the source document](https://x)" in body
 
 
+def test_digest_render_housing_sections_and_largest_first():
+    base = {"status": "on_agenda", "meeting_name": "Council", "meeting_date": "2026-12-15",
+            "summary": "S", "evidence": "E", "source_url": "https://x"}
+    rows = [dict(base, category="zba", municipality="A", headline="small", units=40),
+            dict(base, category="opa", municipality="B", headline="big", units=987),
+            dict(base, category="dc_cip_incentive", municipality="C", headline="dc", units=None),
+            dict(base, category="not_a_category", municipality="D", headline="odd")]
+    _, body = digest.render(rows, "Council Radar: Housing", date(2026, 12, 14), feed="housing")
+    assert "## Largest projects" in body and "987 units" in body
+    assert body.index("B: big") < body.index("A: small")
+    assert "## Zoning by-law amendments" in body and "## Development charges and incentives" in body
+    assert "D: odd" in body  # unknown categories are never dropped
+
+
 def test_slug_candidates():
     assert cli.slug_candidates("Haldimand (County)")[:3] == ["haldimand", "haldimand", "haldimandcounty"] or \
         "haldimandcounty" in cli.slug_candidates("Haldimand (County)")

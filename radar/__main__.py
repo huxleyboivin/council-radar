@@ -60,7 +60,7 @@ def cmd_render(args) -> int:
     """Render an issue from a findings JSON file written by the weekly Claude task."""
     feeds = prefilter.load_feeds()
     items = json.loads(Path(args.findings).read_text())
-    subject, body = digest.render(items, feeds[args.feed].title)
+    subject, body = digest.render(items, feeds[args.feed].title, feed=args.feed)
     out_dir = config.DATA_DIR / "issues"
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{date.today().isoformat()}-{args.feed}.md"
@@ -170,7 +170,7 @@ def cmd_digest(args) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     for key, feed in feeds.items():
         rows = store.unsent_findings(con, key)
-        subject, body = digest.render(rows, feed.title)
+        subject, body = digest.render(rows, feed.title, feed=key)
         path = out_dir / f"{date.today().isoformat()}-{key}.md"
         path.write_text(body)
         print(f"{key}: {len(rows)} findings -> {path}")
