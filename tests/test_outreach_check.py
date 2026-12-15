@@ -94,3 +94,24 @@ def test_audit_flags_known_bad_rows_only():
 def test_cli_exit_codes(capsys):
     assert oc.main(["--email", "media@acme-energy.com", "--org", "Acme", "--source", SRC]) == 1
     assert "DO NOT SEND" in capsys.readouterr().out
+
+
+def test_pipeline_lists_only_sendable_prospects():
+    prospects = [
+        {"segment": "housing", "organization": "Ready Planning", "notes": "priority=named",
+         "channel_to_find": "jo@readyplan.ca, published on https://readyplan.ca/team"},
+        {"segment": "housing", "organization": "Sent Already", "notes": "",
+         "channel_to_find": "info@sent.ca on https://sent.ca/contact"},
+        {"segment": "energy", "organization": "Suppressed Co", "notes": "",
+         "channel_to_find": "bd@gone.ca, https://gone.ca/contact"},
+        {"segment": "energy", "organization": "Media Only", "notes": "",
+         "channel_to_find": "media@press.ca on https://press.ca/contact"},
+        {"segment": "housing", "organization": "Form Only", "notes": "",
+         "channel_to_find": "contact form at https://formonly.ca/contact"},
+    ]
+    log = [{"date": "2026-12-01", "email": "info@sent.ca", "organization": "Sent Already", "stage": "initial", "status": "sent"}]
+    sup = [{"email_or_domain": "bd@gone.ca", "reason": "bounced"}]
+    ready = oc.pipeline(prospects, log, sup)
+    assert [r["organization"] for r in ready] == ["Ready Planning"]
+    assert ready[0]["email"] == "jo@readyplan.ca" and ready[0]["named"]
+    assert ready[0]["source"] == "https://readyplan.ca/team"

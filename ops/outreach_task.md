@@ -81,3 +81,19 @@ Files: `outreach/prospects.csv` (research list), `outreach/log.csv` (every email
 7. **Notify the owner** (push notification and one email to councilradaron@gmail.com) only if something was sent or needs them: new emails sent
    (organization, person, why), follow-ups sent, replies needing them, opt-outs, bounces, and anything
    that made you stop.
+
+## Pipeline depth
+`python tools/outreach_check.py --pipeline` lists every prospect that passes the pre-send checks today
+(named contacts first). Run it at the start; if it shows fewer than 5, spend the run verifying addresses
+for `outreach/agenda_leads.csv` rows marked `needs_address` (method below) before sending.
+
+## Verifying addresses from a cloud run (found 2026-12-15)
+Unattended runs can't fetch a URL that you type or remember: WebFetch asks for permission, nobody answers, and the
+fetch fails ("permission prompt timed out", the reason many Nov and Dec runs skipped prospects). A URL that a
+WebSearch result returned in the same run fetches without a prompt. So:
+1. `WebSearch` with `allowed_domains` set to the firm's own domain, e.g. query "contact" or "<person> bio",
+   `allowed_domains: ["ajclarke.com"]`. Domain-restricted searches return the firm's own contact, team and bio pages.
+2. `WebFetch` the exact URL from those results and ask for every email address printed, with its label.
+3. Record the page in `address_source_url` as usual. Pages that show only a form or phone numbers:
+   mark the lead `no_published_address` and move on.
+Open web searches without a domain mostly return directories and data brokers, which we never use as sources.

@@ -30,6 +30,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "outreach" / "log.csv"
 SUPPRESSION = ROOT / "outreach" / "suppression.csv"
+PROSPECTS = ROOT / "outreach" / "prospects.csv"
 
 # Inboxes the rules say to skip: media, press, communications, IR, community/project feedback.
 ROLE_PREFIXES = (
@@ -240,6 +241,37 @@ def audit(log_rows: list[dict] | None = None, suppression_rows: list[dict] | Non
     return results
 
 
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
+URL_RE = re.compile(r"https?://[^\s,;()\"']+")
+
+
+def pipeline(prospect_rows: list[dict] | None = None, log_rows: list[dict] | None = None,
+             suppression_rows: list[dict] | None = None) -> list[dict]:
+    """Prospects the daily outreach run could email today: the first published address in
+    `channel_to_find` passes check_address (not sent, not suppressed, not a role inbox, has a source page).
+    Shows pipeline depth at a glance, so an empty pipeline is noticed before the outreach run, not after."""
+    prospect_rows = _read_csv(PROSPECTS) if prospect_rows is None else prospect_rows
+    log_rows = _read_csv(LOG) if log_rows is None else log_rows
+    suppression_rows = _read_csv(SUPPRESSION) if suppression_rows is None else suppression_rows
+    ready = []
+    for row in prospect_rows:
+        channel = row.get("channel_to_find", "") or ""
+        emails = EMAIL_RE.findall(channel)
+        urls = URL_RE.findall(channel)
+        if not emails or not urls:
+            continue
+        email, source = emails[0].rstrip("."), urls[0].rstrip(".")
+        probs = check_address(email, row.get("organization", ""), source, log_rows, suppression_rows)
+        if any(p.level == "BLOCK" for p in probs):
+            continue
+        if any(p.level == "WARN" and "already contacted" in p.message for p in probs):
+            continue
+        ready.append({"segment": row.get("segment", ""), "organization": row.get("organization", ""),
+                      "email": email, "source": source, "named": "priority=named" in (row.get("notes") or ""),
+                      "warnings": [p.message for p in probs]})
+    return ready
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--email")
@@ -249,7 +281,16 @@ def main(argv=None) -> int:
     ap.add_argument("--municipality", action="append", default=[])
     ap.add_argument("--coverage", action="append", default=[], help="only report whether a council is read")
     ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--pipeline", action="store_true", help="list prospects that could be emailed today")
     a = ap.parse_args(argv)
+
+    if a.pipeline:
+        ready = pipeline()
+        for r in sorted(ready, key=lambda r: (not r["named"], r["segment"])):
+            flag = " [named]" if r["named"] else ""
+            print(f"{r['segment']:10} {r['organization']}{flag} <{r['email']}>" + (f"  WARN: {'; '.join(r['warnings'])}" if r["warnings"] else ""))
+        print(f"{len(ready)} prospect(s) ready to email")
+        return 0
 
     problems: list[Problem] = []
     if a.audit:
@@ -265,7 +306,7 @@ def main(argv=None) -> int:
             print(f"{h['name']}: {h['status']}")
         return 0
     if not a.email:
-        ap.error("--email, --audit or --coverage is required")
+        ap.error("--email, --audit, --pipeline or --coverage is required")
     problems += check_address(a.email, a.org, a.source, stage=a.stage)
     for m in a.municipality:
         problems += coverage_advice(m)

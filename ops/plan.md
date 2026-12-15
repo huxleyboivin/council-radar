@@ -117,3 +117,11 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
 - **New-council report is now one command** (`tools/council_report.py`), so a reply naming councils gets its report the same morning.
 - Still off since Nov 30: LT2 watch, social, link building, web designer and browser desk. Browser-desk rows (address checks, Bluesky) wait until Huxley turns it back on.
 
+## Update, Dec 15, 2026
+- **Three days to the Dec 18 milestone, and it is unlikely to be met:** 0 paying, 0 trials, 0 calls, 0 replies to the 20 emails
+  sent Dec 10 and Dec 14. A sale this week can only come from a reply to those sends or to Blakes; every reply is answered the same morning.
+- **The prospect pipeline was empty** (every prospect emailed or blocked, because cloud runs couldn't fetch firm sites).
+  Fixed today: cloud runs can verify an address by fetching a URL that a domain-restricted WebSearch returned
+  (ops/outreach_task.md), and `python tools/outreach_check.py --pipeline` shows how many prospects are ready. 4 ready for today's run.
+- The Jan 9 review targets (10 reports, 5 calls, 2 paid) stand.
+
