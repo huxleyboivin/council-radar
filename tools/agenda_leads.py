@@ -181,12 +181,20 @@ def collect(feed: str = "housing", root: Path = EXCERPTS, known: set[str] | None
 
 def write(leads: list[Lead], path: Path = OUT, feed: str = "housing") -> None:
     cols = ["feed", "organization", "kind", "councils", "meetings", "latest_meeting", "evidence_url", "evidence", "status"]
+    # Keep statuses already recorded (address_found ..., no_published_address) so a refresh never
+    # throws away address research (2026-12-15: a refresh reset 6 researched rows to needs_address).
+    known: dict[str, str] = {}
+    if path.exists():
+        with open(path, newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r.get("status") and r["status"] != "needs_address":
+                    known[r["organization"]] = r["status"]
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(cols)
         for l in leads:
             w.writerow([feed, l.organization, l.kind, "; ".join(sorted(l.councils)), len(l.meetings), l.latest,
-                        l.evidence_url, l.evidence, "needs_address"])
+                        l.evidence_url, l.evidence, known.get(l.organization, "needs_address")])
 
 
 def main(argv=None) -> int:
