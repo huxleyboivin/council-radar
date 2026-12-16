@@ -135,7 +135,10 @@ def check_address(email: str, org: str = "", source_url: str = "",
             problems.append(Problem("BLOCK", f"already sent a {stage} email to {email} on {row.get('date')}"))
         elif stage == "initial" and same_person:
             problems.append(Problem("BLOCK", f"{email} already contacted on {row.get('date')} ({row.get('stage')})"))
-        elif stage == "initial" and (same_org or same_domain) and not same_person:
+        elif (stage == "initial" and (same_org or same_domain) and not same_person
+              and (row.get("status") or "") != "bounced"):
+            # A bounced email never reached the organization, so a named colleague's first email
+            # is not "doubling up" (e.g. MHBC: woodbridge@ bounced 2026-11-25, Eldon Theodore routed 2026-12-16).
             problems.append(Problem("WARN", f"{row.get('organization')} already contacted on {row.get('date')} "
                                             f"({row.get('email')}): one person per organization per run, and don't double up"))
         if same_person and (row.get("status") or "") in ("opted_out", "bounced"):

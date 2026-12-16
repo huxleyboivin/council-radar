@@ -56,6 +56,17 @@ def test_log_rules_one_initial_one_followup():
     assert set(levels(oc.check_address("jo@acme-energy.com", "Acme Energy (Canada)", SRC, log, []))) == {"WARN"}
 
 
+def test_bounced_org_contact_does_not_hold_back_a_colleague():
+    log = [{"date": "2026-11-25", "email": "office@acme-plan.ca", "organization": "Acme Planning",
+            "stage": "initial", "status": "bounced"}]
+    assert oc.check_address("jo@acme-plan.ca", "Acme Planning", "https://acme-plan.ca/jo", log, []) == []
+    prospects = [{"segment": "housing", "organization": "Acme Planning (Jo)", "notes": "priority=named",
+                  "channel_to_find": "jo@acme-plan.ca, published on https://acme-plan.ca/jo"}]
+    assert [r["email"] for r in oc.pipeline(prospects, log, [])] == ["jo@acme-plan.ca"]
+    # The bounced address itself stays blocked.
+    assert "BLOCK" in levels(oc.check_address("office@acme-plan.ca", "Acme Planning", SRC, log, []))
+
+
 def test_opted_out_blocks_followup():
     log = [{"date": "2026-11-16", "email": "bd@acme-energy.com", "organization": "Acme",
             "stage": "initial", "status": "opted_out"}]

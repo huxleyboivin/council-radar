@@ -125,3 +125,9 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
   (ops/outreach_task.md), and `python tools/outreach_check.py --pipeline` shows how many prospects are ready. 4 ready for today's run.
 - The Jan 9 review targets (10 reports, 5 calls, 2 paid) stand.
 
+
+## Update, Dec 16, 2026
+- **Two days to the Dec 18 milestone; it will very likely be missed:** 0 paying, 0 trials, 0 calls, and no replies to the 28 sends since Dec 10.
+  The Jan 9 review targets (10 reports, 5 calls, 2 paid) stand. A sale before Jan 9 most likely comes from a law-firm pilot or a named planner, so the
+  chief of staff now routes 2 to 3 named partners a day with a dated council hook (today Davies Howe, Osler, MHBC).
+- **Fourth housing SEO guide live:** Bill 140 (Building Ontario Faster Act, 2026) on council agendas, 40 councils. Still to write: Bill 17/185/23.

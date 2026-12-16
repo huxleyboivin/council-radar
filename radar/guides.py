@@ -1062,6 +1062,136 @@ def haf_at_council(today: date, slugs: dict, timeline) -> str:
                  body, today, crumb="Housing Accelerator Fund at council", faq=faq)
 
 
+# --- Bill 140 (Building Ontario Faster Act, 2026) on council agendas (chief of staff, 2026-12-16) ---
+S.update({
+    "b140_ola": ("Legislative Assembly of Ontario, Bill 140, Building Ontario Faster Act, 2026 (Royal Assent, S.O. 2026, c. 14)",
+                 "https://www.ola.org/en/legislative-business/bills/parliament-44/session-1/bill-140/status"),
+    "b140_cornwall": ("City of Cornwall, Council agenda, November 9, 2026 (resolution 2026-18-Council Members)",
+                      _ESC.format("cornwall", "753d1700-f4bd-4e09-ba24-296856807b01", "Agenda", "English")),
+    "b140_thamescentre": ("Municipality of Thames Centre, Council agenda addendum, November 9, 2026 (item 11.6, PDS-065-26)",
+                          _ESC.format("thamescentre", "c1a6af02-5ecd-42fc-b8f7-d1af98c5fdcf", "Addendum", "English")),
+    "b140_lincoln_sm": ("Town of Lincoln, Council information package, November 13, 2026 (item 1.9)",
+                        _ESC.format("lincoln", "a2bae4ab-778d-4440-8fb4-676ed9b06442", "Agenda", "English")),
+    "b140_saugeen": ("Town of Saugeen Shores, Council Meeting - Planning minutes, November 23, 2026",
+                     _ESC.format("saugeenshores", "e74759aa-4c56-4585-9f6e-97403eab76a3", "PostMinutes", "English")),
+    "b140_eastgara": ("Township of East Garafraxa, Council agenda, November 24, 2026 (item 12.1.1)",
+                      _ESC.format("eastgarafraxa", "049147e6-42af-4d19-a417-80c79df43f2a", "Agenda", "English")),
+    "b140_lincoln_her": ("Town of Lincoln, Council information package, November 27, 2026",
+                         _ESC.format("lincoln", "d4ae5784-74fb-48d5-a9a8-487540a58e68", "Agenda", "English")),
+    "b140_clarington_cip": ("Municipality of Clarington, Council communications package, November 27, 2026 (item 3.2)",
+                            _ESC.format("clarington", "2ab55a8f-a2fe-42d3-a99f-a3afd693b57b", "Agenda", "English")),
+    "b140_oakville": ("Town of Oakville, Council agenda addendum, November 30, 2026 (item 13.5)",
+                      _ESC.format("oakville", "babf56dc-a0cb-47d2-a381-134c9bba4b66", "Addendum", "English")),
+    "b140_kingston": ("City of Kingston, Council agenda, December 1, 2026 (Report Number 27-028)",
+                      _ESC.format("cityofkingston", "1889a14f-2951-46b5-b2c5-27ba24169ac2", "Agenda", "English")),
+    "b140_tweed": ("Municipality of Tweed, Council agenda, December 8, 2026 (correspondence item 12.10)",
+                   _ESC.format("tweed", "40949aec-83ea-4073-988e-97fc26282211", "Agenda", "English")),
+    "b140_durham": ("Region of Durham, Council information package, December 11, 2026 (item 5.1)",
+                    _ESC.format("durhamregion", "2f85cf69-5fc4-4f6b-9999-d1dd3e896280", "Agenda", "English")),
+    "b140_clarington_pdc": ("Municipality of Clarington, Planning and Development Committee agenda, December 14, 2026 (item 6.1, PDS-083-26)",
+                            _ESC.format("clarington", "0ed0d95d-8270-47fc-9fde-5bfe1ce3730f", "Agenda", "English")),
+    "b140_clearview": ("Township of Clearview, Council agenda, December 14, 2026 (item 8.11)",
+                       _ESC.format("clearview", "b27894ec-ce26-465a-8fc7-ed92cacd5aa5", "Agenda", "English")),
+    "b140_newmarket": ("Town of Newmarket, Council agenda, December 14, 2026",
+                       _ESC.format("newmarket", "7426f2e2-d910-4350-9d16-0b87abd75409", "Agenda", "English")),
+    "b140_mcdougall": ("Municipality of McDougall, Council agenda, December 16, 2026 (correspondence)",
+                       _ESC.format("mcdougall", "9af02a7d-c34f-4724-bae4-8e0c58e41cbb", "Agenda", "English")),
+})
+
+# Counted from the agenda packages Council Radar read, November 9 to December 16, 2026 (data/excerpts).
+BILL140_COUNCILS, BILL140_MEETINGS = 40, 50
+
+# (council, what the agenda shows, meeting date, schedule or topic, source key). Wording from the agenda packages themselves.
+BILL140_ITEMS = [
+    ("Municipality of McDougall", "A correspondence package on Bill 140: Stone Mills' request to extend the consultation period, "
+     "Wawa's resolution RC26202, the Town of Caledon's response letter, a \"Bill 140 Premier Ford Letter\", and Wasaga Beach's Schedule 16 "
+     "resolution", "2026-12-16", "Several", "b140_mcdougall"),
+    ("Township of Clearview", "Councillor Brooks' support resolution on ERO Notice 026-1114: Schedule 7 would repeal section 17.5 "
+     "of the Environmental Assessment Act, \"which currently requires landfill proponents to obtain written support from the host "
+     "municipality\" and adjacent municipalities within 3.5 km", "2026-12-14", "Schedule 7 (landfills)", "b140_clearview"),
+    ("Municipality of Clarington", "Staff report PDS-083-26, \"Proposed Changes to Municipal Support Requirements for Landfill "
+     "Projects in Bill 140\", on the consent agenda", "2026-12-14", "Schedule 7 (landfills)", "b140_clarington_pdc"),
+    ("Town of Newmarket", "A written deputation on ERO 026-1167 and Bill 140", "2026-12-14", "General", "b140_newmarket"),
+    ("Region of Durham", "Town of Petrolia's November 30 resolution supporting the Municipality of North Grenville's Bill 140 "
+     "resolution", "2026-12-11", "General", "b140_durham"),
+    ("Municipality of Tweed", "Town of Caledon correspondence on Bill 140: its response letter and a \"Bill 140 Premier Ford Letter\"", "2026-12-08",
+     "General", "b140_tweed"),
+    ("City of Kingston", "Report 27-028 on changes \"Proposed through Bill 140\" to the Regional Conservation Authority framework, "
+     "the Planning Act, the Ontario Heritage Act and municipal electricity shareholders, with comments to the Province on ERO "
+     "Notices 026-1067, 026-1070 and 026-1075 due December 6", "2026-12-01", "Planning Act, heritage, utilities", "b140_kingston"),
+    ("Town of Oakville", "Staff report on the PULSE Report and Bill 140: implications for the Town and Oakville Enterprises "
+     "Corporation", "2026-11-30", "Schedule 16 (utilities)", "b140_oakville"),
+    ("Town of Lincoln", "Town comments on ERO 026-1090, Heritage Framework Transformation: proposed amendments to the Ontario "
+     "Heritage Act, Schedule 17 of the Building Ontario Faster Act, 2026", "2026-11-27", "Schedule 17 (heritage)",
+     "b140_lincoln_her"),
+    ("Municipality of Clarington", "Town of Wasaga Beach resolution requesting amendments to Schedule 16 of Bill 140 \"to Preserve "
+     "Municipal Representation on Utility Boards\"", "2026-11-27", "Schedule 16 (utilities)", "b140_clarington_cip"),
+    ("Township of East Garafraxa", "Dufferin County briefing note on Bill 140 and ERO Notice 026-1056, \"Proposed Removal of "
+     "Municipal Consent for New Large Landfills\"", "2026-11-24", "Schedule 7 (landfills)", "b140_eastgara"),
+    ("Town of Saugeen Shores", "At the planning meeting on a battery storage zoning by-law, a council member \"asked whether "
+     "changes introduced through Bill 140 affect any environmental rights or protections applicable to the project\"",
+     "2026-11-23", "Environmental rights", "b140_saugeen"),
+    ("Town of Lincoln", "Township of Stone Mills resolution asking the Province to pause the consultation and extend the "
+     "deadline for municipal submissions on Bill 140", "2026-11-13", "Consultation period", "b140_lincoln_sm"),
+    ("Municipality of Thames Centre", "Staff report PDS-065-26, Bill 140 Building Ontario Faster Act, 2026, recommended to be "
+     "received for information", "2026-11-09", "General", "b140_thamescentre"),
+    ("City of Cornwall", "Council resolution expressing concern about \"the proposed removal of municipal support requirements for "
+     "new large landfill developments\" and proposed Environmental Bill of Rights changes", "2026-11-09",
+     "Schedule 7 (landfills), environmental rights", "b140_cornwall"),
+]
+
+
+def bill_140(today: date, slugs: dict, timeline) -> str:
+    root = "../../"
+    d = lambda s: date.fromisoformat(s).strftime("%B %-d")  # noqa: E731
+    items = sorted(BILL140_ITEMS, key=lambda r: r[2], reverse=True)
+    rows = "".join(f"<tr><td>{_muni(c, c, slugs, root)}</td><td>{_e(topic)}</td><td>{_e(what)}</td><td>{d(when)} {_src(k)}</td></tr>"
+                   for c, what, when, topic, k in items)
+    faq = [("What is Bill 140?",
+            "The Building Ontario Faster Act, 2026, an omnibus bill sponsored by the Minister of Red Tape Reduction. The Legislative "
+            "Assembly lists it as having received Royal Assent as Chapter 14 of the Statutes of Ontario, 2026. Clearview's December "
+            "14 resolution says the Government of Ontario introduced it on October 27, 2026."),
+           ("Why are councils passing resolutions about it?",
+            "Mostly over Schedule 7. Clearview's resolution says it repeals section 17.5 of the Environmental Assessment Act, which "
+            "requires landfill proponents to obtain written support from the host municipality, and adjacent municipalities within "
+            "3.5 km, before a comprehensive environmental assessment. Cornwall, Clarington and Dufferin County raised the same point."),
+           ("Does Bill 140 touch planning and heritage?",
+            "Yes, according to council reports. Kingston's Report 27-028 covers changes proposed through Bill 140 to the Planning Act, "
+            "the Ontario Heritage Act and the conservation authority framework, and Lincoln commented on Schedule 17's Ontario "
+            "Heritage Act amendments."),
+           ("What about municipally owned utilities?",
+            "Schedule 16 drew resolutions too. Wasaga Beach asked for amendments \"to Preserve Municipal Representation on Utility "
+            "Boards\", and Oakville staff reported on what the PULSE Report and Bill 140 mean for Oakville Enterprises Corporation.")]
+    body = f"""
+<div class="keyfacts">
+<div class="stat"><strong>{BILL140_COUNCILS}</strong><span>councils with Bill 140 items on their agendas, Nov 9 to Dec 16, 2026</span></div>
+<div class="stat"><strong>{BILL140_MEETINGS}</strong><span>meetings that listed a Bill 140 report, resolution or letter</span></div>
+<div class="stat"><strong>150</strong><span>Ontario councils read every morning</span></div>
+</div>
+<p>Bill 140, the Building Ontario Faster Act, 2026, changed several provincial statutes at once. {_src("b140_ola")} Since early November it has appeared in Ontario council packages week after week: staff reports on what it means locally, resolutions asking the Province to change it, and the same resolutions circulated from council to council. This page lists the Bill 140 items Council Radar found on the agendas it read, each linked to the council's own document.</p>
+
+<h2>Bill 140 items on council agendas</h2>
+<div class="scroll"><table class="tbl"><thead><tr><th>Council</th><th>Schedule or topic</th><th>What the agenda shows</th><th>Meeting</th></tr></thead><tbody>{rows}</tbody></table></div>
+
+<h2>What to watch for</h2>
+<ul>
+<li><strong>Landfill siting.</strong> The repeal of the municipal "willing host" support requirement is the change councils object to most often. {_src("b140_clearview", "b140_cornwall", "b140_clarington_pdc")}</li>
+<li><strong>Planning and heritage reports.</strong> Larger municipalities are taking staff reports on the Planning Act and Ontario Heritage Act changes and filing comments on the related ERO notices. {_src("b140_kingston", "b140_lincoln_her")}</li>
+<li><strong>Utility boards.</strong> Municipal shareholders of local distribution companies are weighing Schedule 16. {_src("b140_oakville", "b140_clarington_cip")}</li>
+<li><strong>Energy projects.</strong> The bill is already coming up in questions on battery storage zoning. {_src("b140_saugeen")}</li>
+</ul>
+<p>Related: <a href="{root}guides/development-charges-council-agendas/">development charges on council agendas</a> · <a href="{root}guides/ontario-land-tribunal-council-agendas/">OLT matters on council agendas</a> · <a href="{root}guides/municipal-support-resolution/">municipal support resolutions</a> · <a href="{root}housing.html">the Land Development &amp; Housing edition</a></p>
+{_faq_html(faq)}
+{_housing_cta(root)}
+{_sources(*(["b140_ola"] + sorted({r[4] for r in items})))}"""
+    return _page("bill-140-building-ontario-faster-act", "Bill 140, Building Ontario Faster Act: council agendas",
+                 "How Ontario councils are responding to Bill 140, the Building Ontario Faster Act, 2026: landfill support, "
+                 "planning, heritage and utility board changes, from council agendas. Every item sourced.",
+                 "Bill 140, the Building Ontario Faster Act, on Ontario council agendas",
+                 "Staff reports, resolutions and letters on Bill 140 from Ontario council agendas, each linked to the council's own document.",
+                 body, today, crumb="Bill 140 at council", faq=faq)
+
+
 CATEGORY_LABELS = {"support_granted": "Support granted", "support_denied": "Support refused or not yet given",
                    "policy_protocol": "New protocol or criteria"}
 
@@ -1130,6 +1260,8 @@ PAGES = [
      "Indexing, background studies, exemptions, deferrals and OLT appeals of development charges, from council agendas."),
     ("housing-accelerator-fund-council-agendas", haf_at_council, "The Housing Accelerator Fund on Ontario council agendas",
      "HAF updates, annual reports and installments, plus provincial housing infrastructure programs, from council agendas."),
+    ("bill-140-building-ontario-faster-act", bill_140, "Bill 140, the Building Ontario Faster Act, on council agendas",
+     "Landfill support, planning, heritage and utility board changes, and how 40 councils are responding."),
     ("council-decisions", None, "Ontario council energy decisions, by month",
      "Every public council decision, month by month, with a source for each."),
 ]

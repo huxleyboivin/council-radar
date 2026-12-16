@@ -668,3 +668,15 @@ def test_cancelled_meetings_are_tagged_and_dropped():
     assert tracker._meeting_rank("Committee Meeting (Cancelled)") == 2
     assert tracker._meeting_rank("CANCELLED - Regular Council") == 2
     assert tracker._meeting_rank("Regular Council") == 0
+
+
+def test_bill_140_guide_lists_sourced_agenda_items(tmp_path):
+    from datetime import date
+    from radar import guides
+    paths = guides.write(date(2026, 12, 16), {"Township of Clearview": "township-of-clearview"}, tmp_path)
+    assert "guides/bill-140-building-ontario-faster-act/" in paths
+    html = (tmp_path / "bill-140-building-ontario-faster-act" / "index.html").read_text()
+    assert "section 17.5" in html and "PDS-083-26" in html and "councils/township-of-clearview/" in html
+    assert "Free%20trial%20issue%20-%20Housing" in html and "FAQPage" in html
+    for *_, key in guides.BILL140_ITEMS:
+        assert guides.S[key][1].startswith("https://") and guides.S[key][1] in html.replace("&amp;", "&")
