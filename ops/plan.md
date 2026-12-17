@@ -131,3 +131,9 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
   The Jan 9 review targets (10 reports, 5 calls, 2 paid) stand. A sale before Jan 9 most likely comes from a law-firm pilot or a named planner, so the
   chief of staff now routes 2 to 3 named partners a day with a dated council hook (today Davies Howe, Osler, MHBC).
 - **Fourth housing SEO guide live:** Bill 140 (Building Ontario Faster Act, 2026) on council agendas, 40 councils. Still to write: Bill 17/185/23.
+
+## Update, Dec 17, 2026
+- **The Dec 18 first-sale milestone will be missed:** 0 paying, 0 trials, 0 calls, 0 replies to the 32 logged sends since Dec 10. The Jan 9 review targets (10 reports, 5 calls, 2 paid) stand; the realistic first sale is a law-firm pilot or a team plan from a named partner who replies to a dated council hook.
+- **Named routing keeps going at 2 to 3 law-firm partners a day** with bio-published emails (today Gowling WLG energy and municipal leads, Cassels municipal/planning co-chair). 4 named prospects are ready for today's outreach run.
+- **New energy guide on the Hydro One Sudbury-Barrie transmission line** (23 councils, 26 meetings): first transmission content, which also tests demand for expansion candidate 2 (transmission) before any feed work.
+

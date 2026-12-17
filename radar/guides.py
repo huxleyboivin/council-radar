@@ -777,6 +777,36 @@ S.update({
                        _ESC.format("northperth", "5c2919fb-4f2c-4e3a-9314-7cfa9d75f463", "Agenda", "English")),
 })
 
+
+S.update({
+    "olt_hamilton_dec1": ("City of Hamilton, Council agenda, December 1, 2026 (closed item 13.3, LS26016)",
+        _ESC.format("hamilton", "d0563948-8464-4568-a567-a13cd772f4e4", "Merged", "English")),
+    "olt_southgate_dec2": ("Township of Southgate, Council agenda, December 2, 2026 (item 9.2.2, CAO2026-027)",
+        _ESC.format("southgate", "1704cdf4-c6f7-43c0-8efa-9395132e4aa4", "Merged", "English")),
+    "olt_king_dec7": ("Township of King, Council agenda, December 7, 2026 (closed item 3.1)",
+        _ESC.format("king", "54c1c3ca-8c44-4db7-96e8-91739220f27f", "Agenda", "English")),
+    "olt_brampton": ("City of Brampton, Council agenda, December 9, 2026 (closed item 19.3)",
+        _ESC.format("brampton", "83379f06-75c3-4948-abf0-09d5a1e5e6c7", "Agenda", "English")),
+    "olt_georgina": ("Town of Georgina, Council agenda, December 9, 2026 (closed items 17.1a and 17.1b)",
+        _ESC.format("georgina", "c5faf36f-c926-4a3b-9d80-95f167a822a0", "Agenda", "English")),
+    "olt_hamilton_dec11": ("City of Hamilton, Special Council agenda, December 11, 2026 (confidential report LS26018(a))",
+        _ESC.format("hamilton", "984b6376-5e05-480d-9749-52d104e29917", "Agenda", "English")),
+    "olt_clearview": ("Township of Clearview, Council agenda, December 14, 2026 (by-law 26-82)",
+        _ESC.format("clearview", "b27894ec-ce26-465a-8fc7-ed92cacd5aa5", "Agenda", "English")),
+    "olt_pickering": ("City of Pickering, Special Council agenda, December 14, 2026 (confidential item 3.2)",
+        _ESC.format("pickering", "a98a1bf7-6034-4899-8403-6c6d29e353c3", "Agenda", "English")),
+    "olt_haldimand_dec14": ("Haldimand County, Council in Committee agenda, December 14, 2026 (closed item 3)",
+        _ESC.format("haldimandcounty", "bd732c4d-a1e4-48cc-a11b-1b72bf7f2a1c", "Agenda", "English")),
+    "olt_cobourg": ("Town of Cobourg, Council agenda, December 16, 2026 (motion 8.3)",
+        _ESC.format("cobourg", "87f1edcd-8ab6-4f82-8815-80ace3a8b942", "Agenda", "English")),
+    "olt_southgate_dec16": ("Township of Southgate, Council agenda, December 16, 2026 (correspondence 11.8)",
+        _ESC.format("southgate", "44c3920c-46c5-4d9e-a9fd-a96178e167cc", "Agenda", "English")),
+    "olt_bradford_dec15": ("Town of Bradford West Gwillimbury, Council agenda, December 15, 2026 (correspondence 11.1)",
+        _ESC.format("bradfordwestgwillimbury", "c7455a1c-71a2-4ceb-aab5-4469d416795e", "Agenda", "English")),
+    "olt_grandvalley": ("Town of Grand Valley, Information Items, December 8, 2026 (item 1.1)",
+        _ESC.format("townofgrandvalley", "c5cf1deb-0a37-4798-aef3-fb860b128fa7", "Agenda", "English")),
+})
+
 # (council, what the agenda shows, meeting date, source key). Exact wording from the agenda packages.
 OLT_MATTERS = [
     ("City of Ottawa", "Ontario Land Tribunal settlement on an official plan amendment and zoning by-law amendment for "
@@ -794,6 +824,29 @@ OLT_MATTERS = [
      "2026-11-10", "olt_markham"),
     ("Township of King", "Closed session: litigation matter, direction required, OLT-22-002262 (2472498 Ontario Inc., King Heights)",
      "2026-11-02", "olt_king"),
+    ("City of Hamilton", "Closed session, LS26016: appeal to the Ontario Land Tribunal for 790 Rymal Road East \"for lack of "
+     "decision\" on a zoning by-law amendment (ZAC-24-027) and draft plan of subdivision (25T-202406), Ward 6", "2026-12-01",
+     "olt_hamilton_dec1"),
+    ("Township of Southgate", "Staff report CAO2026-027, 271 Main Street East, Dundalk: appeal to the OLT, with council asked "
+     "to direct which option staff pursue", "2026-12-02", "olt_southgate_dec2"),
+    ("Township of King", "Closed session: litigation matter, direction required, OLT-23-001221 (Bushland Heights)", "2026-12-07",
+     "olt_king_dec7"),
+    ("City of Brampton", "Closed session: OLT appeal OLT-26-000444, 6875 and 6899 Mayfield Road", "2026-12-09", "olt_brampton"),
+    ("Town of Georgina", "Closed session: OLT appeals OLT-26-001070 and 001071 (0 Timberbank Square) and OLT-26-001050 and "
+     "001051 (61, 75 and 95 Holmes Point Road)", "2026-12-09", "olt_georgina"),
+    ("City of Hamilton", "Confidential report LS26018(a): appeal to the OLT on applications UHOPA25004 and RHOPA25005 \"to "
+     "Expand the Urban Boundary to Include White Church Lands\"", "2026-12-11", "olt_hamilton_dec11"),
+    ("Township of Clearview", "By-law 26-82, a zoning by-law for 3001 County Road 124 presented with an explanatory note on the "
+     "Ontario Land Tribunal decision", "2026-12-14", "olt_clearview"),
+    ("City of Pickering", "Confidential memorandum: appeal by 705 Kingston Road Ltd., OLT-25-000595 (OPA 24-003/P and zoning "
+     "amendment A 05/24), with a consultant delegation from Loopstra Nixon LLP", "2026-12-14", "olt_pickering"),
+    ("Haldimand County", "Closed session: verbal update on OLT-26-001069, 7977 Highway 3 West, Dunnville", "2026-12-14",
+     "olt_haldimand_dec14"),
+    ("Town of Cobourg", "Mayor's motion on 202 Second Street: \"the Ontario Land Tribunal has ruled in favour of the Town\", and "
+     "staff are directed not to take part in mediation, negotiation or settlement discussions with the proponents", "2026-12-16",
+     "olt_cobourg"),
+    ("Township of Southgate", "Correspondence: OLT-26-001056 notice of hearing for February 24, 2027", "2026-12-16",
+     "olt_southgate_dec16"),
 ]
 
 # Councils whose fall 2026 agenda packages carried the "Review of the Ontario Land Tribunal and Enhancing Deference to
@@ -805,6 +858,9 @@ OLT_DEFERENCE = [
     ("Municipality of North Perth", "2026-11-09", "", "olt_northperth"),
     ("Township of East Garafraxa", "2026-11-17", "from the City of Guelph, the City of Port Colborne, the Town of Cobourg, "
      "the Township of Blandford-Blenheim and the Township of East Zorra-Tavistock", "olt_eg_info"),
+    ("Town of Grand Valley", "2026-12-08", "the City of Port Colborne's support of the Town of Ingersoll's resolution", "olt_grandvalley"),
+    ("Town of Bradford West Gwillimbury", "2026-12-15", "from the Town of Whitby, recommended to be received and supported",
+     "olt_bradford_dec15"),
 ]
 
 
@@ -832,20 +888,20 @@ def olt_at_council(today: date, slugs: dict, timeline) -> str:
             "specified person or public body that has no interest in the matter may appeal the decision to the Ontario Land Tribunal."),
            ("What is the OLT deference resolution councils are passing around?",
             "A resolution titled \"Review of the Ontario Land Tribunal and Enhancing Deference to Municipal Planning Decisions\". "
-            "This fall it arrived as correspondence on at least five agendas Council Radar reads, carrying resolutions from councils "
+            "This fall it arrived as correspondence on at least seven agendas Council Radar reads, carrying resolutions from councils "
             "including Whitby, Cobourg, Guelph, Port Colborne, Blandford-Blenheim, East Zorra-Tavistock and Ingersoll."),
            ("Where are OLT decisions published?",
             "On the Ontario Land Tribunal's own website, which municipal planning notices such as Kitchener's point residents to. "
             "Council Radar tracks the council side: when an appeal, settlement or instruction appears on an agenda.")]
     body = f"""
 <div class="keyfacts">
-<div class="stat"><strong>{len(OLT_MATTERS)}</strong><span>councils with OLT matters on agendas, Nov 2026</span></div>
+<div class="stat"><strong>{len({r[0] for r in OLT_MATTERS})}</strong><span>councils with OLT matters on agendas, Nov to mid-Dec 2026</span></div>
 <div class="stat"><strong>{len(OLT_DEFERENCE)}</strong><span>agendas carrying the OLT "deference" resolution</span></div>
 <div class="stat"><strong>150</strong><span>Ontario councils read every morning</span></div>
 </div>
-<p>The Ontario Land Tribunal (OLT) hears appeals of planning decisions, from Committee of Adjustment rulings to official plan and zoning amendments. {_src("olt_bradford", "olt_site")} Before a Tribunal hearing or settlement, the matter often passes through council: a closed-session instruction, a settlement report, or a staff update. This page lists the ones that reached the councils Council Radar reads in November 2026, from the agendas themselves.</p>
+<p>The Ontario Land Tribunal (OLT) hears appeals of planning decisions, from Committee of Adjustment rulings to official plan and zoning amendments. {_src("olt_bradford", "olt_site")} Before a Tribunal hearing or settlement, the matter often passes through council: a closed-session instruction, a settlement report, or a staff update. This page lists the ones that reached the councils Council Radar reads in November and December 2026, from the agendas themselves.</p>
 
-<h2>OLT appeals and settlements on council agendas, November 2026</h2>
+<h2>OLT appeals and settlements on council agendas, November and December 2026</h2>
 <table><thead><tr><th>Council</th><th>What the agenda shows</th><th>Meeting</th></tr></thead><tbody>{rows}</tbody></table>
 <p>Closed-session items are listed under the Municipal Act exception for "litigation or potential litigation, including matters before administrative tribunals". {_src("olt_mississauga", "olt_markham")} The agenda tells you a matter is moving; the decision usually follows in open session or at the Tribunal.</p>
 
@@ -858,17 +914,22 @@ def olt_at_council(today: date, slugs: dict, timeline) -> str:
 <li><strong>Settlement instructions show where an appeal is heading.</strong> Mississauga's council took instructions on a revised proposed settlement of the NYX Tannery appeals on November 25, before any Tribunal ruling. {_src("olt_mississauga")}</li>
 <li><strong>Old files come back.</strong> King's November 2 agenda carried OLT-22-002262, a file number from 2022. {_src("olt_king")}</li>
 <li><strong>Small councils have Tribunal files too.</strong> Kincardine, East Garafraxa and Wasaga Beach all had OLT items in the same month. {_src("olt_kincardine", "olt_eastgarafraxa", "olt_wasaga")}</li>
+<li><strong>Urban boundary fights go to the Tribunal.</strong> Hamilton's council took a confidential report on an appeal over expanding its urban boundary to include the White Church lands on December 11. {_src("olt_hamilton_dec11")}</li>
+<li><strong>A Tribunal win can end talks.</strong> After the OLT ruled for the Town on 202 Second Street, Cobourg's mayor moved that staff not take part in any mediation or settlement discussions with the proponents. {_src("olt_cobourg")}</li>
 </ul>
 <p>Related: <a href="{root}housing.html">the Land Development &amp; Housing edition</a> · <a href="{root}guides/">all guides</a></p>
 {_faq_html(faq)}
 {_housing_cta(root)}
 {_sources("olt_ottawa", "olt_mississauga", "olt_kincardine", "olt_wasaga", "olt_eastgarafraxa", "olt_markham", "olt_king",
-          "olt_haldimand", "olt_northgrenville", "olt_georgianbluffs", "olt_northperth", "olt_eg_info", "olt_bradford", "olt_kitchener", "olt_site")}"""
+          "olt_haldimand", "olt_northgrenville", "olt_georgianbluffs", "olt_northperth", "olt_eg_info", "olt_bradford", "olt_kitchener",
+          "olt_hamilton_dec1", "olt_southgate_dec2", "olt_king_dec7", "olt_brampton", "olt_georgina", "olt_hamilton_dec11",
+          "olt_clearview", "olt_pickering", "olt_haldimand_dec14", "olt_cobourg", "olt_southgate_dec16", "olt_grandvalley",
+          "olt_bradford_dec15", "olt_site")}"""
     return _page("ontario-land-tribunal-council-agendas", "Ontario Land Tribunal appeals and settlements at council",
                  "Which Ontario councils had Ontario Land Tribunal appeals, settlements and instructions on their agendas in "
-                 "November 2026, and the OLT review resolution councils are circulating. Every item sourced to the agenda.",
+                 "November and December 2026, and the OLT review resolution councils are circulating. Every item sourced to the agenda.",
                  "Ontario Land Tribunal matters on council agendas",
-                 "OLT appeals, settlements and closed-session instructions from Ontario council agendas, November 2026, each linked to the council's own document.",
+                 "OLT appeals, settlements and closed-session instructions from Ontario council agendas, November and December 2026, each linked to the council's own document.",
                  body, today, crumb="OLT matters at council", faq=faq)
 
 
@@ -1192,6 +1253,128 @@ def bill_140(today: date, slugs: dict, timeline) -> str:
                  body, today, crumb="Bill 140 at council", faq=faq)
 
 
+S.update({
+    "sbtl_mcdougall_nov": ("Municipality of McDougall, Council agenda, November 18, 2026 (item 18.10)",
+                           _ESC.format("mcdougall", "d36cda8a-4780-4039-bcff-8a03d39fd046", "Agenda", "English")),
+    "sbtl_arch_info": ("Township of The Archipelago, agenda, November 19, 2026 (item 5.6)",
+                       _ESC.format("thearchipelago", "ad8f79e6-f009-4708-adf8-81c4b643521d", "Agenda", "English")),
+    "sbtl_arch_res": ("Township of The Archipelago, Council agenda, November 20, 2026 (item 15.5)",
+                      _ESC.format("thearchipelago", "f604a387-86ab-4777-92af-eaa5be236b30", "Merged", "English")),
+    "sbtl_hamilton": ("City of Hamilton, Council communications, November 27, 2026 (CWCL 423-2026)",
+                      _ESC.format("hamilton", "7edb4831-0cbe-4c94-8d56-8a7f88639c35", "Agenda", "English")),
+    "sbtl_kitchener": ("City of Kitchener, Council information package, November 27, 2026 (item 2.1)",
+                       _ESC.format("kitchener", "5cc382c9-d61e-4b10-9820-b6d91a7bd9b0", "Agenda", "English")),
+    "sbtl_durham": ("Region of Durham, Council information package, November 27, 2026 (item 5.5)",
+                    _ESC.format("durhamregion", "028e65cd-2c88-4df2-b03b-56c41442dd71", "Agenda", "English")),
+    "sbtl_guelph": ("City of Guelph, Council information items, November 27, 2026 (item 3.1)",
+                    _ESC.format("guelph", "df87e214-2e66-4b3d-927e-678ec88ba46a", "Agenda", "English")),
+    "sbtl_georgianbluffs": ("Township of Georgian Bluffs, Council agenda, December 2, 2026 (item 9.2.10)",
+                            _ESC.format("georgianbluffs", "2a8d5ca6-8f4b-4d82-8efb-2ccb4434873e", "Agenda", "English")),
+    "sbtl_eastgara": ("Township of East Garafraxa, Council agenda, December 8, 2026 (items 2.3.1 and 3.1.1)",
+                      _ESC.format("eastgarafraxa", "20f2ca1a-d2bc-48eb-aee8-52999a3adb77", "Agenda", "English")),
+    "sbtl_tweed": ("Municipality of Tweed, Council agenda, December 8, 2026 (item 12.12.1)",
+                   _ESC.format("tweed", "40949aec-83ea-4073-988e-97fc26282211", "Agenda", "English")),
+    "sbtl_huronshores": ("Municipality of Huron Shores, Council agenda, December 9, 2026 (item 9.14)",
+                         _ESC.format("huronshores", "29a5baaf-8353-4b88-bcb6-8725c8446c21", "Agenda", "English")),
+    "sbtl_clearview": ("Township of Clearview, Council agenda, December 14, 2026 (item 8.10)",
+                       _ESC.format("clearview", "b27894ec-ce26-465a-8fc7-ed92cacd5aa5", "Agenda", "English")),
+    "sbtl_mcdougall_dec": ("Municipality of McDougall, Council agenda, December 16, 2026 (item 19.5)",
+                           _ESC.format("mcdougall", "9af02a7d-c34f-4724-bae4-8e0c58e41cbb", "Agenda", "English")),
+})
+
+# Counted from the agenda packages Council Radar read, November 16 to December 16, 2026 (data/excerpts).
+SBTL_COUNCILS, SBTL_MEETINGS = 23, 26
+
+# (council, what the agenda shows, meeting date, kind, source key). Wording from the agenda packages themselves.
+SBTL_ITEMS = [
+    ("Municipality of McDougall", "Correspondence item \"Hydro One Sudbury–Barrie transmission line\": The Archipelago's "
+     "resolution and the Town of Parry Sound's resolution 2026-145 supporting it on route selection", "2026-12-16",
+     "Supporting resolution", "sbtl_mcdougall_dec"),
+    ("Township of Clearview", "Councillor Brooks' resolution to \"support the Township of The Archipelago and other neighboring "
+     "municipalities\" and ask Hydro One for \"a clear and transparent explanation\" of how the corridor alternatives were "
+     "identified, and to prioritize avoiding impacts on private property, prime agricultural land and sensitive lands",
+     "2026-12-14", "Supporting resolution", "sbtl_clearview"),
+    ("Municipality of Huron Shores", "The Archipelago's resolution, \"Hydro One Sudbury to Barrie Transmission Line Project\", "
+     "in correspondence", "2026-12-09", "Correspondence", "sbtl_huronshores"),
+    ("Township of East Garafraxa", "The Archipelago's resolution, on the same agenda as an IESO presentation on South Georgian "
+     "Bay/Muskoka regional electricity planning", "2026-12-08", "Correspondence", "sbtl_eastgara"),
+    ("Municipality of Tweed", "The Archipelago's \"Request of Support Resolution\" on route selection and municipal impacts",
+     "2026-12-08", "Request for support", "sbtl_tweed"),
+    ("Township of Georgian Bluffs", "The Archipelago's resolution on route selection and municipal impacts, on the consent agenda",
+     "2026-12-02", "Correspondence", "sbtl_georgianbluffs"),
+    ("City of Hamilton", "CWCL 423-2026: the Archipelago resolution \"Respecting Hydro One Sudbury Barrie Transmission Line "
+     "Project Route Selection and Municipal Impacts\"", "2026-11-27", "Correspondence", "sbtl_hamilton"),
+    ("City of Kitchener", "Information package item 2.1, the Archipelago resolution on the project", "2026-11-27",
+     "Correspondence", "sbtl_kitchener"),
+    ("Region of Durham", "The Archipelago's resolution \"passed at their Council meeting held on November 20, 2026\"",
+     "2026-11-27", "Correspondence", "sbtl_durham"),
+    ("City of Guelph", "Information item 3.1, the Archipelago resolution on the project", "2026-11-27", "Correspondence",
+     "sbtl_guelph"),
+    ("Township of The Archipelago", "Resolution 15.5: the corridor \"includes portions of the Township of The Archipelago, "
+     "primarily within Wards 5 and 6, potentially affecting private properties\" and the environment", "2026-11-20",
+     "Originating resolution", "sbtl_arch_res"),
+    ("Township of The Archipelago", "Information item 5.6, \"Sudbury Barrie Transmission Line\"", "2026-11-19", "Report",
+     "sbtl_arch_info"),
+    ("Municipality of McDougall", "Hydro One environmental planner on \"Sudbury Barrie Transmission Line Project - Route "
+     "Alternatives\"; Seguin Township resolution 2026-265, \"Opposition to Proposed Route\"; minutes of three SBTL Task Force "
+     "meetings (Sept 23, Oct 21 and Nov 16, 2026) with Hydro One's response; a document on injurious affection along "
+     "high-voltage transmission corridors", "2026-11-18", "Hydro One presentation, task force", "sbtl_mcdougall_nov"),
+]
+
+
+def sudbury_barrie_line(today: date, slugs: dict, timeline) -> str:
+    root = "../../"
+    d = lambda s: date.fromisoformat(s).strftime("%B %-d")  # noqa: E731
+    items = sorted(SBTL_ITEMS, key=lambda r: r[2], reverse=True)
+    rows = "".join(f"<tr><td>{_muni(c, c, slugs, root)}</td><td>{_e(kind)}</td><td>{_e(what)}</td><td>{d(when)} {_src(k)}</td></tr>"
+                   for c, what, when, kind, k in items)
+    faq = [("What is the Sudbury-Barrie transmission line?",
+            "A Hydro One project under a Class Environmental Assessment. Council resolutions describe it as approximately 300 "
+            "kilometres of new 500-kilovolt transmission infrastructure between the Hanmer Transformer Station near Sudbury and "
+            "the Essa Transformer Station near Barrie."),
+           ("Why are councils passing resolutions about it?",
+            "Over route selection. The Township of The Archipelago's November 20, 2026 resolution says the corridor includes parts "
+            "of its Wards 5 and 6, potentially affecting private properties. It was circulated to councils across Ontario, and "
+            "Clearview (December 14) and the Town of Parry Sound passed resolutions supporting it."),
+           ("What are councils asking Hydro One for?",
+            "Clearview's resolution asks Hydro One to explain, with technical documentation, how it narrowed the study area to the "
+            "current corridor alternatives, to prioritize avoiding impacts on private property, prime agricultural land and "
+            "environmentally sensitive lands, and to assess impacts on municipal interests such as land use, roads and "
+            "emergency services."),
+           ("Is there a municipal task force?",
+            "McDougall's November 18, 2026 agenda includes the minutes of three Sudbury Barrie Transmission Line Task Force meetings "
+            "(September 23, October 21 and November 16, 2026), its terms of reference and a Hydro One response, alongside a Hydro One "
+            "presentation on route alternatives and Seguin Township's resolution opposing the proposed route.")]
+    body = f"""
+<div class="keyfacts">
+<div class="stat"><strong>{SBTL_COUNCILS}</strong><span>councils with the Sudbury-Barrie line on their agendas, Nov 16 to Dec 16, 2026</span></div>
+<div class="stat"><strong>{SBTL_MEETINGS}</strong><span>meetings that listed a presentation, resolution or letter on it</span></div>
+<div class="stat"><strong>500 kV</strong><span>about 300 km from Hanmer TS near Sudbury to Essa TS near Barrie</span></div>
+</div>
+<p>Hydro One's Sudbury-Barrie Transmission Line Project, about 300 km of new 500-kilovolt line, is under a Class Environmental Assessment. {_src("sbtl_clearview", "sbtl_arch_res")} Since mid-November, a resolution from the Township of The Archipelago on route selection and municipal impacts has travelled from council to council, councils along the corridor have passed their own resolutions, and Hydro One has presented route alternatives. This page lists what Council Radar found on the agendas it read, each linked to the council's own document.</p>
+
+<h2>Sudbury-Barrie line items on council agendas</h2>
+<div class="scroll"><table class="tbl"><thead><tr><th>Council</th><th>Kind</th><th>What the agenda shows</th><th>Meeting</th></tr></thead><tbody>{rows}</tbody></table></div>
+
+<h2>What to watch for</h2>
+<ul>
+<li><strong>Route selection.</strong> Clearview, backing The Archipelago, asks Hydro One to publish the rationale and evaluation criteria behind the corridor alternatives. {_src("sbtl_clearview", "sbtl_arch_res")}</li>
+<li><strong>Opposition along the route.</strong> Seguin Township passed a resolution opposing the proposed route, and a municipal task force has met three times. {_src("sbtl_mcdougall_nov")}</li>
+<li><strong>Supporting resolutions.</strong> Clearview and the Town of Parry Sound have formally backed The Archipelago. {_src("sbtl_clearview", "sbtl_mcdougall_dec")}</li>
+<li><strong>Regional electricity planning.</strong> The IESO is presenting South Georgian Bay/Muskoka regional planning to councils at the same time. {_src("sbtl_eastgara")}</li>
+</ul>
+<p>Related: <a href="{root}guides/municipal-support-resolution/">municipal support resolutions</a> · <a href="{root}guides/where-ontario-councils-stand/">where Ontario councils stand on energy projects</a> · <a href="{root}guides/lt2-window-2/">LT2 Window 2</a> · <a href="{root}guides/bill-140-building-ontario-faster-act/">Bill 140 on council agendas</a></p>
+{_faq_html(faq)}
+{_cta(root, "Township of Clearview|Municipality of McDougall|Township of The Archipelago")}
+{_sources(*sorted({r[4] for r in items}))}"""
+    return _page("sudbury-barrie-transmission-line", "Sudbury-Barrie transmission line: council agendas",
+                 "Hydro One's 500 kV Sudbury-Barrie transmission line on Ontario council agendas: route selection resolutions, "
+                 "the Archipelago resolution, Hydro One presentations and the municipal task force. Every item sourced.",
+                 "Hydro One's Sudbury-Barrie transmission line on Ontario council agendas",
+                 "Route-selection resolutions, Hydro One presentations and task force minutes from Ontario council agendas, each linked to the council's own document.",
+                 body, today, crumb="Sudbury-Barrie line at council", faq=faq)
+
+
 CATEGORY_LABELS = {"support_granted": "Support granted", "support_denied": "Support refused or not yet given",
                    "policy_protocol": "New protocol or criteria"}
 
@@ -1255,13 +1438,15 @@ PAGES = [
     ("long-lead-time-rfp", long_lead_time, "IESO Long Lead-Time RFP: deadline and council support",
      "Hydro and long-duration storage on 40-year contracts, and the council support each proposal needs."),
     ("ontario-land-tribunal-council-agendas", olt_at_council, "Ontario Land Tribunal matters on council agendas",
-     "OLT appeals, settlements and the OLT review resolution, from November 2026 council agendas."),
+     "OLT appeals, settlements and the OLT review resolution, from November and December 2026 council agendas."),
     ("development-charges-council-agendas", dev_charges, "Development charges on Ontario council agendas",
      "Indexing, background studies, exemptions, deferrals and OLT appeals of development charges, from council agendas."),
     ("housing-accelerator-fund-council-agendas", haf_at_council, "The Housing Accelerator Fund on Ontario council agendas",
      "HAF updates, annual reports and installments, plus provincial housing infrastructure programs, from council agendas."),
     ("bill-140-building-ontario-faster-act", bill_140, "Bill 140, the Building Ontario Faster Act, on council agendas",
      "Landfill support, planning, heritage and utility board changes, and how 40 councils are responding."),
+    ("sudbury-barrie-transmission-line", sudbury_barrie_line, "Hydro One's Sudbury-Barrie transmission line at council",
+     "Route-selection resolutions, Hydro One presentations and the task force, from 23 councils' agendas."),
     ("council-decisions", None, "Ontario council energy decisions, by month",
      "Every public council decision, month by month, with a source for each."),
 ]

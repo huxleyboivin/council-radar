@@ -473,6 +473,7 @@ def test_olt_guide_lists_sourced_agenda_items(tmp_path):
     assert "guides/ontario-land-tribunal-council-agendas/" in paths
     html = (tmp_path / "ontario-land-tribunal-council-agendas" / "index.html").read_text()
     assert "2175 Prince of Wales Drive" in html and "NYX Tannery" in html
+    assert "White Church" in html and "OLT-26-001056" in html
     assert "Free%20trial%20issue%20-%20Housing" in html and "housing.html" in html
     for _, _, _, key in guides.OLT_MATTERS + [(None, None, None, k) for *_, k in guides.OLT_DEFERENCE]:
         assert guides.S[key][1].startswith("https://") and guides.S[key][1] in html.replace("&amp;", "&")
@@ -679,4 +680,16 @@ def test_bill_140_guide_lists_sourced_agenda_items(tmp_path):
     assert "section 17.5" in html and "PDS-083-26" in html and "councils/township-of-clearview/" in html
     assert "Free%20trial%20issue%20-%20Housing" in html and "FAQPage" in html
     for *_, key in guides.BILL140_ITEMS:
+        assert guides.S[key][1].startswith("https://") and guides.S[key][1] in html.replace("&amp;", "&")
+
+
+def test_sudbury_barrie_guide_lists_sourced_agenda_items(tmp_path):
+    from datetime import date
+    from radar import guides
+    paths = guides.write(date(2026, 12, 17), {"Township of Clearview": "township-of-clearview"}, tmp_path)
+    assert "guides/sudbury-barrie-transmission-line/" in paths
+    html = (tmp_path / "sudbury-barrie-transmission-line" / "index.html").read_text()
+    assert "Hanmer" in html and "Essa" in html and "councils/township-of-clearview/" in html
+    assert "FAQPage" in html and "2026-265" in html
+    for *_, key in guides.SBTL_ITEMS:
         assert guides.S[key][1].startswith("https://") and guides.S[key][1] in html.replace("&amp;", "&")
