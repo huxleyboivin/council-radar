@@ -9,7 +9,8 @@
   const TO = "councilradaron@gmail.com";
   const PAID = "https://buy.stripe.com/eVqaEZ3ZGbwjc1Qdm38Vi00";
   const TEAM = "https://buy.stripe.com/4gM8wRfIo9ob4zobdV8Vi01";
-  // Two editions, each with its own Stripe product. Housing checkouts keep their existing client_reference_id=housing tag.
+  // Energy and Housing each have their own Stripe product. Housing checkouts keep their client_reference_id=housing tag.
+  // Data centres (2026-12-17) uses the Energy links, always tagged client_reference_id=datacentres.
   const HOUSING_PAID = "https://buy.stripe.com/eVqeVfcwceIv5Ds4Px8Vi02";
   const HOUSING_TEAM = "https://buy.stripe.com/4gM00l67O6bZ5DschZ8Vi03";
   const cfg = window.CRStart = Object.assign({context: () => ({})}, window.CRStart || {});
@@ -17,7 +18,8 @@
   const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   const EDITIONS = {
     energy: {label: "Energy projects", short: "Energy", paid: PAID, team: TEAM},
-    housing: {label: "Land development & housing", short: "Housing", paid: HOUSING_PAID, team: HOUSING_TEAM}
+    housing: {label: "Land development & housing", short: "Housing", paid: HOUSING_PAID, team: HOUSING_TEAM},
+    datacentres: {label: "Data centres & large loads", short: "Data Centres", paid: PAID, team: TEAM}
   };
   const core = n => fold(n.replace(/^(City|Town|Township|Municipality|County|Village|Region|United Counties|Regional Municipality) of /, "").replace(/ County$/, ""));
 
@@ -70,6 +72,7 @@
   .crs-pay small{display:block;font-weight:500;color:#52607A;font-size:.82rem}
   .crs-ed{border:0;margin:0 0 .4rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
   .crs-ed legend{padding:0;width:100%}
+  .crs-ed label:last-child{grid-column:1/-1}
   .crs-ed label{position:relative;display:block;margin:0;cursor:pointer}
   .crs-ed input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
   .crs-ed span{display:block;height:100%;box-sizing:border-box;border:1.5px solid #D5DCE5;border-radius:10px;padding:.65rem .75rem;font:700 .95rem/1.25 "Public Sans",system-ui,sans-serif;color:#14284B;transition:border-color .15s,background .15s}
@@ -101,6 +104,7 @@
       <fieldset class="crs-ed"><legend class="crs-step"><i>1</i>Your edition</legend>
         <label><input type="radio" name="crs-ed" value="energy"><span>Energy projects<small>Solar, wind, storage, support votes</small></span></label>
         <label><input type="radio" name="crs-ed" value="housing"><span>Land development &amp; housing<small>Rezonings, OPAs, subdivisions, OLT</small></span></label>
+        <label><input type="radio" name="crs-ed" value="datacentres"><span>Data centres &amp; large loads<small>Pauses, zoning studies, sites, power and water</small></span></label>
       </fieldset>
       <p class="crs-step"><i>2</i>Your councils</p>
       <ul class="crs-chips" id="crs-chips"></ul>
@@ -157,8 +161,8 @@
     $("crs-mailto").textContent = gmail ? "Email app" : "Open in my email app";
     $("crs-hint").textContent = ok ? "It sends from your own email, so you can reply to Huxley directly. You'll hear back within one business day." : "Enter your work email to continue.";
     const ed = EDITIONS[edition];
-    const ref = edition === "housing" ? "housing" : ("s_" + picked.map(n => core(n).replace(/ /g, "-")).join("_")).slice(0, 200);
-    const q = (email && ok ? "prefilled_email=" + e(email) + "&" : "") + (picked.length || edition === "housing" ? "client_reference_id=" + e(ref) : "");
+    const ref = edition === "housing" ? "housing" : edition === "datacentres" ? "datacentres" : ("s_" + picked.map(n => core(n).replace(/ /g, "-")).join("_")).slice(0, 200);
+    const q = (email && ok ? "prefilled_email=" + e(email) + "&" : "") + (picked.length || edition !== "energy" ? "client_reference_id=" + e(ref) : "");
     $("crs-paid").href = ed.paid + (q ? "?" + q.replace(/&$/, "") : "");
     $("crs-team").href = ed.team + (q ? "?" + q.replace(/&$/, "") : "");
     dlg.querySelectorAll('input[name="crs-ed"]').forEach(r => { r.checked = r.value === edition; });
@@ -222,7 +226,7 @@
     if (!a || dlg.contains(a) || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     const o = a.dataset.councils ? {councils: a.dataset.councils.split("|")} : {};
-    const ed = a.dataset.edition || (/Housing/.test(a.getAttribute("href") || "") ? "housing" : "");
+    const ed = a.dataset.edition || (/Housing/.test(a.getAttribute("href") || "") ? "housing" : /Data%20Centres/.test(a.getAttribute("href") || "") ? "datacentres" : "");
     if (ed) o.edition = ed;
     open(o);
   });

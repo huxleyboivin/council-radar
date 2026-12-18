@@ -137,3 +137,5 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
 - **Named routing keeps going at 2 to 3 law-firm partners a day** with bio-published emails (today Gowling WLG energy and municipal leads, Cassels municipal/planning co-chair). 4 named prospects are ready for today's outreach run.
 - **New energy guide on the Hydro One Sudbury-Barrie transmission line** (23 councils, 26 meetings): first transmission content, which also tests demand for expansion candidate 2 (transmission) before any feed work.
 
+
+- **Third edition live (expansion run, evening):** Data Centres & Large Loads, `site/data-centres.html`, same prices, Energy Stripe links tagged `client_reference_id=datacentres`. Volume is thin (9 meetings, 6 councils in 45 days), so sell teams and the $990 pilot, with Hamilton's January 12 pause motion as the hook. Details: `ops/expansion/2026-12-17-data-centres-launch.md`.

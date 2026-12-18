@@ -26,7 +26,16 @@ HOUSING_SECTIONS = [
     ("provincial_rollout", "Provincial rules, local rollout"),
     ("other_relevant", "Also on the radar"),
 ]
-SECTIONS_BY_FEED = {"housing": HOUSING_SECTIONS}
+DATACENTRE_SECTIONS = [
+    ("pause_icbl", "Pauses and interim control by-laws"),
+    ("site_application", "Sites and applications"),
+    ("land_use_policy", "Zoning, official plan and studies"),
+    ("servicing_power", "Water, wastewater and power"),
+    ("provincial_response", "Responses to the Province"),
+    ("delegation", "Coming up: delegations and presentations"),
+    ("other_relevant", "Also on the radar"),
+]
+SECTIONS_BY_FEED = {"housing": HOUSING_SECTIONS, "datacentres": DATACENTRE_SECTIONS}
 LARGEST_MIN_UNITS = 100
 STATUS_LABEL = {"decided": "Decided", "recommended": "Staff recommendation", "on_agenda": "On agenda",
                 "presented": "Presented", "information": "For information"}

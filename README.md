@@ -6,11 +6,13 @@ AI-read Ontario council agendas, sold as narrow weekly alert feeds (`feeds.yaml`
   confirmations, energy-siting protocols, zoning and delegations (site/index.html, site/sample.html).
 - **Ontario Land Development & Housing** (launched 2026-11-24): OPAs, ZBLAs, subdivisions and condos,
   site plans, OLT settlements, development charges and housing funding (site/housing.html).
+- **Ontario Data Centres & Large Loads** (launched 2026-12-17): pauses and interim control by-laws, zoning studies,
+  site applications, power and water servicing (site/data-centres.html).
 - **Enterprise pilot**: $990/month, invoiced: watchlists, 24-hour alerts, CSV export, a named analyst
   (`ops/expansion/2026-11-23-enterprise-tier.md`).
 
 Prices: $59/month founding, $249/month team (5 people), via Stripe payment links, one Stripe product per edition
-(see `ops/stripe.md`). Business operations, agents and standing approvals: `ops/plan.md`, `ops/approvals.md`.
+(data centres shares the Energy product, tagged; see `ops/stripe.md`). Business operations, agents and standing approvals: `ops/plan.md`, `ops/approvals.md`.
 
 ## How it runs (no human in the loop)
 

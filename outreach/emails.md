@@ -134,3 +134,26 @@ Thank you for your time,
 Huxley Boivin
 Council Radar · 230 Regina Street North, Waterloo, ON
 If you'd rather not hear from me again, just reply "no thanks" and I won't follow up.
+
+---
+
+## J. Data centres: developer, operator, landlord, or law firm that has published on the Playbook
+
+**Subject:** Which Ontario councils are pausing data centres, weekly
+
+Hi [first name],
+
+My name is Huxley Boivin, and I run Council Radar, a weekly brief on what Ontario councils are deciding. [One sourced, specific reason: e.g. "I read your note on Ontario's data centre playbook" or "I saw [company]'s site in [municipality]".]
+
+The Province sets the grid rules, but councils still decide the land use, and they're splitting. Toronto approved a one-year pause on December 10, while Hamilton turned one down in July and has a new motion going to committee on January 12. [Check both facts are still current before sending.]
+
+Every Monday I send the pauses, zoning studies, site applications and servicing decisions from the roughly 150 councils we read, each linked to the council's own document. It's a narrow brief, so some weeks are only an item or two.
+
+If you'd like to see it, just reply "sample" and I'll send it over. The founding rate is $59 a month, a team of five is $249, and I'd be glad to set up two free issues first.
+
+Thank you for your time,
+Huxley Boivin
+Council Radar · 230 Regina Street North, Waterloo, ON
+If you'd rather not hear from me again, just reply "no thanks" and I won't follow up.
+
+(Reply links: https://getcouncilradar.ca/data-centres.html. Link-free like A–C. We don't read Toronto, Burlington or Sault Ste. Marie: never imply we do.)

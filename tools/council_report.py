@@ -146,7 +146,7 @@ def render(council: str, items: list[dict], meetings: list[tuple[str, str, str]]
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("council")
-    ap.add_argument("--feed", choices=["energy", "housing", "both"], default="both")
+    ap.add_argument("--feed", choices=["energy", "housing", "datacentres", "both"], default="both")
     ap.add_argument("--since", default=TERM_START)
     ap.add_argument("--max-items", type=int, default=10)
     a = ap.parse_args(argv)

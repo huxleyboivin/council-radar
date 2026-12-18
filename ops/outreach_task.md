@@ -56,6 +56,11 @@ Files: `outreach/prospects.csv` (research list), `outreach/log.csv` (every email
    land-use law groups named as applicants, agents or counsel in `python -m radar pending --feed housing` and
    `data/issues/*-housing-findings.json` (template H), using only addresses they publish for business contact. Same hard
    limits; housing and energy sends share the 20-per-run ceiling. Buyer types and examples: `ops/expansion/2026-11-23-housing-buyers.md`.
+   **Data centres edition (since 2026-12-17):** prospect data centre developers and operators, industrial landlords marketing
+   data-centre-ready sites, power developers offering bring-your-own generation, and law or planning firms that have published on
+   the Playbook or on municipal pauses (named authors first). Template J, or E for the $990 pilot. Same hard limits and the shared
+   20-per-run ceiling. Never contact residents, delegations or advocacy groups named on agendas. Buyer types and firms:
+   `ops/expansion/2026-11-26-data-centres.md`; current facts and sources: `samples/datacentres-sample.md`. Segment `datacentres`.
    **Start from `outreach/agenda_leads.csv` (since 2026-11-27).** `python tools/agenda_leads.py --write` ranks the firms
    named next to "submitted by / Agent: / Applicant: / on behalf of" in our housing excerpts (corporate names only,
    already-contacted orgs dropped). Each row has the agenda URL to use as `personalization_source_url`. It never

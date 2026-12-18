@@ -61,3 +61,23 @@ Run the same steps for `--feed housing` after the energy issue:
   send it to councilradaron@gmail.com as "[Preview] Housing".
 - **Sample:** if this week's issue has stronger items than `samples/housing-sample.md`, refresh the sample with them and run
   `python samples/build_housing_html.py` so site/housing.html shows the latest.
+
+## Data centres edition (launched 2026-12-17)
+Run the same steps for `--feed datacentres` after the housing issue:
+- **Subscribers:** it shares the Energy Stripe product, so an Energy payment tagged `client_reference_id=datacentres` is a data
+  centres subscriber: set `feed` to `datacentres`. If the receipt doesn't show the tag, check the checkout session before
+  assuming energy. Someone on several editions gets a comma-separated `feed` (`energy,datacentres`). Trial emails with subject
+  "Free trial issue - Data Centres" or ending "- Data Centres" become `trial` with `feed=datacentres`.
+- **Read:** `python -m radar pending --feed datacentres`. Volume is low (9 meetings in 6 municipalities, Nov 3 to Dec 15), so keep every
+  real item: pauses and interim control by-laws, studies, zoning and OP policy, site applications, servicing, delegations, and
+  responses to the Playbook, Bill 40 or Bill 158. Drop the municipality's own IT "data centre" budget lines and Bill 140 items
+  misnamed "Bill 40". An agenda and its later minutes are one item: report the outcome. Same evidence rules as energy.
+- **Render:** write /tmp/datacentres_findings.json, then `python -m radar render --feed datacentres --findings /tmp/datacentres_findings.json`
+  (no `--mark-done`).
+- **Send:** one email per `active` or `trial` reader whose `feed` includes `datacentres`, with the trial line (links:
+  https://buy.stripe.com/eVqaEZ3ZGbwjc1Qdm38Vi00?client_reference_id=datacentres and
+  https://buy.stripe.com/4gM8wRfIo9ob4zobdV8Vi01?client_reference_id=datacentres) and footer. With no items, still send the short
+  "no new items" issue, so a quiet week is never silent. If nobody gets this edition yet, skip the send and report the item count.
+- **Sample and board:** refresh `samples/datacentres-sample.md` when there are stronger items. Its "Where the pauses stand" table is the
+  board at the top of the page: update a row only from a linked source, change the "As of" date, then run
+  `python samples/build_datacentres_html.py`. **Next date: Hamilton Planning Committee, January 12, 2027 (pause motion).**

@@ -189,7 +189,7 @@ def hero(projects: list[dict], data: dict, secs: list[tuple[str, int]], week: st
              f'<strong>{data["councils"]} of the {data["read"]} councils</strong> we read.') if data["meetings"] else ""
     return f"""
 <header class="hs-top"><a class="hs-brand" href="index.html">Council Radar</a>
-<nav aria-label="Editions"><a href="index.html">Energy edition</a><a href="housing.html" aria-current="page">Housing edition</a></nav>
+<nav aria-label="Editions"><a href="index.html">Energy edition</a><a href="housing.html" aria-current="page">Housing edition</a><a href="data-centres.html">Data centres</a></nav>
 <a class="hs-cta-sm" href="{TRIAL}" data-start data-edition="housing">Start free</a></header>
 <section class="hs-hero" aria-labelledby="hs-h1">
 <div class="hs-copy">

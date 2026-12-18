@@ -551,13 +551,85 @@ def test_start_panel_offers_both_editions():
     assert 'edition === "housing" ? "housing"' in js        # housing checkouts keep client_reference_id=housing
 
 
-# --- data centres beta feed (collect-only, 2026-11-26) ---
+# --- data centres edition (beta 2026-11-26, launched 2026-12-17) ---
 
-def test_datacentres_feed_is_collect_only():
-    feeds = prefilter.load_feeds()
-    dc = feeds["datacentres"]
-    assert dc.collect and not dc.enabled          # excerpts saved daily, never built or sent
-    assert "pause_icbl" in dc.categories and "other_relevant" in dc.categories
+def _datacentres_builder():
+    import importlib.util
+    from radar import config
+    spec = importlib.util.spec_from_file_location("build_datacentres_html", config.ROOT / "samples" / "build_datacentres_html.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_datacentres_feed_is_live():
+    from radar import digest
+    dc = prefilter.load_feeds()["datacentres"]
+    assert dc.enabled                             # launched 2026-12-17 (ops/approvals.md)
+    assert {k for k, _ in digest.DATACENTRE_SECTIONS} == set(dc.categories)
+
+
+def test_datacentres_bill_patterns():
+    feed = prefilter.load_feeds()["datacentres"]
+    # Clearview, Dec 14 2026: the agenda misnames Bill 140 (landfills) as Bill 40
+    assert prefilter.excerpt("ERO Notice 026-1114 Bill 40, The Building Ontario Faster Act, 2026", feed) == (0, "")
+    assert prefilter.excerpt("Bill 140, the Building Ontario Faster Act, 2026", feed) == (0, "")
+    assert prefilter.excerpt("Comments on Bill 158, Strengthening Sovereignty and Affordability Act, 2026", feed)[0] >= 1
+
+
+def test_datacentres_issue_renders_its_sections():
+    from radar import digest
+    _, body = digest.render([{"category": "pause_icbl", "headline": "H", "municipality": "City of X", "status": "on_agenda"}],
+                            "Council Radar: Data Centres", date(2026, 12, 21), feed="datacentres")
+    assert "## Pauses and interim control by-laws" in body
+
+
+def test_datacentres_sample_items_are_quoted_and_sourced():
+    """Every item quotes text that is really in the excerpt of the agenda it links to."""
+    import re
+    from radar import config
+    md = (config.ROOT / "samples" / "datacentres-sample.md").read_text()
+    texts = {}
+    for f in (config.ROOT / "data" / "excerpts").glob("*/*.json"):
+        d = json.loads(f.read_text())
+        texts[d["url"]] = texts.get(d["url"], "") + " " + " ".join(d["excerpt"].split())
+    items = re.split(r"\n### ", md)[1:]
+    councils = {i.split(":")[0] for i in items}
+    assert f"**{len(items)} items from {len(councils)} municipalities in this sample.**" in md
+    for item in items:
+        url = re.findall(r"\((https://pub-[^)]+)\)", item)[-1]
+        quotes = re.findall(r'"([^"]+)"', item)
+        assert quotes, item[:60]
+        for q in quotes:
+            assert q in texts[url], (item[:60], q)
+
+
+def test_datacentres_page_is_live_and_tagged(tmp_path):
+    from radar import config
+    page = (config.ROOT / "site" / "data-centres.html").read_text()
+    assert page.count(config.ANALYTICS_TAG) == 1 and page.count("<h1") == 1
+    for link in ("eVqaEZ3ZGbwjc1Qdm38Vi00", "4gM8wRfIo9ob4zobdV8Vi01"):
+        assert page.count(link) == page.count(f"{link}?client_reference_id=datacentres") >= 2   # never an untagged link
+    assert "Free%20trial%20issue%20-%20Data%20Centres" in page and 'window.CRStart={edition:"datacentres"}' in page
+    assert 'Checkout shows "Council Radar: Ontario Energy"' in page     # shared Stripe product is disclosed
+    assert 'href="data-centres.html"' in (config.ROOT / "site" / "index.html").read_text()
+    js = (config.ROOT / "site" / "start.js").read_text()
+    assert 'value="datacentres"' in js and 'edition === "datacentres" ? "datacentres"' in js
+    b = _datacentres_builder()
+    asof, rows = b.board((config.ROOT / "samples" / "datacentres-sample.md").read_text())
+    assert asof.startswith("As of ") and len(rows) >= 5 and all(r["url"].startswith("https://") for r in rows)
+    assert all(r["who"] in page for r in rows)
+
+
+def test_datacentres_activity_uses_current_patterns(tmp_path):
+    b = _datacentres_builder()
+    day = tmp_path / "2026-12-15"; day.mkdir()
+    rows = [("energy__a", "City of A", "2026-12-10", "Data Centres Study"), ("housing__a", "City of A", "2026-12-10", "data centre"),
+            ("datacentres__b", "Town of B", "2026-12-10", "Bill 40, The Building Ontario Faster Act"),
+            ("datacentres__c", "Town of C", "2026-09-01", "data centre")]
+    for key, muni, when, text in rows:
+        (day / f"{key}.json").write_text(json.dumps({"municipality": muni, "meeting_date": when, "meeting_name": "Council", "excerpt": text}))
+    assert b.activity(date(2026, 12, 17), tmp_path) == {"City of A": {("2026-12-10", "Council")}}
 
 
 def test_datacentres_feed_matches_real_agenda_wording():

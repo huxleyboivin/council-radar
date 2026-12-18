@@ -624,13 +624,21 @@ def build(today: date | None = None) -> Path:
         mod.build(today)
     except Exception as exc:  # noqa: BLE001
         print(f"housing page skipped: {exc}")
+    try:  # data centres landing page: live meeting count (samples/build_datacentres_html.py)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build_datacentres_html", config.ROOT / "samples" / "build_datacentres_html.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.build(today)
+    except Exception as exc:  # noqa: BLE001
+        print(f"data centres page skipped: {exc}")
     from . import guides
     with_pages = {c["n"]: council_slug(c["n"]) for c in index["councils"] if c.get("c") or c.get("i")}
     guide_pages = guides.write(today, with_pages, items=items)
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{today}</lastmod></url>\n"
-                  for p in ("", "tracker.html", "sample.html", "housing.html", *guide_pages, *pages))
+                  for p in ("", "tracker.html", "sample.html", "housing.html", "data-centres.html", *guide_pages, *pages))
         + "</urlset>\n")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
     _rebase_static_pages()
