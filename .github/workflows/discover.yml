@@ -22,4 +22,10 @@ jobs:
           git config user.email "council-radar-bot@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "data: discovered portals $(date -u +%F)"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep $((i*7)); done
+          # A git connection to GitHub can hang (seen 2026-12-18): cap each try, and fail loudly if none lands.
+          for i in 1 2 3 4 5; do
+            timeout 120 git pull --rebase -q origin main && timeout 120 git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*7))
+          done
+          echo "::error::Could not push this run's data"; exit 1

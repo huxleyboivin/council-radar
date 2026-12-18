@@ -226,3 +226,17 @@ def test_newsletter_setup_returns_only_safe_fields(monkeypatch):
             assert url.endswith("/newsletters/n1")
             return Resp({**json, "api_key": "SECRET"})
     assert deliver.setup_newsletter(session=News()) == deliver.NEWSLETTER
+
+
+def test_every_data_saving_workflow_caps_git_and_fails_if_the_push_never_lands():
+    import yaml
+    saving = []
+    for p in (config.ROOT / ".github" / "workflows").glob("*.yml"):
+        for job in yaml.safe_load(p.read_text())["jobs"].values():
+            for step in job["steps"]:
+                run = step.get("run", "")
+                if "git push" in run:
+                    saving.append(p.name)
+                    assert "timeout 120 git push && exit 0" in run and run.rstrip().endswith("exit 1"), p.name
+                    assert job.get("timeout-minutes"), p.name
+    assert {"daily.yml", "weekly.yml"} <= set(saving)
