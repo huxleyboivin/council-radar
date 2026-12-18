@@ -197,6 +197,13 @@ def cmd_send_issue(args) -> int:
     else:
         last = (out_dir / "last_issue.txt").read_text().strip()
         path = out_dir / f"{last}-{args.feed}.md"
+    if not args.issue and not path.exists():
+        print(f"{path.name} wasn't rendered this week; nothing to send for {args.feed}")
+        return 0
+    age = (date.today() - date.fromisoformat(path.name[:10])).days
+    if args.max_age is not None and age > args.max_age:
+        print(f"{path.name} is {age} days old; the weekly task hasn't rendered this week's issue. Not sending.")
+        return 0
     subject, body = deliver.issue_from_markdown(path)
     mode = args.mode or config.DELIVERY_MODE
     if args.dry_run:
@@ -213,6 +220,8 @@ def cmd_send_issue(args) -> int:
     # audience, so a run that dies halfway can be repeated without emailing anyone twice.
     def save(results, partial=True, changes=0):
         data = {"mode": mode, "results": results, "trial_changes": changes}
+        if not any(r.get("id") for r in results):  # nobody to email yet: leave no receipt, so a later run can send
+            return data
         receipt.write_text(json.dumps({**data, "partial": True} if partial else data, indent=1))
         return data
 
@@ -229,7 +238,8 @@ def cmd_buttondown(args) -> int:
         print(json.dumps({"account": deliver.account(), "tags": sorted(deliver.tag_ids()),
                           "readers": {t: len(deliver.readers_with_tag(t)) for t in sorted(deliver.tag_ids())}}))
     elif args.action == "setup":
-        print(json.dumps(deliver.setup_tags()))
+        print(json.dumps({"newsletter": deliver.setup_newsletter()}))
+        print(json.dumps({"tags": deliver.setup_tags()}))
     else:
         out_dir = config.DATA_DIR / "issues"
         for feed in deliver.EDITIONS:
@@ -401,6 +411,7 @@ def main(argv=None) -> int:
     si = sub.add_parser("send-issue", help="send a rendered issue through Buttondown, per audience tag")
     si.add_argument("--issue", help="path to data/issues/<date>-<feed>.md (default: the latest issue)")
     si.add_argument("--feed", default="energy", choices=list(deliver.EDITIONS)); si.add_argument("--mode", choices=["draft", "send"])
+    si.add_argument("--max-age", type=int, help="skip an issue older than this many days")
     si.add_argument("--dry-run", action="store_true", help="print the audiences without calling Buttondown")
     bd = sub.add_parser("buttondown", help="account status, tag setup, or a test issue to our own inbox")
     bd.add_argument("action", choices=["status", "setup", "test"])

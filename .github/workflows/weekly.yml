@@ -1,5 +1,5 @@
 name: weekly-issue
-# Buttondown delivery of the issue the Monday Claude task rendered (data/issues/<date>-energy.md).
+# Buttondown delivery of the issue the Monday Claude task rendered (data/issues/<date>-<feed>.md, every edition).
 # Does nothing until the BUTTONDOWN_API_KEY secret exists. Starts in "draft" mode (drafts to review in
 # Buttondown); set the repo variable RADAR_DELIVERY_MODE to "send" only after the switch-over checklist
 # in ops/buttondown_migration.md, so subscribers never get the issue from both Gmail and Buttondown.
@@ -24,12 +24,15 @@ jobs:
           RADAR_DELIVERY_MODE: ${{ vars.RADAR_DELIVERY_MODE || 'draft' }}
         run: |
           if [ -z "$BUTTONDOWN_API_KEY" ]; then echo "BUTTONDOWN_API_KEY not set; nothing to do"; exit 0; fi
-          last=$(cat data/issues/last_issue.txt)
-          if [ "$last" != "$(TZ=America/Toronto date +%F)" ] && [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "Latest issue is $last, not today; the weekly task hasn't rendered this week's issue. Not sending."; exit 0
-          fi
-          python -m radar send-issue
+          # GitHub can start this hours late (Dec 14's run began Dec 15), so accept an issue up to 2 days old.
+          # The receipt in data/issues/ stops a second send.
+          fail=0
+          for feed in energy housing datacentres; do
+            python -m radar send-issue --feed "$feed" --max-age 2 || fail=1
+          done
+          exit $fail
       - name: Save data
+        if: always()   # receipts must be saved even if one edition failed, or a re-run would send twice
         run: |
           git config user.name "council-radar-bot"
           git config user.email "council-radar-bot@users.noreply.github.com"

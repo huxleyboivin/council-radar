@@ -45,14 +45,21 @@ EDITIONS = {
 }
 TEST_INBOX = "councilradaron@gmail.com"  # the only address send_test() can reach
 BILLING_PORTAL = "https://billing.stripe.com/p/login/eVqaEZ3ZGbwjc1Qdm38Vi00"
-FOOTER = (f"Manage or cancel your subscription: {BILLING_PORTAL} · Council Radar, 230 Regina Street North, "
+
+
+def _link(url: str) -> str:
+    """Buttondown's HTML version leaves bare URLs as plain text (seen in the 2026-12-18 test), so link them."""
+    return f"[{url}]({url})"
+
+
+FOOTER = (f"Manage or cancel your subscription: {_link(BILLING_PORTAL)} · Council Radar, 230 Regina Street North, "
           "Waterloo, ON · Reply 'unsubscribe' to stop these emails.")
 
 
 def trial_line(n: int, feed: str = "energy") -> str:
     ed = EDITIONS[feed]
-    return (f"This is trial issue {n} of 2. To keep getting it: {ed['founding']} ($59/month founding rate) "
-            f"or {ed['team']} (team of 5, $249/month).")
+    return (f"This is trial issue {n} of 2. To keep getting it: {_link(ed['founding'])} ($59/month founding rate) "
+            f"or {_link(ed['team'])} (team of 5, $249/month).")
 
 
 def audience_tags(feed: str = "energy") -> list[str]:
@@ -229,11 +236,33 @@ def send_test(subject: str, body: str, feed: str = "energy", session=None) -> di
     return {"feed": feed, "id": draft["id"], "sent_to": "business inbox"}
 
 
+# How the newsletter introduces itself. Replies ("unsubscribe", questions) must reach the inbox the agents read,
+# and the public archive page stays off because issues are the paid product.
+NEWSLETTER = {"name": "Council Radar", "from_name": "Council Radar", "reply_to_address": TEST_INBOX,
+              "archive_visibility": "disabled"}
+
+
+def setup_newsletter(session=None) -> dict:
+    """Apply NEWSLETTER to the account's newsletter. Refuses to guess if there is more than one."""
+    _need_key()
+    s = session or requests
+    r = s.get(f"{API_ROOT}/newsletters", timeout=60, headers=_headers())
+    if r.status_code >= 400:
+        raise RuntimeError(f"Buttondown error {r.status_code}: {r.text[:200]}")
+    found = r.json().get("results", [])
+    if len(found) != 1:
+        raise RuntimeError(f"expected one newsletter, found {len(found)}")
+    r = s.patch(f"{API_ROOT}/newsletters/{found[0]['id']}", json=NEWSLETTER, timeout=60, headers=_headers())
+    if r.status_code >= 400:
+        raise RuntimeError(f"Buttondown error {r.status_code}: {r.text[:200]}")
+    return {k: r.json().get(k) for k in NEWSLETTER}  # named fields only: the response also holds the API key
+
+
 def account(session=None) -> list[dict]:
     """Newsletter settings that matter to us. Only named fields: the API response also contains the API key."""
     _need_key()
     r = (session or requests).get(f"{API_ROOT}/newsletters", timeout=60, headers=_headers())
     if r.status_code >= 400:
         raise RuntimeError(f"Buttondown error {r.status_code}: {r.text[:200]}")
-    keep = ("username", "name", "enabled_features", "should_require_double_optin", "domain")
+    keep = ("username", "enabled_features", *NEWSLETTER)
     return [{k: n.get(k) for k in keep} for n in r.json().get("results", [])]

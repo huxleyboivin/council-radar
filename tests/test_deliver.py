@@ -177,3 +177,52 @@ def test_test_send_goes_only_to_the_business_inbox(monkeypatch):
     assert fake.posts[0]["status"] == "draft" and fake.posts[0]["subject"].startswith("[TEST] ")
     assert urls[1].endswith("/emails/em_1/send-draft") and fake.posts[1]["recipients"] == ["councilradaron@gmail.com"]
     assert "housing" in fake.posts[0]["body"] and "230 Regina Street North" in fake.posts[0]["body"]
+
+
+def test_stripe_and_billing_links_are_clickable():
+    body = deliver.plan_weekly("S", HOUSING, feed="housing")[1]["body"]
+    for url in (deliver.EDITIONS["housing"]["founding"], deliver.EDITIONS["housing"]["team"], deliver.BILLING_PORTAL):
+        assert f"[{url}]({url})" in body
+
+
+def _send_issue(tmp_path, monkeypatch, fake, day, *extra):
+    from radar import __main__ as cli
+    out = tmp_path / "issues"; out.mkdir(exist_ok=True)
+    (out / "last_issue.txt").write_text(day); (out / f"{day}-energy.md").write_text(ISSUE)
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path); monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
+    for verb in ("get", "post", "patch"):
+        monkeypatch.setattr(deliver.requests, verb, getattr(fake, verb))
+    assert cli.main(["send-issue", "--mode", "send", "--max-age", "2", *extra]) == 0
+    return out / f"{day}-energy.buttondown.json"
+
+
+def test_late_run_still_sends_once_and_stale_issue_never_does(tmp_path, monkeypatch):
+    from datetime import date, timedelta
+    fake = FakeButtondown({"active": "a"}, {"s": ["active"]})
+    yesterday = (date.today() - timedelta(days=1)).isoformat()
+    receipt = _send_issue(tmp_path, monkeypatch, fake, yesterday)
+    assert receipt.exists() and len(fake.posts) == 1
+    _send_issue(tmp_path, monkeypatch, fake, yesterday)
+    assert len(fake.posts) == 1
+    _send_issue(tmp_path, monkeypatch, fake, (date.today() - timedelta(days=3)).isoformat())
+    assert len(fake.posts) == 1
+    _send_issue(tmp_path, monkeypatch, fake, yesterday, "--feed", "housing")  # not rendered: quietly skipped
+    assert len(fake.posts) == 1
+
+
+def test_no_readers_leaves_no_receipt(tmp_path, monkeypatch):
+    from datetime import date
+    assert not _send_issue(tmp_path, monkeypatch, FakeButtondown({}), date.today().isoformat()).exists()
+
+
+def test_newsletter_setup_returns_only_safe_fields(monkeypatch):
+    monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
+
+    class News:
+        def get(self, url, **k):
+            return Resp({"results": [{"id": "n1", "api_key": "SECRET"}]})
+
+        def patch(self, url, json=None, **k):
+            assert url.endswith("/newsletters/n1")
+            return Resp({**json, "api_key": "SECRET"})
+    assert deliver.setup_newsletter(session=News()) == deliver.NEWSLETTER
