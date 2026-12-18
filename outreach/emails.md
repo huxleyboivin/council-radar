@@ -157,3 +157,32 @@ Council Radar · 230 Regina Street North, Waterloo, ON
 If you'd rather not hear from me again, just reply "no thanks" and I won't follow up.
 
 (Reply links: https://getcouncilradar.ca/data-centres.html. Link-free like A–C. We don't read Toronto, Burlington or Sault Ste. Marie: never imply we do.)
+
+---
+
+## K. Report first (default first email for housing and law-firm prospects from 2026-12-21; replaces H and E for new prospects)
+
+Why: templates A, B, E, H and J all describe the product and ask for a reply to see it. This one shows it. The reader
+gets two or three real items without answering, and the only ask is which councils they care about. No price in the
+first email; prices go in the reply (ops/new_council_report.md step 4).
+
+**Subject:** [Council]: what's on the new council's planning agendas
+
+Hi [first name],
+
+[One sourced reason for writing: e.g. "You're the agent on 7015 Yonge Street, which was at Markham's public meeting on December 8."] I read Ontario council agendas every day, so here is what else has come up at [council] since the new council was sworn in:
+
+- [Date, meeting]: [item in the document's own words, with its status: on the agenda / recommended / decided]
+- [Date, meeting]: [item]
+- [Date, meeting]: [item, optional]
+
+If you tell me up to five councils you work in, I'll send the same one-page list for each, with the source documents. It's free and there's nothing to sign up for.
+
+Thank you for your time,
+Huxley Boivin
+Council Radar · 230 Regina Street North, Waterloo, ON
+If you'd rather not hear from me again, just reply "no thanks" and I won't follow up.
+
+(Get the items with `python tools/council_report.py "<council>" --feed housing|energy`, then open each source document and
+write the status from it. Leave out any item you couldn't open. Never use the prospect's own application as one of the
+items: they already know it. No URLs. "Every day" is true only for councils in site/councils.json, so K needs a council we read.)

@@ -94,6 +94,17 @@ Each person gets one follow-up ever, so don't spend it on an empty office.
    (organization, person, why), follow-ups sent, replies needing them, opt-outs, bounces, and anything
    that made you stop.
 
+## Which first email to use (weekly review, 2026-12-18)
+From Dec 21, use **template K (report first)** for every new housing and law-firm prospect whose council we read, instead of H
+or E. Keep A, B and J for energy and data centre prospects, and H or E only when there is no council we read to report on.
+- **Why:** every first email so far described the product and asked for a reply to see it. 56 people have received one and one has
+  replied (Blakes, thanks only). The free-report offer has only ever gone out as a second email, to 6 people.
+- **What the numbers can and can't say:** only 29 of the 56 have had a week to answer, and 1 reply in 29 is still consistent with a true
+  reply rate of up to about 15%. So this is a judgement, not a proven fix. Don't split a run between two templates: the numbers are
+  too small to compare. Send about 40 K emails, then compare with `python tools/outreach_stats.py`, which counts people, not
+  emails, and only those who have had 7+ days.
+- Log them with `template` = `K` and the same segment as before.
+
 ## Pipeline depth
 `python tools/outreach_check.py --pipeline` lists every prospect that passes the pre-send checks today
 (named contacts first). Run it at the start; if it shows fewer than 5, spend the run verifying addresses

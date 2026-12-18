@@ -40,6 +40,11 @@ Sheet 1RoZ2Vt3GqNF515Ir32ZlS8dAhFQ0St89ElkNMMmvOLU (in the Google Drive connecte
    "Manage or cancel your subscription: https://billing.stripe.com/p/login/eVqaEZ3ZGbwjc1Qdm38Vi00 · Council Radar, 230 Regina Street North, Waterloo, ON ·
    Reply 'unsubscribe' to stop these emails." If anyone replied "unsubscribe" since the last
    run, mark them `cancelled` first and don't email them.
+   **Delivery today is Gmail, for every edition (checked 2026-12-18).** Buttondown works and is tested, but its free plan has
+   no tags, so it can't tell editions or trial steps apart. `.github/workflows/weekly.yml` runs after you on Mondays and
+   does nothing until the tags exist. Don't set `RADAR_DELIVERY_MODE=send` and don't email from both. When the **first trial
+   reader or payer** appears, send their issue from Gmail as above and tell the owner it's time for step 2 of
+   `ops/buttondown_migration.md`. After that switch, this step becomes: render, push, and send nothing from Gmail.
 6. **Report.** Email the owner three lines: items this week, subscribers (active/new/cancelled),
    and anything that needs a human decision. Nothing else.
 

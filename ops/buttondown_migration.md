@@ -3,6 +3,22 @@
 Why: the Gmail connector rewrites every link to google.com/url (`ops/gmail_link_wrapping.md`). Buttondown sends
 plain links, adds its own unsubscribe, and keeps subscriber data out of this public repo.
 
+## Status, 2026-12-18 (weekly review): built and tested for every edition, waiting on one $9/month add-on
+- The key works (account username `huxleys`). Creating a tag answers `feature_disabled`: the free plan has no tags, and
+  Buttondown's pricing page lists "Tagging & segmentation" at $9/month. Buying it is Huxley's decision, and **there is no reason to
+  buy it until the first trial reader or subscriber exists**. Until then Gmail delivers.
+- Tested: energy and housing issues sent as drafts to councilradaron@gmail.com. Source links arrive plain, not
+  wrapped in google.com/url.
+- Fixed because of that test: Stripe and billing links weren't clickable in the HTML version; the sender showed as
+  "Huxley's Boivin" (now Council Radar, replies go to councilradaron@gmail.com).
+- Issues are sent with `archival_mode: disabled` and the newsletter archive is off. Without that, paid issues could have
+  been public on buttondown.com.
+- Run by hand from Actions, workflow **buttondown-account**: `status`, `setup` (creates the tags, safe to repeat), `test`.
+
+**To finish, once the add-on is on (about 10 minutes):** run `setup`; add readers with their tags; run `status` and check the reader
+counts; run weekly-issue by hand in draft mode; then set `RADAR_DELIVERY_MODE=send` (repo variable, Huxley: cloud runs can't
+reach that setting) and change step 5 of `ops/weekly_task.md` in the same sitting.
+
 ## What's ready in the repo
 - `radar/deliver.py`: pinned API version `2026-11-10`; `send_weekly()` sends one email per audience tag
   (`active`, `trial-1`, `trial-2`), filtered by tag ID, each with the CASL footer and, for trials, the
@@ -33,9 +49,10 @@ plain links, adds its own unsubscribe, and keeps subscriber data out of this pub
 ## Still open
 - New trial readers: the Claude tasks don't hold the API key. Options: Buttondown's public embed-subscribe
   form from the site's Start panel (tag `trial-1`; needs the Buttondown username), or the browser desk adds them.
-- Confirm on the first live run whether `GET /v1/subscribers?tag=` takes the tag name or ID (the code passes the name).
+- `GET /v1/subscribers?tag=`: the code passes the tag name and re-checks every reader returned. If Buttondown wants the ID,
+  `status` will show 0 readers for a tag that has some: fix `readers_with_tag()` before switching to `send`.
 
-## Housing edition (added 2026-11-24)
+## Housing edition (added 2026-11-24; DONE 2026-12-18, data centres too: `EDITIONS` in radar/deliver.py)
 `send_weekly()` covers the energy edition only. Before switching to `send`, extend it per edition: tags
 `housing-active`, `housing-trial-1`, `housing-trial-2` (or a `feed` custom field), the housing Stripe links from
 `samples/build_housing_html.py` in the trial line, and `python -m radar send-issue --feed housing` in weekly.yml.

@@ -150,3 +150,7 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
   sharpest fit we have found: a live dispute, at a council we read. Next hook: Hamilton's January 12 motion.
 - **Question for the weekly review:** 88 emails and one reply points at the offer or deliverability, not volume. Worth testing before
   Jan 4: do our emails reach the inbox at law firms, and does the free new-council report work better as the first email than as the follow-up?
+- **Weekly review answer (evening):** we can't see whether law firms' filters drop our mail, because nothing bounces when they do. What is
+  known: 4 of 60 sales addresses bounced, one of them a Mimecast block, and we send from a free gmail.com address. A mailbox on
+  getcouncilradar.ca is the standard remedy; it costs money, so it is with Huxley. On the offer: new housing and law-firm prospects get
+  **template K (report first)** from Dec 21, judged after about 40 sends with `tools/outreach_stats.py`.
