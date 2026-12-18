@@ -8,7 +8,9 @@ final Window 2 documents (expected Q1 2027).
 """
 from __future__ import annotations
 
+import importlib.util
 import json
+import re
 import shutil
 from datetime import date
 from pathlib import Path
@@ -188,6 +190,14 @@ GUIDE_CSS = """
 """
 
 
+def councils_read() -> int:
+    """Councils the daily run reads (data/health.json), so the pages never overstate it."""
+    try:
+        return int(json.loads((config.ROOT / "data" / "health.json").read_text())["municipalities_configured"])
+    except (OSError, ValueError, KeyError):
+        return 149
+
+
 def _src(*keys: str) -> str:
     return " ".join(f'<a href="{_e(S[k][1])}" rel="nofollow">[source]</a>' for k in keys)
 
@@ -199,7 +209,7 @@ def _sources(*keys: str) -> str:
 
 def _cta(root: str, councils: str = "") -> str:
     return (f'<div class="cta"><p><strong>Know where each council stands before you submit.</strong> Council Radar reads the agendas, '
-            f'staff reports and minutes of 150 Ontario councils every morning and sends one email each Monday: support requests, '
+            f'staff reports and minutes of {councils_read()} Ontario councils every morning and sends one email each Monday: support requests, '
             f'decisions, new rules and zoning changes, each with a source link.</p>'
             f'<a class="btn primary" href="mailto:councilradaron@gmail.com?subject=Free%20trial%20issue" data-start data-councils="{_e(councils)}">Get a free trial issue</a>'
             f'<a class="btn secondary" href="{root}sample.html">Read a sample issue</a></div>')
@@ -486,7 +496,7 @@ def where_councils_stand(today: date, slugs: dict, timeline) -> str:
 <tr><td>{m("City of Ottawa")}</td><td>Stepped LT2 process; supported a battery project in December 2025.</td><td>{_src("ottawa_engage")}</td></tr>
 <tr><td>{m("Municipality of Shuniah")}</td><td>Refused support for a 400 MW storage project in December 2025.</td><td>{_src("shuniah")}</td></tr>
 </tbody></table></div>
-<p>Councils change: the councils elected on October 26, 2026 took office on November 15 and will decide <a href="{root}guides/lt2-window-2/">LT2 Window 2</a> requests. Look up any council: <a href="{root}councils/">all 150 councils we read</a>.</p>
+<p>Councils change: the councils elected on October 26, 2026 took office on November 15 and will decide <a href="{root}guides/lt2-window-2/">LT2 Window 2</a> requests. Look up any council: <a href="{root}councils/">all {councils_read()} councils we read</a>.</p>
 {_faq_html(faq)}
 {_cta(root)}
 {_sources("taf", "haldimand", "richmondhill", "selwyn", "puslinch", "minto", "wellesley", "ottawa_engage", "elora", "shuniah")}"""
@@ -866,7 +876,7 @@ OLT_DEFERENCE = [
 
 def _housing_cta(root: str) -> str:
     return (f'<div class="cta"><p><strong>See OLT settlements, rezonings and subdivisions the week they reach council.</strong> '
-            f'The Land Development &amp; Housing edition of Council Radar reads the agendas of 150 Ontario councils every morning '
+            f'The Land Development &amp; Housing edition of Council Radar reads the agendas of {councils_read()} Ontario councils every morning '
             f'and sends one email each Monday, each item with a link to the council\'s own document.</p>'
             f'<a class="btn primary" href="mailto:councilradaron@gmail.com?subject=Free%20trial%20issue%20-%20Housing" data-start>Get a free trial issue</a>'
             f'<a class="btn secondary" href="{root}housing.html">See the housing edition</a></div>')
@@ -897,7 +907,7 @@ def olt_at_council(today: date, slugs: dict, timeline) -> str:
 <div class="keyfacts">
 <div class="stat"><strong>{len({r[0] for r in OLT_MATTERS})}</strong><span>councils with OLT matters on agendas, Nov to mid-Dec 2026</span></div>
 <div class="stat"><strong>{len(OLT_DEFERENCE)}</strong><span>agendas carrying the OLT "deference" resolution</span></div>
-<div class="stat"><strong>150</strong><span>Ontario councils read every morning</span></div>
+<div class="stat"><strong>{councils_read()}</strong><span>Ontario councils read every morning</span></div>
 </div>
 <p>The Ontario Land Tribunal (OLT) hears appeals of planning decisions, from Committee of Adjustment rulings to official plan and zoning amendments. {_src("olt_bradford", "olt_site")} Before a Tribunal hearing or settlement, the matter often passes through council: a closed-session instruction, a settlement report, or a staff update. This page lists the ones that reached the councils Council Radar reads in November and December 2026, from the agendas themselves.</p>
 
@@ -1011,7 +1021,7 @@ def dev_charges(today: date, slugs: dict, timeline) -> str:
 <div class="keyfacts">
 <div class="stat"><strong>{len(DC_ITEMS)}</strong><span>development charge items on council agendas, Nov to Dec 1, 2026</span></div>
 <div class="stat"><strong>3.2%</strong><span>Cambridge's recommended indexing, effective Dec 1, 2026</span></div>
-<div class="stat"><strong>150</strong><span>Ontario councils read every morning</span></div>
+<div class="stat"><strong>{councils_read()}</strong><span>Ontario councils read every morning</span></div>
 </div>
 <p>Development charges are the fees Ontario municipalities levy on new construction to pay for growth-related infrastructure, set out in each council's development charges by-law. Changes reach council in many forms: annual indexing, background studies for a new by-law, amendments and exemptions, deferral agreements, grants, appeals to the Ontario Land Tribunal, and reports on provincial and federal programs that offset them. This page lists the ones on the agendas Council Radar read from November 3 to December 1, 2026, each linked to the council's own document.</p>
 
@@ -1098,7 +1108,7 @@ def haf_at_council(today: date, slugs: dict, timeline) -> str:
 <div class="keyfacts">
 <div class="stat"><strong>{n_councils}</strong><span>councils with Housing Accelerator Fund items, Nov 3 to Dec 1, 2026</span></div>
 <div class="stat"><strong>4th</strong><span>HAF installment noted on Mississauga's Nov 25 agenda</span></div>
-<div class="stat"><strong>150</strong><span>Ontario councils read every morning</span></div>
+<div class="stat"><strong>{councils_read()}</strong><span>Ontario councils read every morning</span></div>
 </div>
 <p>The Housing Accelerator Fund (HAF) is the federal program, run by CMHC, that funds municipalities for initiatives meant to speed up housing approvals. Councils report on it in staff updates, annual reporting and correspondence, and the same agendas carry provincial housing infrastructure programs. This page lists the HAF and housing funding items on the agendas Council Radar read from November 3 to December 1, 2026, each linked to the council's own document.</p>
 
@@ -1227,7 +1237,7 @@ def bill_140(today: date, slugs: dict, timeline) -> str:
 <div class="keyfacts">
 <div class="stat"><strong>{BILL140_COUNCILS}</strong><span>councils with Bill 140 items on their agendas, Nov 9 to Dec 16, 2026</span></div>
 <div class="stat"><strong>{BILL140_MEETINGS}</strong><span>meetings that listed a Bill 140 report, resolution or letter</span></div>
-<div class="stat"><strong>150</strong><span>Ontario councils read every morning</span></div>
+<div class="stat"><strong>{councils_read()}</strong><span>Ontario councils read every morning</span></div>
 </div>
 <p>Bill 140, the Building Ontario Faster Act, 2026, changed several provincial statutes at once. {_src("b140_ola")} Since early November it has appeared in Ontario council packages week after week: staff reports on what it means locally, resolutions asking the Province to change it, and the same resolutions circulated from council to council. This page lists the Bill 140 items Council Radar found on the agendas it read, each linked to the council's own document.</p>
 
@@ -1375,6 +1385,138 @@ def sudbury_barrie_line(today: date, slugs: dict, timeline) -> str:
                  body, today, crumb="Sudbury-Barrie line at council", faq=faq)
 
 
+# --- Data centre moratoriums (chief of staff, 2026-12-18) ---
+# The status table is read from samples/datacentres-sample.md (the same board as site/data-centres.html), so one edit updates both.
+S.update({
+    "dcm_sec38": ("City of Toronto, interim control by-law for hyperscale data centres (Planning Act section 38, background file 291364)",
+                  "https://www.toronto.ca/legdocs/mmis/2027/mm/bgrd/backgroundfile-291364.pdf"),
+    "dcm_now": ("NOW Toronto, Toronto pauses large-scale AI data centre development for one year (December 12, 2026)",
+                "https://nowtoronto.com/news/toronto-pauses-large-scale-ai-data-centre-development-one-year/"),
+    "dcm_oakville": ("Town of Oakville, Notice of passing of Interim Control By-law 2026-129",
+                     "https://www.oakville.ca/town-hall/news-notices/2026-planning-public-notices-archive/notice-of-passing-of-interim-control-by-law-2026-129/"),
+    "dcm_prologis": ("Global News, Mississauga's data centre moratorium facing challenge from American company (November 16, 2026)",
+                     "https://globalnews.ca/news/12150219/mississaugas-data-centre-moratorium-facing-challenge-american-company/"),
+    "dcm_montcrest": ("Global News, Mississauga's data centre moratorium facing second challenge (November 18, 2026)",
+                      "https://globalnews.ca/news/12155312/mississaugas-data-centre-moratorium-facing-second-challenge/"),
+    "dcm_cw": ("CTV News, Appeal made to Ontario Land Tribunal on Centre Wellington's data centre moratorium (December 11, 2026)",
+               "https://www.ctvnews.ca/kitchener/article/appeal-made-to-ontario-land-tribunal-on-centre-wellingtons-data-centre-moratorium/"),
+    "dcm_province": ("CTV News, Ontario pushes back against data centre moratoriums (December 11, 2026)",
+                     "https://www.ctvnews.ca/kitchener/article/ontario-pushes-back-against-data-centre-moratoriums/"),
+    "dcm_playbook": ("McCarthy Tétrault, Ontario finalizes Data Centre Playbook",
+                     "https://www.mccarthy.ca/en/insights/blogs/canadian-energy-perspectives/ontario-finalizes-data-centre-playbook-and-proposes-new-rate-class-for-data-centres"),
+    "dcm_letter": ("Mainline Planning Services, cover letter for application OZ 25/21 W9 (posted by the City of Mississauga)",
+                   "https://www.mississauga.ca/wp-content/uploads/2026/01/08125326/Cover-Letter-Transmittal-List-OZ-25-21-W9-December-2025.pdf"),
+    "dcm_hindep": ("The Hamilton Independent, Councillor Nann revives AI data centre moratorium debate (December 4, 2026)",
+                   "https://hamiltonindependent.ca/councillor-nann-revives-ai-data-centre-moratorium-debate-as-city-undertakes-200k-study/"),
+    "dcm_miss_review": ("City of Mississauga, data centre policy review", "https://yoursay.mississauga.ca/data-centre-policy-review"),
+    "dcm_hamilton": ("City of Hamilton, Planning Committee agenda, December 1, 2026 (item 12.1, PED26179, PED26192)",
+                     _ESC.format("hamilton", "d0563948-8464-4568-a567-a13cd772f4e4", "Merged", "English")),
+    "dcm_vaughan": ("City of Vaughan, Council agenda, December 15, 2026",
+                    _ESC.format("vaughan", "5f578b86-1c7a-4b72-ab3b-995c046a9a58", "Agenda", "English")),
+    "dcm_miss": ("City of Mississauga, Planning and Development Committee agenda, December 7, 2026 (item 6.3)",
+                 _ESC.format("mississauga", "36043955-d0aa-488f-ab2a-aa1abeb51e8e", "PostAgenda", "English")),
+    "dcm_bb": ("Township of Blandford-Blenheim, Council minutes, December 2, 2026 (item 8.b.3)",
+               _ESC.format("blandfordblenheim", "4c0991fa-ca88-4913-a063-e23e7027e7ed", "PostMinutes", "English")),
+    "dcm_ng": ("Municipality of North Grenville, Council agenda, November 3, 2026",
+               _ESC.format("northgrenville", "2308f660-dc3c-411d-a6f4-7eb640280387", "Agenda", "English")),
+})
+
+# (council, what the agenda shows, meeting date, source key). Quoted wording is from the agenda text in data/excerpts.
+DCM_ITEMS = [
+    ("City of Vaughan", "A staff report, \"BACKGROUND: DATA CENTRES\", with an attachment on \"Municipal Responses to Data Centre "
+     "Development in Ontario 2026\"", "2026-12-15", "dcm_vaughan"),
+    ("City of Mississauga", "\"Data Centres Study Scope and Engagement Strategy\", with an appendix on \"Zones Permitting Data "
+     "Centres\"", "2026-12-07", "dcm_miss"),
+    ("Township of Blandford-Blenheim", "Oxford County planners' memo on \"Data Centre Land Use / Planning Considerations\", "
+     "received as information", "2026-12-02", "dcm_bb"),
+    ("City of Hamilton", "Notice of motion, \"Interim Control By-Law on Data Centres in Hamilton\", and the interim report on the "
+     "City's AI data centres study", "2026-12-01", "dcm_hamilton"),
+    ("Municipality of North Grenville", "Motion directing staff \"to prepare an Interim Control By-law, for a period of one (1) "
+     "year\" on data centres. The agenda doesn't record the vote", "2026-11-03", "dcm_ng"),
+]
+
+
+def _pause_board() -> tuple[str, list[dict]]:
+    """("As of" line, rows) from the data centres sample's pause table."""
+    spec = importlib.util.spec_from_file_location("build_datacentres_html", config.ROOT / "samples" / "build_datacentres_html.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.board((config.ROOT / "samples" / "datacentres-sample.md").read_text())
+
+
+def data_centre_moratoriums(today: date, slugs: dict, timeline) -> str:
+    root = "../../"
+    d = lambda s: date.fromisoformat(s).strftime("%B %-d")  # noqa: E731
+    asof, board = _pause_board()
+    paused = [r for r in board if r["status"].startswith("Paused")]
+    appealed = [r for r in board if "appeal" in r["status"]]
+    named = {_bare_council(c): c for c in slugs}
+    muni = lambda who: _muni(who, named.get(who), slugs, root)  # noqa: E731
+    status = "".join(f'<tr><td>{muni(r["who"])}</td><td>{_e(r["status"])}</td><td>{_e(r["detail"])} '
+                     f'<a href="{_e(r["url"])}" rel="nofollow">[{_e(r["src"])}]</a></td></tr>' for r in board)
+    agenda = "".join(f"<tr><td>{_muni(c, c, slugs, root)}</td><td>{_e(what)}</td><td>{d(when)} {_src(k)}</td></tr>"
+                     for c, what, when, k in DCM_ITEMS)
+    names = ", ".join(r["who"] for r in paused[:-1]) + " and " + paused[-1]["who"]
+    faq = [("Which Ontario municipalities have paused data centres?",
+            f"{names}, {asof[0].lower() + asof[1:].rstrip('.').replace(', from public reporting and city documents', '')}. "
+            "Hamilton, Milton and Burlington voted pauses down, and Hamilton has a new motion coming in January."),
+           ("How long can a data centre pause last?",
+            "Most are interim control by-laws under section 38 of the Planning Act. One can last up to a year and be extended to "
+            "a total of no more than two years. Oakville's runs until August 11, 2027."),
+           ("Can a pause be appealed?",
+            "Yes. Prologis and Montcrest Asset Management have appealed Mississauga's to the Ontario Land Tribunal, and an appeal "
+            "of Centre Wellington's was reported on December 11, 2026."),
+           ("Does the Province's Data Centre Playbook override these by-laws?",
+            "The Playbook deals with electricity: a provincial assessment for data centres over 50 MW and a new rate class. Land use is "
+            "still decided at council. The energy minister has called the local pauses \"short-sighted\".")]
+    body = f"""
+<div class="keyfacts">
+<div class="stat"><strong>{len(paused)}</strong><span>municipalities with a pause we could source</span></div>
+<div class="stat"><strong>{len(appealed)}</strong><span>pauses appealed to the Ontario Land Tribunal</span></div>
+<div class="stat"><strong>Jan 12</strong><span>Hamilton's new motion is due at committee</span></div>
+</div>
+<p>Ontario sets the rules for connecting a data centre to the grid, but councils decide where one can be built, and since August several have pressed pause while they study the question. The usual tool is an interim control by-law, which stops a type of development for up to a year. {_src("dcm_sec38")} This page tracks who has paused, who said no, and which pauses are being fought at the Ontario Land Tribunal.</p>
+
+<h2>Where each municipality stands</h2>
+<div class="scroll"><table class="tbl"><thead><tr><th>Municipality</th><th>Status</th><th>Detail and source</th></tr></thead><tbody>{status}</tbody></table></div>
+<p class="crumbs">{_e(asof)} NOW Toronto also lists Peterborough. {_src("dcm_now")} We haven't confirmed that one, so it isn't in the table.</p>
+
+<h2>The Ontario Land Tribunal appeals</h2>
+<ul>
+<li><strong>Prologis, Mississauga.</strong> Prologis applied in 2025 for a two-storey, 220,000 sq. ft. data centre near Tenth Line and Argentia Road, then appealed about two months after the pause took effect in September. {_src("dcm_prologis", "dcm_letter")}</li>
+<li><strong>Montcrest, Mississauga.</strong> Montcrest Asset Management, a Toronto real estate investment firm, filed a second challenge over its site near Eglinton Avenue East and Tahoe Boulevard. {_src("dcm_montcrest")}</li>
+<li><strong>Centre Wellington.</strong> An appeal of the township's moratorium was reported on December 11. {_src("dcm_cw")}</li>
+</ul>
+
+<h2>Data centre items on council agendas</h2>
+<p>From the agendas and minutes Council Radar read between November 3 and December 17, 2026, each linked to the council's own document.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Council</th><th>What the agenda shows</th><th>Meeting</th></tr></thead><tbody>{agenda}</tbody></table></div>
+
+<h2>What to watch for</h2>
+<ul>
+<li><strong>Hamilton, January.</strong> Councillor Nann will ask the Planning Committee to have staff draft a one-year pause, six months after council rejected one 10-6. {_src("dcm_hindep")}</li>
+<li><strong>Toronto, early 2027.</strong> Staff owe an interim report in the first quarter and a final one in the third. {_src("dcm_now")}</li>
+<li><strong>Mississauga, spring to summer 2027.</strong> The City plans to bring recommendations to Council then. {_src("dcm_miss_review")}</li>
+<li><strong>Oakville, August 2027.</strong> Its by-law expires on August 11 unless it's extended. {_src("dcm_oakville")}</li>
+<li><strong>The Province.</strong> The final Playbook came out on November 30, and the energy minister is pushing back on local bans. {_src("dcm_playbook", "dcm_province")}</li>
+</ul>
+<p>Related: <a href="{root}data-centres.html">the Data Centres edition</a> · <a href="{root}guides/ontario-land-tribunal-council-agendas/">OLT matters on council agendas</a> · <a href="{root}guides/sudbury-barrie-transmission-line/">the Sudbury-Barrie transmission line</a></p>
+{_faq_html(faq)}
+<div class="cta"><p><strong>See the next pause before it's voted on.</strong> The Data Centres edition of Council Radar reads the agendas of {councils_read()} Ontario councils every morning and sends one email each Monday: pauses, zoning studies, site applications and servicing, each with a source link.</p><a class="btn primary" href="mailto:councilradaron@gmail.com?subject=Free%20trial%20issue%20-%20Data%20Centres" data-start data-edition="datacentres">Get two free trial issues</a><a class="btn secondary" href="{root}data-centres.html">See a sample issue</a></div>
+{_sources(*[k for k in S if k.startswith("dcm_")])}"""
+    return _page("data-centre-moratoriums-ontario", "Data centre moratoriums in Ontario: who has paused, who hasn't",
+                 "Which Ontario municipalities have paused data centres, which voted a pause down, and which pauses are at the "
+                 "Ontario Land Tribunal. Dated, with a source for each.",
+                 "Data centre moratoriums in Ontario, municipality by municipality",
+                 "Who has paused, who voted it down, and which pauses have been appealed, each with a source.",
+                 body, today, crumb="Data centre moratoriums", faq=faq)
+
+
+def _bare_council(name: str) -> str:
+    """'City of Mississauga' -> 'Mississauga', to match the board's short names to council pages."""
+    return re.sub(r"^(City|Town|Township|Municipality|County|Region) of ", "", name)
+
+
 CATEGORY_LABELS = {"support_granted": "Support granted", "support_denied": "Support refused or not yet given",
                    "policy_protocol": "New protocol or criteria"}
 
@@ -1410,7 +1552,7 @@ def council_decisions(today: date, slugs: dict, items: list[dict]) -> str:
                   "Every public Ontario council decision on solar, wind, battery storage and gas projects, grouped by month, "
                   "with a source link for each. Updated as decisions are published.",
                   "Ontario council energy decisions, by month",
-                  "Support given, support refused and new rules on energy projects, month by month, from 150 Ontario councils.",
+                  f"Support given, support refused and new rules on energy projects, month by month, from {councils_read()} Ontario councils.",
                   body, today, crumb="Council decisions by month")
     return html_.replace("</style>", ".declist{list-style:none;padding:0}.declist li{padding:.7rem 0;border-bottom:1px solid var(--line)}"
                          ".declist .m{display:block;color:var(--muted);font-size:.88rem;margin-top:.2rem}</style>", 1)
@@ -1447,6 +1589,8 @@ PAGES = [
      "Landfill support, planning, heritage and utility board changes, and how 40 councils are responding."),
     ("sudbury-barrie-transmission-line", sudbury_barrie_line, "Hydro One's Sudbury-Barrie transmission line at council",
      "Route-selection resolutions, Hydro One presentations and the task force, from 23 councils' agendas."),
+    ("data-centre-moratoriums-ontario", data_centre_moratoriums, "Data centre moratoriums in Ontario, by municipality",
+     "Who has paused, who voted it down, and which pauses are being appealed at the Ontario Land Tribunal."),
     ("council-decisions", None, "Ontario council energy decisions, by month",
      "Every public council decision, month by month, with a source for each."),
 ]

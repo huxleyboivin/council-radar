@@ -338,13 +338,13 @@ def build(today: date | None = None) -> Path:
     head = re.sub(r"<title>.*?</title>", "<title>Council Radar Housing: Ontario rezonings, OPAs and subdivisions every Monday</title>", head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', r"\1Council Radar Housing: Ontario development decisions every Monday", head)
     head = re.sub(r'(<meta property="og:description" content=")[^"]*',
-                  r"\1Rezonings, official plan amendments, subdivisions, OLT settlements and DC changes from 150 Ontario councils, each linked to its source.", head)
+                  r"\1Rezonings, official plan amendments, subdivisions, OLT settlements and DC changes from Ontario councils, each linked to its source.", head)
     head = head.replace("sample.html", "housing.html").replace("</style>", EXTRA_CSS + "</style>", 1)
     head = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">', FONTS, head, count=1)
     # the click-tracking script matches 'sample.html' to label sample views; keep that string intact
     head = head.replace("indexOf('housing.html')", "indexOf('sample.html')")
     if '<meta name="description"' not in head:
-        head = head.replace("</title>", '</title><meta name="description" content="Rezonings, OPAs, subdivisions, OLT settlements and development charges from 150 Ontario councils, every Monday, each item linked to its source.">', 1)
+        head = head.replace("</title>", '</title><meta name="description" content="Rezonings, OPAs, subdivisions, OLT settlements and development charges from Ontario councils, every Monday, each item linked to its source.">', 1)
     cta = (f'<div class="cta" id="subscribe"><p><strong>Get this every Monday.</strong> Development and housing decisions from '
            f'{data["read"] or 150} Ontario councils, each item linked to its source. Founding rate for the first 25 subscribers.</p>'
            f'<p><a class="btn" href="{FOUNDING}">Subscribe for $59 a month</a> <a href="{TEAM}">Team plan, $249 a month</a> · '

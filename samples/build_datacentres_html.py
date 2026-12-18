@@ -72,7 +72,7 @@ def _read_count() -> int:
 
 def hero(md: str, act: dict, read: int) -> str:
     asof, rows = board(md)
-    kind = {"Paused": "stop", "Rejected": "go"}
+    kind = {"Paused": "stop", "Paused, under appeal": "stop", "Rejected": "go"}
     lis = "".join(f'<li><div><b>{e(r["who"])}</b><span class="dc-st {kind.get(r["status"], "wait")}">{e(r["status"])}</span></div>'
                   f'<p>{e(r["detail"])}. <a href="{e(r["url"])}" rel="noopener">{e(r["src"])}</a></p></li>' for r in rows)
     meetings = sum(len(v) for v in act.values())
@@ -97,7 +97,8 @@ Checkout shows "Council Radar: Ontario Energy"; your order is tagged for this ed
 <section class="dc-board" aria-labelledby="dc-h"><h2 id="dc-h">{BOARD}</h2><ul>{lis}</ul><p class="dc-asof">{e(asof)}</p></section>
 </section>
 <section class="hs-proof" aria-label="How much to expect"><p>{proof}This is a narrow edition: some weeks carry one or two items,
-and a quiet week's email says so. We don't read Toronto, Burlington or Sault Ste. Marie agendas yet.</p></section>
+and a quiet week's email says so. We don't read Toronto, Burlington,
+Sault Ste. Marie or Centre Wellington agendas yet. <a href="guides/data-centre-moratoriums-ontario/">More on the pauses and the appeals</a>.</p></section>
 """
 
 

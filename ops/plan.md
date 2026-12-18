@@ -29,7 +29,8 @@ Honest timeline: $100k/month is a 2028-scale goal. The plan is built so every mo
 ## Milestones
 | By | Milestone | Leading indicators |
 |---|---|---|
-| Dec 18, 2026 | First paying subscriber | 10 trial readers, 3 calls booked |
+| Dec 18, 2026 | First paying subscriber. **Missed:** 0 paying, 0 trials, 0 calls | 10 trial readers, 3 calls booked |
+| Jan 9, 2027 | 2 paid (review date set Dec 10) | 10 new-council reports, 5 calls |
 | Mar 31, 2027 | $1,000/month | 250+ councils read, 30 trial readers, 4 issues a month with 5+ items |
 | Jul 31, 2027 | $10,000/month | Enterprise tier live, second feed in beta, ranking top 5 for "ieso lt2" |
 | 2028 | $100,000/month | 3–5 feeds, 2+ provinces, enterprise and data deals |
@@ -139,3 +140,13 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
 
 
 - **Third edition live (expansion run, evening):** Data Centres & Large Loads, `site/data-centres.html`, same prices, Energy Stripe links tagged `client_reference_id=datacentres`. Volume is thin (9 meetings, 6 councils in 45 days), so sell teams and the $990 pilot, with Hamilton's January 12 pause motion as the hook. Details: `ops/expansion/2026-12-17-data-centres-launch.md`.
+
+## Update, Dec 18, 2026
+- **First-sale milestone missed.** 58 sales prospects emailed since Nov 16, 1 reply (thanks only), 0 trials, 0 calls. Of the 35 cold
+  emails and follow-ups since Dec 10, none has had a reply yet, and 29 of them went out this week. The next checkpoint is Jan 9 (10 reports, 5 calls, 2 paid).
+  With offices closing next week, most of that has to come from the Jan 4 to 8 follow-ups, so hitting 2 paid by then is unlikely.
+- **Holiday pacing:** no follow-ups until Jan 4 and no sends at all Dec 23 to Jan 3 (ops/outreach_task.md). Each person gets one follow-up, ever.
+- **Data centres edition has its first prospects and its SEO page.** Montcrest, and the planner who filed Prologis's application, are the
+  sharpest fit we have found: a live dispute, at a council we read. Next hook: Hamilton's January 12 motion.
+- **Question for the weekly review:** 88 emails and one reply points at the offer or deliverability, not volume. Worth testing before
+  Jan 4: do our emails reach the inbox at law firms, and does the free new-council report work better as the first email than as the follow-up?

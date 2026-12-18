@@ -307,6 +307,7 @@ def main(argv=None) -> int:
     for q in a.coverage:
         for h in find_council(q) or [{"name": q, "status": "unknown"}]:
             print(f"{h['name']}: {h['status']}")
+    if a.coverage:
         return 0
     if not a.email:
         ap.error("--email, --audit, --pipeline or --coverage is required")

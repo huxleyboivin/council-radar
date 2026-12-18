@@ -105,7 +105,7 @@ Hi [first name],
 
 My name is Huxley Boivin, and I run Council Radar, a weekly brief on what Ontario councils are doing with development applications. I saw [company]'s [application, e.g. "zoning by-law amendment for 960 Lockhart Road"] is [stage, e.g. "at Barrie's public meeting on November 25"], so I thought it might be useful to you.
 
-Every Monday it reads agendas, staff reports and minutes from 150 councils and pulls out official plan and zoning amendments, subdivisions, site plans, OLT settlements and development charge changes, each linked to the council's own document.
+Every Monday it reads agendas, staff reports and minutes from about 150 councils and pulls out official plan and zoning amendments, subdivisions, site plans, OLT settlements and development charge changes, each linked to the council's own document.
 
 If you'd like to see this week's issue, just reply "sample" and I'll send it over. The founding rate is $59 a month, and I'd be glad to set up two free issues first.
 
@@ -124,7 +124,7 @@ If you'd rather not hear from me again, just reply "no thanks" and I won't follo
 
 Hi [first name],
 
-My name is Huxley Boivin, and I run Council Radar. We read 150 Ontario councils every day for energy and development decisions. [One sourced, specific reason: e.g. "Your team advised on [project], which goes to [council] on [date]."]
+My name is Huxley Boivin, and I run Council Radar. We read about 150 Ontario councils every day for energy and development decisions. [One sourced, specific reason: e.g. "Your team advised on [project], which goes to [council] on [date]."]
 
 For a few firms I'm running a 60-day pilot: a watchlist of the councils, projects and proponents you care about, alerts within 24 hours of an agenda posting, a CSV export of past decisions, and a named analyst who checks the documents. It's $990 a month, invoiced, and you can stop at any time.
 

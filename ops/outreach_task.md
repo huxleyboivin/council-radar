@@ -28,6 +28,13 @@ Files: `outreach/prospects.csv` (research list), `outreach/log.csv` (every email
 - **Stop sending immediately** and notify the owner if: 2 or more bounces in this run or the last
   one, any Gmail warning, rate-limit or suspension notice, or any complaint.
 
+## Holiday pacing, Dec 21, 2026 to Jan 3, 2027 (chief of staff, 2026-12-18)
+Each person gets one follow-up ever, so don't spend it on an empty office.
+- Dec 21 and 22: new initial emails are fine. **No follow-ups.**
+- Dec 23 to Jan 3: send nothing. Still check replies and bounces, then use the run to verify addresses (method below).
+- From Monday Jan 4: follow-ups for the Dec 14 to 22 initials, oldest first, with an item from that week's issue. Michael Polowin
+  (Gowling) also waits until Jan 4 or later, because Thomas Timmins at the same firm was emailed on Dec 17.
+
 ## Steps
 1. `git pull`. Read `log.csv` and `suppression.csv`.
 2. **Replies first.** Search Gmail (`-in:sent newer_than:14d`) for replies from anyone in `log.csv`,

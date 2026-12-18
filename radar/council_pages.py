@@ -87,6 +87,7 @@ footer{border-top:1px solid var(--line);padding:1.6rem 1.5rem;text-align:center;
 .dir li small{color:var(--muted);font-size:.8rem;margin-left:.3rem}
 .dir .letter{font:700 .8rem/1 "Public Sans",sans-serif;letter-spacing:.08em;color:var(--muted);padding-top:.9rem}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}.side{position:static;order:-1}.nav .hide-sm{display:none}.stats{gap:.4rem}.stat{padding:.65rem}.stat strong{font-size:1.45rem}}
+@media (max-width:480px){.top{padding:.9rem 1rem;gap:.6rem}.brand{font-size:.98rem;gap:.4rem}.nav{gap:.65rem;font-size:.86rem}.nav .btn{padding:.45rem .7rem;white-space:nowrap}}
 """
 
 LOGO = ('<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" '

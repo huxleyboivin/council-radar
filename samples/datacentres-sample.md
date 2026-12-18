@@ -9,15 +9,19 @@
 
 ## Where the pauses stand
 
-*As of December 17, 2026, from public reporting and city documents.*
+*As of December 18, 2026, from public reporting and city documents.*
 
 | Municipality | Status | Detail | Source |
 |---|---|---|---|
 | Toronto | Paused | One year, 5,000 m² and larger, approved December 10 | [BNN Bloomberg](https://www.bnnbloomberg.ca/business/technology/2026/12/10/toronto-council-approves-one-year-moratorium-on-hyperscale-data-centres/) |
-| Mississauga | Paused | Up to one year, 10 MW and larger, approved September 16 | [City of Mississauga](https://yoursay.mississauga.ca/data-centre-policy-review) |
-| Sault Ste. Marie | Paused | One year, approved in September | [Global News](https://globalnews.ca/news/12072696/province-at-odds-with-municipalities-over-ai-data-centres) |
-| Oakville | Paused | One year, approved in August | [Global News](https://globalnews.ca/news/12072696/province-at-odds-with-municipalities-over-ai-data-centres) |
+| Mississauga | Paused, under appeal | One year, over 10 MW, since September. Prologis and Montcrest have appealed to the Ontario Land Tribunal | [CP24](https://www.cp24.com/local/peel/2026/11/17/mississauga-data-centre-moratorium-challenged-by-us-real-estate-giant-toronto-firm/) |
+| Centre Wellington | Paused, under appeal | An appeal to the Ontario Land Tribunal was reported December 11 | [CTV News](https://www.ctvnews.ca/kitchener/article/appeal-made-to-ontario-land-tribunal-on-centre-wellingtons-data-centre-moratorium/) |
+| Oakville | Paused | One year, until August 11, 2027 | [Town of Oakville](https://www.oakville.ca/town-hall/news-notices/2026-planning-public-notices-archive/notice-of-passing-of-interim-control-by-law-2026-129/) |
+| Lakeshore | Paused | One year, while the County of Essex studies the issue, reported October 8 | [CTV News](https://www.ctvnews.ca/windsor/article/lakeshore-pauses-new-ai-data-centres-for-one-year/) |
+| Sault Ste. Marie | Paused | Development paused in September | [Global News](https://globalnews.ca/news/12072696/province-at-odds-with-municipalities-over-ai-data-centres) |
+| Guelph | Being considered | Council is looking at a temporary ban, reported December 17 | [National Observer](https://www.nationalobserver.com/2026/12/17/news/guelph-council-temporary-data-centre-ban) |
 | Hamilton | Back in January | Rejected 10-6 in July; new motion due at committee January 12 | [Ward 3 update](https://ward3hamilton.substack.com/p/ward-3-community-update-december-eaf) |
+| Milton | Rejected | Council voted a pause down in September and ordered a study | [BNN Bloomberg](https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/09/16/heres-how-some-ontario-municipalities-are-grappling-with-new-ai-data-centres/) |
 | Burlington | Rejected | Council voted a pause down | [Global News](https://globalnews.ca/news/12072696/province-at-odds-with-municipalities-over-ai-data-centres) |
 
 ## Pauses and interim control by-laws

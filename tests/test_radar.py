@@ -1,4 +1,6 @@
 import json
+import re
+import sys
 from datetime import date, datetime
 from pathlib import Path
 from types import SimpleNamespace
@@ -765,3 +767,42 @@ def test_sudbury_barrie_guide_lists_sourced_agenda_items(tmp_path):
     assert "FAQPage" in html and "2026-265" in html
     for *_, key in guides.SBTL_ITEMS:
         assert guides.S[key][1].startswith("https://") and guides.S[key][1] in html.replace("&amp;", "&")
+
+
+def test_data_centre_moratorium_guide_follows_the_board(tmp_path):
+    from radar import config, guides
+    paths = guides.write(date(2026, 12, 18), {"City of Mississauga": "city-of-mississauga"}, tmp_path)
+    assert "guides/data-centre-moratoriums-ontario/" in paths
+    html = (tmp_path / "data-centre-moratoriums-ontario" / "index.html").read_text().replace("&amp;", "&")
+    _, rows = guides._pause_board()
+    assert all(r["who"] in html and r["url"] in html for r in rows)        # same rows as site/data-centres.html
+    assert "councils/city-of-mississauga/" in html and "FAQPage" in html and "Free%20trial%20issue%20-%20Data%20Centres" in html
+    texts = {}
+    for f in (config.ROOT / "data" / "excerpts").glob("*/*.json"):
+        d = json.loads(f.read_text())
+        texts[d["url"]] = texts.get(d["url"], "") + " " + " ".join(d["excerpt"].split())
+    for _, what, _, key in guides.DCM_ITEMS:                                # quotes are really in the agenda text
+        url = guides.S[key][1]
+        assert url in html
+        for q in re.findall(r'"([^"]+)"', what):
+            assert q in texts[url], q
+
+
+def test_guides_state_the_live_council_count(tmp_path):
+    from radar import config, guides
+    n = json.loads((config.ROOT / "data" / "health.json").read_text())["municipalities_configured"]
+    assert guides.councils_read() == n
+    src = (config.ROOT / "radar" / "guides.py").read_text()
+    assert "150 Ontario councils" not in src and "<strong>150</strong>" not in src
+
+
+def test_coverage_flag_answers_every_council(capsys):
+    import importlib.util
+    from radar import config
+    spec = importlib.util.spec_from_file_location("outreach_check_cov", config.ROOT / "tools" / "outreach_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    assert mod.main(["--coverage", "Milton", "--coverage", "Guelph"]) == 0
+    out = capsys.readouterr().out
+    assert "Milton" in out and "Guelph" in out
