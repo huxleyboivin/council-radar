@@ -24,7 +24,7 @@ class FakeButtondown:
 
     def post(self, url, json=None, timeout=None, headers=None):
         self.posts.append(json); self.headers.append(headers)
-        return Resp({"id": f"em_{len(self.posts)}", "status": json["status"]})
+        return Resp({"id": f"em_{len(self.posts)}", "status": json.get("status")})
 
     def patch(self, url, json=None, timeout=None, headers=None):
         sid = url.rsplit("/", 1)[1]
@@ -49,7 +49,7 @@ def test_issue_subject_and_audiences(tmp_path):
 
 def test_send_weekly_filters_by_tag_id_and_skips_missing_tags(monkeypatch):
     monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
-    fake = FakeButtondown({"active": "tag_a", "trial-1": "tag_t1"})
+    fake = FakeButtondown({"active": "tag_a", "trial-1": "tag_t1"}, {"s": ["active"], "r": ["trial-1"]})
     res = deliver.send_weekly("S", ISSUE, mode="draft", session=fake)
     assert [r.get("skipped") for r in res] == [None, None, "tag does not exist yet"]
     assert [p["filters"]["filters"][0]["value"] for p in fake.posts] == ["tag_a", "tag_t1"]
@@ -60,7 +60,7 @@ def test_send_weekly_filters_by_tag_id_and_skips_missing_tags(monkeypatch):
 
 def test_real_send_sets_live_header(monkeypatch):
     monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
-    fake = FakeButtondown({"active": "tag_a"})
+    fake = FakeButtondown({"active": "tag_a"}, {"s": ["active"]})
     deliver.send_weekly("S", ISSUE, mode="send", session=fake)
     assert fake.posts[0]["status"] == "about_to_send"
     assert fake.headers[-1]["X-Buttondown-Live-Dangerously"] == "true"
@@ -86,3 +86,94 @@ def test_no_key_means_no_call(monkeypatch):
     monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "")
     with pytest.raises(RuntimeError, match="not set"):
         deliver.send_weekly("S", ISSUE, session=FakeButtondown({}))
+
+
+# ---- per edition (2026-12-18) ----
+HOUSING = ISSUE.replace("Ontario Energy Projects", "Ontario Land Development & Housing")
+
+
+def test_each_edition_has_its_own_audiences_and_stripe_links():
+    import yaml
+    enabled = {k for k, f in yaml.safe_load((config.ROOT / "feeds.yaml").read_text()).items() if f.get("enabled")}
+    assert enabled <= set(deliver.EDITIONS)  # a newly launched edition can't be forgotten here
+    tags = [t for feed in deliver.EDITIONS for t in deliver.audience_tags(feed)]
+    assert len(tags) == len(set(tags)) and deliver.audience_tags("energy") == ["active", "trial-1", "trial-2"]
+    plan = deliver.plan_weekly("S", HOUSING, feed="housing")
+    assert [x["tag"] for x in plan] == ["housing-active", "housing-trial-1", "housing-trial-2"]
+    weekly_task = (config.ROOT / "ops" / "weekly_task.md").read_text()
+    for feed, ed in deliver.EDITIONS.items():
+        line = deliver.trial_line(1, feed)
+        assert ed["founding"] in line and ed["team"] in line
+        assert ed["founding"] in weekly_task and ed["team"] in weekly_task
+
+
+def test_paid_issues_never_go_in_the_public_archive(monkeypatch):
+    monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
+    fake = FakeButtondown({"active": "t"}, {"s": ["active"]})
+    for mode in ("draft", "send"):
+        deliver.send_weekly("S", ISSUE, mode=mode, session=fake)
+    assert len(fake.posts) == 2 and all(p["archival_mode"] == "disabled" for p in fake.posts)
+
+
+def test_audience_with_no_readers_gets_no_email(monkeypatch):
+    monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
+    fake = FakeButtondown({"active": "a", "trial-1": "b", "trial-2": "c"}, {"s": ["trial-1"]})
+    res = deliver.send_weekly("S", ISSUE, mode="send", session=fake)
+    assert [r.get("skipped") for r in res] == ["no readers", None, "no readers"] and len(fake.posts) == 1
+
+
+def test_rerun_after_a_crash_skips_audiences_already_sent(monkeypatch):
+    monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
+    fake = FakeButtondown({"active": "a", "trial-1": "b"}, {"s": ["active"], "r": ["trial-1"]})
+    res = deliver.send_weekly("S", ISSUE, mode="send", session=fake, already=[{"tag": "active", "id": "em_0", "status": "sent"}])
+    assert [p["filters"]["filters"][0]["value"] for p in fake.posts] == ["b"]
+    assert res[0]["id"] == "em_0"
+
+
+def test_advance_trials_touches_only_its_edition(monkeypatch):
+    monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
+    fake = FakeButtondown({}, {"s": ["trial-1", "housing-trial-1"], "t": ["housing-trial-2"]})
+    deliver.advance_trials(session=fake, feed="housing")
+    assert fake.subs == {"s": ["trial-1", "housing-trial-2"], "t": ["housing-trial-ended"]}
+
+
+def test_readers_with_tag_does_not_trust_an_ignored_filter(monkeypatch):
+    """If Buttondown ignored ?tag=, everyone would come back; only count those who really have the tag."""
+    monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
+
+    class Ignores(FakeButtondown):
+        def get(self, url, params=None, timeout=None, headers=None):
+            return super().get(url, None, timeout, headers) if url.endswith("/tags") else \
+                Resp({"results": [{"id": k, "tags": [{"name": t} for t in v]} for k, v in self.subs.items()], "next": None})
+    fake = Ignores({}, {"a": ["active"], "b": ["housing-active"]})
+    assert [s["id"] for s in deliver.readers_with_tag("housing-active", session=fake)] == ["b"]
+
+
+def test_setup_tags_creates_only_missing_and_reports_plan_limit(monkeypatch):
+    monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
+
+    class Tags(FakeButtondown):
+        free = False
+
+        def post(self, url, json=None, timeout=None, headers=None):
+            if self.free:
+                return Resp({"code": "feature_disabled"}, 403)
+            self.tags[json["name"]] = "new_" + json["name"]
+            return Resp({"id": "x"}, 201)
+    fake = Tags({"active": "a"})
+    made = deliver.setup_tags(session=fake)
+    assert "active" not in made["created"] and len(fake.tags) == 4 * len(deliver.EDITIONS)
+    blocked = Tags({}); blocked.free = True
+    assert deliver.setup_tags(session=blocked)["blocked"] == "feature_disabled"
+
+
+def test_test_send_goes_only_to_the_business_inbox(monkeypatch):
+    monkeypatch.setattr(config, "BUTTONDOWN_API_KEY", "k")
+    fake = FakeButtondown({})
+    urls = []
+    real = fake.post
+    fake.post = lambda url, **k: (urls.append(url), real(url, json=dict({"status": "draft"}, **k.pop("json")), **k))[1]
+    deliver.send_test("S", ISSUE, feed="housing", session=fake)
+    assert fake.posts[0]["status"] == "draft" and fake.posts[0]["subject"].startswith("[TEST] ")
+    assert urls[1].endswith("/emails/em_1/send-draft") and fake.posts[1]["recipients"] == ["councilradaron@gmail.com"]
+    assert "housing" in fake.posts[0]["body"] and "230 Regina Street North" in fake.posts[0]["body"]

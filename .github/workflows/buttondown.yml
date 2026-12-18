@@ -1,0 +1,25 @@
+name: buttondown-account
+# By hand only. status: newsletter username, tags and reader counts (no addresses). setup: create missing audience
+# tags. test: send the latest issue of each edition as a draft to councilradaron@gmail.com and nobody else.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: [status, setup, test]
+        default: status
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY || secrets.BUTTONDOWN_API_KEY_HUXLEY }}
+          ACTION: ${{ inputs.action }}
+        run: python -m radar buttondown "$ACTION"

@@ -200,18 +200,42 @@ def cmd_send_issue(args) -> int:
     subject, body = deliver.issue_from_markdown(path)
     mode = args.mode or config.DELIVERY_MODE
     if args.dry_run:
-        for item in deliver.plan_weekly(subject, body):
+        for item in deliver.plan_weekly(subject, body, args.feed):
             print(f"[{item['tag']}] {item['subject']} ({len(item['body'])} chars)")
         return 0
     receipt = path.with_suffix(".buttondown.json")
-    if receipt.exists() and json.loads(receipt.read_text()).get("mode") == "send":
+    prev = json.loads(receipt.read_text()) if receipt.exists() else {}
+    if prev.get("mode") == "send" and not prev.get("partial"):
         print(f"{path.name} was already sent through Buttondown; not sending again")
         return 0
-    results = deliver.send_weekly(subject, body, mode=mode)
-    changes = deliver.advance_trials() if mode == "send" else []
-    # Receipt holds email IDs and counts only, never subscriber addresses (public repo).
-    receipt.write_text(json.dumps({"mode": mode, "results": results, "trial_changes": len(changes)}, indent=1))
-    print(json.dumps({"mode": mode, "results": results, "trial_changes": len(changes)}))
+
+    # Receipt holds email IDs and counts only, never subscriber addresses (public repo). It is written after every
+    # audience, so a run that dies halfway can be repeated without emailing anyone twice.
+    def save(results, partial=True, changes=0):
+        data = {"mode": mode, "results": results, "trial_changes": changes}
+        receipt.write_text(json.dumps({**data, "partial": True} if partial else data, indent=1))
+        return data
+
+    already = prev.get("results") if prev.get("mode") == "send" else None
+    results = deliver.send_weekly(subject, body, mode=mode, feed=args.feed, already=already, on_result=save)
+    changes = deliver.advance_trials(feed=args.feed) if mode == "send" else []
+    print(json.dumps({"feed": args.feed, **save(results, partial=False, changes=len(changes))}))
+    return 0
+
+
+def cmd_buttondown(args) -> int:
+    """Account jobs run by .github/workflows/buttondown.yml (the key lives only in Actions)."""
+    if args.action == "status":
+        print(json.dumps({"account": deliver.account(), "tags": sorted(deliver.tag_ids()),
+                          "readers": {t: len(deliver.readers_with_tag(t)) for t in sorted(deliver.tag_ids())}}))
+    elif args.action == "setup":
+        print(json.dumps(deliver.setup_tags()))
+    else:
+        out_dir = config.DATA_DIR / "issues"
+        for feed in deliver.EDITIONS:
+            issues = sorted(out_dir.glob(f"20*-{feed}.md"))
+            if issues:
+                print(json.dumps(deliver.send_test(*deliver.issue_from_markdown(issues[-1]), feed=feed)))
     return 0
 
 
@@ -376,8 +400,10 @@ def main(argv=None) -> int:
     d.add_argument("--send-empty", action="store_true")
     si = sub.add_parser("send-issue", help="send a rendered issue through Buttondown, per audience tag")
     si.add_argument("--issue", help="path to data/issues/<date>-<feed>.md (default: the latest issue)")
-    si.add_argument("--feed", default="energy"); si.add_argument("--mode", choices=["draft", "send"])
+    si.add_argument("--feed", default="energy", choices=list(deliver.EDITIONS)); si.add_argument("--mode", choices=["draft", "send"])
     si.add_argument("--dry-run", action="store_true", help="print the audiences without calling Buttondown")
+    bd = sub.add_parser("buttondown", help="account status, tag setup, or a test issue to our own inbox")
+    bd.add_argument("action", choices=["status", "setup", "test"])
     sub.add_parser("discover"); sub.add_parser("health")
     pe = sub.add_parser("pending"); pe.add_argument("--feed", default="energy"); pe.add_argument("--since")
     rn = sub.add_parser("render"); rn.add_argument("--feed", default="energy")
@@ -386,7 +412,7 @@ def main(argv=None) -> int:
     sub.add_parser("tracker"); sub.add_parser("survey")
     args = p.parse_args(argv)
     try:
-        return {"run": cmd_run, "digest": cmd_digest, "send-issue": cmd_send_issue, "discover": cmd_discover, "health": cmd_health,
+        return {"run": cmd_run, "digest": cmd_digest, "send-issue": cmd_send_issue, "buttondown": cmd_buttondown, "discover": cmd_discover, "health": cmd_health,
                 "pending": cmd_pending, "render": cmd_render, "debug": cmd_debug,
                 "tracker": lambda a: (tracker.build(), 0)[1], "survey": cmd_survey}[args.cmd](args)
     except Exception:
