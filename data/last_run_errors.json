@@ -1,1 +1,8 @@
-[]
+[
+ {
+  "municipality": "porthope",
+  "stage": "meeting",
+  "meeting": "https://pub-porthope.escribemeetings.com/Meeting.aspx?Id=f3fedfc0-eff7-4358-9aae-15a62075e78d&Agenda=Agenda&lang=English",
+  "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+ }
+]

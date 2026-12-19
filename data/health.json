@@ -1,7 +1,31 @@
 {
- "generated": "2026-12-18T17:00:58+00:00",
+ "generated": "2026-12-19T16:07:28+00:00",
  "municipalities_configured": 149,
  "recent_runs": [
+  {
+   "id": 40,
+   "kind": "run",
+   "started_at": "2026-12-19T15:31:17+00:00",
+   "finished_at": "2026-12-19T16:07:28+00:00",
+   "stats": {
+    "municipalities": 149,
+    "meetings": 777,
+    "documents": 94,
+    "skipped": 837,
+    "matched": 7,
+    "ai_reads": 0,
+    "findings": 0,
+    "errors": [
+     {
+      "municipality": "porthope",
+      "stage": "meeting",
+      "meeting": "https://pub-porthope.escribemeetings.com/Meeting.aspx?Id=f3fedfc0-eff7-4358-9aae-15a62075e78d&Agenda=Agenda&lang=English",
+      "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+     }
+    ],
+    "excerpts_saved": 7
+   }
+  },
   {
    "id": 39,
    "kind": "run",
@@ -221,23 +245,6 @@
     "findings": 0,
     "errors": [],
     "excerpts_saved": 3
-   }
-  },
-  {
-   "id": 26,
-   "kind": "run",
-   "started_at": "2026-12-05T11:18:00+00:00",
-   "finished_at": "2026-12-05T12:00:23+00:00",
-   "stats": {
-    "municipalities": 150,
-    "meetings": 1139,
-    "documents": 317,
-    "skipped": 800,
-    "matched": 39,
-    "ai_reads": 0,
-    "findings": 0,
-    "errors": [],
-    "excerpts_saved": 39
    }
   }
  ],
