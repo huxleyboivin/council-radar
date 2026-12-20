@@ -1,7 +1,24 @@
 {
- "generated": "2026-12-19T16:07:28+00:00",
+ "generated": "2026-12-20T16:20:47+00:00",
  "municipalities_configured": 149,
  "recent_runs": [
+  {
+   "id": 41,
+   "kind": "run",
+   "started_at": "2026-12-20T15:44:34+00:00",
+   "finished_at": "2026-12-20T16:20:47+00:00",
+   "stats": {
+    "municipalities": 149,
+    "meetings": 778,
+    "documents": 52,
+    "skipped": 882,
+    "matched": 1,
+    "ai_reads": 0,
+    "findings": 0,
+    "errors": [],
+    "excerpts_saved": 1
+   }
+  },
   {
    "id": 40,
    "kind": "run",
@@ -223,23 +240,6 @@
     "meetings": 1140,
     "documents": 262,
     "skipped": 857,
-    "matched": 3,
-    "ai_reads": 0,
-    "findings": 0,
-    "errors": [],
-    "excerpts_saved": 3
-   }
-  },
-  {
-   "id": 27,
-   "kind": "run",
-   "started_at": "2026-12-06T11:15:21+00:00",
-   "finished_at": "2026-12-06T11:57:43+00:00",
-   "stats": {
-    "municipalities": 150,
-    "meetings": 1139,
-    "documents": 279,
-    "skipped": 838,
     "matched": 3,
     "ai_reads": 0,
     "findings": 0,
