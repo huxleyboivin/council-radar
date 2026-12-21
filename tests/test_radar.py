@@ -177,6 +177,25 @@ def test_no_cost_mode_saves_excerpts_then_renders(tmp_path, monkeypatch, capsys)
     assert (tmp_path / "issues" / "last_issue.txt").exists()
 
 
+def test_excerpts_saved_after_the_issue_are_read_next_week(tmp_path, monkeypatch, capsys):
+    """The daily job can run later on issue day; what it saves then must still be pending."""
+    monkeypatch.setattr(cli.config, "DATA_DIR", tmp_path)
+
+    def save(day, name):
+        d = tmp_path / "excerpts" / day
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"energy__{name}.json").write_text(json.dumps({"doc_key": name}))
+
+    save("2026-01-04", "read")
+    findings = tmp_path / "f.json"
+    findings.write_text("[]")
+    assert cli.main(["render", "--findings", str(findings), "--mark-done"]) == 0
+    save(date.today().isoformat(), "late")
+    capsys.readouterr()
+    assert cli.main(["pending", "--feed", "energy"]) == 0
+    assert [e["doc_key"] for e in json.loads(capsys.readouterr().out)["excerpts"]] == ["late"]
+
+
 def test_run_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setattr(cli.config, "DB_PATH", tmp_path / "radar.db")
     monkeypatch.setattr(store.config, "DB_PATH", tmp_path / "radar.db")

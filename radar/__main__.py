@@ -49,8 +49,10 @@ def save_excerpt(feed: str, doc_key: str, meta: dict, hits: int, text: str) -> P
 
 def cmd_pending(args) -> int:
     """Print excerpts saved after the last issue (input for the weekly Claude task)."""
-    last_file = config.DATA_DIR / "issues" / "last_issue.txt"
-    since = args.since or (last_file.read_text().strip() if last_file.exists() else "0000-00-00")
+    # last_read.txt is the newest day of excerpts the last issue could read. The daily job often runs after the
+    # weekly task on the same day, so filtering on the issue date would lose everything saved later that day.
+    marks = [config.DATA_DIR / "issues" / n for n in ("last_read.txt", "last_issue.txt")]
+    since = args.since or next((m.read_text().strip() for m in marks if m.exists()), "0000-00-00")
     out = []
     if excerpt_dir().exists():
         for day in sorted(p for p in excerpt_dir().iterdir() if p.is_dir() and p.name > since):
@@ -73,6 +75,8 @@ def cmd_render(args) -> int:
     (out_dir / f"{date.today().isoformat()}-{args.feed}-findings.json").write_text(json.dumps(items, indent=1))
     if args.mark_done:
         (out_dir / "last_issue.txt").write_text(date.today().isoformat())
+        days = [p.name for p in excerpt_dir().iterdir() if p.is_dir()] if excerpt_dir().exists() else []
+        (out_dir / "last_read.txt").write_text(max(days, default=date.today().isoformat()))
     print(json.dumps({"subject": subject, "path": str(path)}))
     return 0
 
