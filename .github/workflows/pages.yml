@@ -2,7 +2,7 @@ name: publish-site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "radar/tracker.py"]
+    paths: ["site/**", "radar/tracker.py", "radar/guides.py", "radar/council_pages.py", "samples/datacentres-sample.md"]
   # Rebuild after each daily collect so the "Check your council" lookup on the
   # landing page (next meetings, public decisions, subscriber-item counts) stays fresh.
   workflow_run:
