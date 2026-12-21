@@ -154,3 +154,10 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
   known: 4 of 60 sales addresses bounced, one of them a Mimecast block, and we send from a free gmail.com address. A mailbox on
   getcouncilradar.ca is the standard remedy; it costs money, so it is with Huxley. On the offer: new housing and law-firm prospects get
   **template K (report first)** from Dec 21, judged after about 40 sends with `tools/outreach_stats.py`.
+
+## Update, Dec 21, 2026
+- **Last two sending days before the break (Dec 21 and 22).** The pipeline was empty again, so five named contacts are routed with the whole
+  report-first email (template K) already written and checked: `outreach/ready/2026-12-21.md`. This is the first real test of K.
+- **Still 0 paying, 0 trials, 0 calls, 1 reply** (Blakes, Nov 20). The Jan 9 review targets (10 reports, 5 calls, 2 paid) depend on the follow-ups
+  that start Jan 4. Before then, Huxley decides on a paid mailbox for outreach (asked in the Dec 18 weekly review; it costs money, so it's his).
+- **For Dec 23 to Jan 3** (no sending): verify addresses and write ready K emails for the first week of January, using January's agendas.

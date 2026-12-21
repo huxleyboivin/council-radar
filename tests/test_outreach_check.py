@@ -126,3 +126,19 @@ def test_pipeline_lists_only_sendable_prospects():
     assert [r["organization"] for r in ready] == ["Ready Planning"]
     assert ready[0]["email"] == "jo@readyplan.ca" and ready[0]["named"]
     assert ready[0]["source"] == "https://readyplan.ca/team"
+
+
+def test_ready_emails_are_link_free_and_carry_the_casl_footer():
+    import re
+    from pathlib import Path
+    ready = sorted((Path(__file__).resolve().parent.parent / "outreach" / "ready").glob("*.md"))
+    assert ready
+    for path in ready:
+        for block in re.split(r"^## \d+\. ", path.read_text(), flags=re.M)[1:]:
+            body = block.split("**Subject:**", 1)[1].split("\nSources:", 1)[0]
+            head = block.splitlines()[0]
+            assert not re.search(r"https?://|www\.|\b[a-z0-9-]+\.(ca|com|info|org)\b", body, re.I), head
+            assert "—" not in body and "[" not in body, head                       # no em dashes, no unfilled brackets
+            assert "Council Radar · 230 Regina Street North, Waterloo, ON" in body, head
+            assert 'just reply "no thanks" and I won\'t follow up.' in body, head
+            assert "\nSources: https://" in block, head

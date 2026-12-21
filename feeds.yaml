@@ -21,6 +21,10 @@ energy:
     - 'renewable energy (project|facility|approval)'
     - 'community benefit agreement'
     - 'hydrogen (peaker|plant)|natural gas (plant|generation)|peaker plant'
+    # wording the filter missed in the Dec 21, 2026 issue (found only through the other editions)
+    - '\bBruce C\b(?!\.)'          # the nuclear project, not a person's initial ("Bruce C. Smith") or a list letter
+    - 'municipal energy system(s)? planning|energy planning guideline|\b026-1167\b'
+    - 'municipal energy working group|\bMMEWG\b'
   categories:
     - support_request      # proponent asks council for an MSC / MSR
     - support_granted      # council grants support

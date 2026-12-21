@@ -170,7 +170,7 @@ first email; prices go in the reply (ops/new_council_report.md step 4).
 
 Hi [first name],
 
-[One sourced reason for writing: e.g. "You're the agent on 7015 Yonge Street, which was at Markham's public meeting on December 8."] I read Ontario council agendas every day, so here is what else has come up at [council] since the new council was sworn in:
+My name is Huxley Boivin, and I run Council Radar. [One sourced reason for writing: e.g. "I saw you're the agent on 7015 Yonge Street, which was at Markham's public meeting on December 8."] We read about 150 Ontario councils' agendas every day, so here is what else has come up at [council] since the new council was sworn in:
 
 - [Date, meeting]: [item in the document's own words, with its status: on the agenda / recommended / decided]
 - [Date, meeting]: [item]
@@ -185,4 +185,4 @@ If you'd rather not hear from me again, just reply "no thanks" and I won't follo
 
 (Get the items with `python tools/council_report.py "<council>" --feed housing|energy`, then open each source document and
 write the status from it. Leave out any item you couldn't open. Never use the prospect's own application as one of the
-items: they already know it. No URLs. "Every day" is true only for councils in site/councils.json, so K needs a council we read.)
+items: they already know it. No URLs. Five finished examples: outreach/ready/2026-12-21.md. "Every day" is true only for councils in site/councils.json, so K needs a council we read.)

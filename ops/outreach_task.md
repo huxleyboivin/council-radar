@@ -105,6 +105,11 @@ or E. Keep A, B and J for energy and data centre prospects, and H or E only when
   emails, and only those who have had 7+ days.
 - Log them with `template` = `K` and the same segment as before.
 
+## Ready-to-send emails (chief of staff, since 2026-12-21)
+When a `prospects.csv` row's notes say `ready: outreach/ready/<date>.md`, the whole email is already written there with its items
+checked against the council's document. Run `outreach_check.py` as usual, then send that text unchanged (without the "Sources" line).
+Log it with the template and segment given there. If the file is more than 7 days old, refresh the council items first.
+
 ## Pipeline depth
 `python tools/outreach_check.py --pipeline` lists every prospect that passes the pre-send checks today
 (named contacts first). Run it at the start; if it shows fewer than 5, spend the run verifying addresses

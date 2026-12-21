@@ -825,3 +825,16 @@ def test_coverage_flag_answers_every_council(capsys):
     assert mod.main(["--coverage", "Milton", "--coverage", "Guelph"]) == 0
     out = capsys.readouterr().out
     assert "Milton" in out and "Guelph" in out
+
+
+def test_energy_feed_catches_wording_missed_on_dec_21():
+    feeds = prefilter.load_feeds()
+    # Bruce County (Jan 7, 2027), Kincardine, South Huron (Dec 21, 2026) and Arran-Elderslie agendas in data/excerpts/
+    for text in ("Chad Richards, Bruce Power - Bruce C Project",
+                 "Bruce C update - Impact Statement submission",
+                 "Provincial Guidance for Municipal Energy System Planning",
+                 "Proposed Provincial Aggregate Licensing Changes and Energy Planning Guideline",
+                 "Written Deputation ERO 026-1167",
+                 "Invitation to Membership on the Multi-Municipal Energy Working Group"):
+        assert prefilter.excerpt(text, feeds["energy"])[0] >= 1, text
+    assert prefilter.excerpt("Delegation: Bruce C. Smith re: snow clearing", feeds["energy"]) == (0, "")

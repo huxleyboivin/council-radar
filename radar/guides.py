@@ -1290,20 +1290,24 @@ S.update({
                        _ESC.format("clearview", "b27894ec-ce26-465a-8fc7-ed92cacd5aa5", "Agenda", "English")),
     "sbtl_mcdougall_dec": ("Municipality of McDougall, Council agenda, December 16, 2026 (item 19.5)",
                            _ESC.format("mcdougall", "9af02a7d-c34f-4724-bae4-8e0c58e41cbb", "Agenda", "English")),
+    "sbtl_barrie": ("City of Barrie, Circulation List, December 23, 2026 (item C.5)",
+                    _ESC.format("barrie", "3283178f-8667-4c58-9bce-c416aee1a6c9", "Agenda", "English")),
 })
 
-# Counted from the agenda packages Council Radar read, November 16 to December 16, 2026 (data/excerpts).
-SBTL_COUNCILS, SBTL_MEETINGS = 23, 26
+# Counted from the agenda packages Council Radar read, November 16 to December 23, 2026 (data/excerpts).
+SBTL_COUNCILS, SBTL_MEETINGS = 24, 27
 
 # (council, what the agenda shows, meeting date, kind, source key). Wording from the agenda packages themselves.
 SBTL_ITEMS = [
+    ("City of Barrie", "Letter from the Township of Springwater dated December 15, 2026, with its resolution C472-2026 on the line. "
+     "The listing does not show Springwater's position", "2026-12-23", "Correspondence", "sbtl_barrie"),
     ("Municipality of McDougall", "Correspondence item \"Hydro One Sudbury–Barrie transmission line\": The Archipelago's "
      "resolution and the Town of Parry Sound's resolution 2026-145 supporting it on route selection", "2026-12-16",
      "Supporting resolution", "sbtl_mcdougall_dec"),
     ("Township of Clearview", "Councillor Brooks' resolution to \"support the Township of The Archipelago and other neighboring "
      "municipalities\" and ask Hydro One for \"a clear and transparent explanation\" of how the corridor alternatives were "
-     "identified, and to prioritize avoiding impacts on private property, prime agricultural land and sensitive lands",
-     "2026-12-14", "Supporting resolution", "sbtl_clearview"),
+     "identified, and to prioritize avoiding impacts on private property, prime agricultural land and sensitive lands. The agenda "
+     "does not show the vote", "2026-12-14", "Supporting resolution, on agenda", "sbtl_clearview"),
     ("Municipality of Huron Shores", "The Archipelago's resolution, \"Hydro One Sudbury to Barrie Transmission Line Project\", "
      "in correspondence", "2026-12-09", "Correspondence", "sbtl_huronshores"),
     ("Township of East Garafraxa", "The Archipelago's resolution, on the same agenda as an IESO presentation on South Georgian "
@@ -1344,10 +1348,11 @@ def sudbury_barrie_line(today: date, slugs: dict, timeline) -> str:
             "the Essa Transformer Station near Barrie."),
            ("Why are councils passing resolutions about it?",
             "Over route selection. The Township of The Archipelago's November 20, 2026 resolution says the corridor includes parts "
-            "of its Wards 5 and 6, potentially affecting private properties. It was circulated to councils across Ontario, and "
-            "Clearview (December 14) and the Town of Parry Sound passed resolutions supporting it."),
+            "of its Wards 5 and 6, potentially affecting private properties. It was circulated to councils across Ontario. "
+            "The Town of Parry Sound backed it in resolution 2026-145, Clearview had a supporting resolution on its December 14 "
+            "agenda, and Springwater sent Barrie its own resolution on the line, dated December 15."),
            ("What are councils asking Hydro One for?",
-            "Clearview's resolution asks Hydro One to explain, with technical documentation, how it narrowed the study area to the "
+            "The resolution on Clearview's December 14 agenda asks Hydro One to explain, with technical documentation, how it narrowed the study area to the "
             "current corridor alternatives, to prioritize avoiding impacts on private property, prime agricultural land and "
             "environmentally sensitive lands, and to assess impacts on municipal interests such as land use, roads and "
             "emergency services."),
@@ -1357,7 +1362,7 @@ def sudbury_barrie_line(today: date, slugs: dict, timeline) -> str:
             "presentation on route alternatives and Seguin Township's resolution opposing the proposed route.")]
     body = f"""
 <div class="keyfacts">
-<div class="stat"><strong>{SBTL_COUNCILS}</strong><span>councils with the Sudbury-Barrie line on their agendas, Nov 16 to Dec 16, 2026</span></div>
+<div class="stat"><strong>{SBTL_COUNCILS}</strong><span>councils with the Sudbury-Barrie line on their agendas, Nov 16 to Dec 23, 2026</span></div>
 <div class="stat"><strong>{SBTL_MEETINGS}</strong><span>meetings that listed a presentation, resolution or letter on it</span></div>
 <div class="stat"><strong>500 kV</strong><span>about 300 km from Hanmer TS near Sudbury to Essa TS near Barrie</span></div>
 </div>
@@ -1368,9 +1373,9 @@ def sudbury_barrie_line(today: date, slugs: dict, timeline) -> str:
 
 <h2>What to watch for</h2>
 <ul>
-<li><strong>Route selection.</strong> Clearview, backing The Archipelago, asks Hydro One to publish the rationale and evaluation criteria behind the corridor alternatives. {_src("sbtl_clearview", "sbtl_arch_res")}</li>
+<li><strong>Route selection.</strong> A resolution on Clearview's December 14 agenda, backing The Archipelago, asks Hydro One to publish the rationale and evaluation criteria behind the corridor alternatives. {_src("sbtl_clearview", "sbtl_arch_res")}</li>
 <li><strong>Opposition along the route.</strong> Seguin Township passed a resolution opposing the proposed route, and a municipal task force has met three times. {_src("sbtl_mcdougall_nov")}</li>
-<li><strong>Supporting resolutions.</strong> Clearview and the Town of Parry Sound have formally backed The Archipelago. {_src("sbtl_clearview", "sbtl_mcdougall_dec")}</li>
+<li><strong>Supporting resolutions.</strong> The Town of Parry Sound backed The Archipelago in resolution 2026-145, and Clearview had a supporting resolution on its December 14 agenda, which doesn't show the vote. {_src("sbtl_clearview", "sbtl_mcdougall_dec")}</li>
 <li><strong>Regional electricity planning.</strong> The IESO is presenting South Georgian Bay/Muskoka regional planning to councils at the same time. {_src("sbtl_eastgara")}</li>
 </ul>
 <p>Related: <a href="{root}guides/municipal-support-resolution/">municipal support resolutions</a> · <a href="{root}guides/where-ontario-councils-stand/">where Ontario councils stand on energy projects</a> · <a href="{root}guides/lt2-window-2/">LT2 Window 2</a> · <a href="{root}guides/bill-140-building-ontario-faster-act/">Bill 140 on council agendas</a></p>
