@@ -195,7 +195,11 @@ def find_council(query: str, coverage: dict[str, dict] | None = None) -> list[di
     q = _bare(query)
     if not q:
         return []
-    hits = [v for k, v in coverage.items() if _bare(k) == q or _norm(k) == _norm(query)]
+    exact = [v for k, v in coverage.items() if _norm(k) == _norm(query)]
+    if exact:
+        # 'City of Hamilton' (read) must not pick up 'Township of Hamilton' (not read).
+        return exact
+    hits = [v for k, v in coverage.items() if _bare(k) == q]
     if not hits:
         hits = [v for k, v in coverage.items() if re.search(r"\b" + re.escape(q) + r"\b", _norm(k))]
     # 'County of Haldimand' (from the master list) and 'Haldimand County' (read) are one council:
