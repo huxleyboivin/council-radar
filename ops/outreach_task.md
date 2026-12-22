@@ -32,7 +32,8 @@ Files: `outreach/prospects.csv` (research list), `outreach/log.csv` (every email
 Each person gets one follow-up ever, so don't spend it on an empty office.
 - Dec 21 and 22: new initial emails are fine. **No follow-ups.**
 - Dec 23 to Jan 3: send nothing. Still check replies and bounces, then use the run to verify addresses (method below).
-- From Monday Jan 4: follow-ups for the Dec 14 to 22 initials, oldest first, with an item from that week's issue. Michael Polowin
+- From Monday Jan 4: follow-ups for the Dec 10 to 22 initials, oldest first (`python tools/followups_due.py`: 37 people, so two runs at
+  20 a day), each with a new item from that person's council (Follow-up K). Michael Polowin
   (Gowling) also waits until Jan 4 or later, because Thomas Timmins at the same firm was emailed on Dec 17.
 
 ## Steps
@@ -45,9 +46,11 @@ Each person gets one follow-up ever, so don't spend it on an empty office.
    - Out-of-office: note it, and push the follow-up past their return date.
    - Interested, asking a question, or wanting a trial: status `replied`. **Don't answer**; tell the
      owner (they reply personally). A trial request also goes through the weekly task's trial path.
-3. **Follow-ups.** For each `initial` sent 7 or more days ago with no reply (and not out of office),
-   send the follow-up template as a reply in the same thread (`replyThreadId` = `thread_id`), mentioning one real item from the latest
-   issue in `data/issues/`. Log stage `followup`.
+3. **Follow-ups.** Run `python tools/followups_due.py`: it lists everyone owed their one follow-up (7+ days, no reply, not
+   bounced or suppressed, one person per firm per run, holiday pacing), oldest first, with the council their first email was about.
+   Send each as a reply in the same thread (`replyThreadId` = `thread_id`). First emails on K, E, H or J get **Follow-up K**
+   in `outreach/emails.md`: one new item from that council since the first email (the command is printed under each row).
+   A and B get the A/B follow-up with one real item from the latest issue in `data/issues/`. Log stage `followup`.
 4. **Find new prospects** until there are 20 good ones (fewer is fine; never pad the list):
    - Proponents and consultants named in this week's findings and pending excerpts
      (`data/issues/*-findings.json`, `python -m radar pending --feed energy --since <last week>`),

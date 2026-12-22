@@ -1,0 +1,58 @@
+import importlib.util
+import sys
+from datetime import date
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("followups_due", Path(__file__).resolve().parent.parent / "tools" / "followups_due.py")
+fd = importlib.util.module_from_spec(spec)
+sys.modules["followups_due"] = fd
+spec.loader.exec_module(fd)
+
+NAMES = {"barrie": "City of Barrie", "hamilton": "City of Hamilton"}
+
+
+def row(email, d, stage="initial", status="sent", org="Acme", template="K", segment="enterprise",
+        src="https://pub-barrie.escribemeetings.com/Meeting.aspx?Id=1"):
+    return {"date": d, "email": email, "name": "", "organization": org, "segment": segment, "template": template,
+            "stage": stage, "thread_id": "t" + email[:3], "personalization_source_url": src, "status": status}
+
+
+def test_holiday_pacing_and_one_followup_ever():
+    rows = [row("a@x.ca", "2026-12-14"), row("b@y.ca", "2026-12-15", org="Y"),
+            row("b@y.ca", "2026-12-22", stage="followup", org="Y"),         # already followed up
+            row("c@z.ca", "2026-12-16", status="replied", org="Z"),        # replied: chief of staff answers
+            row("d@w.ca", "2026-12-17", status="bounced", org="W")]        # bounced
+    q = fd.due(rows, [], today=date(2026, 12, 28), not_before=date(2027, 1, 4), names=NAMES)
+    assert [x["email"] for x in q] == ["a@x.ca"]
+    assert q[0]["status"] == "from 2027-01-04"                              # nothing during the pause
+    q = fd.due(rows, [], today=date(2027, 1, 4), not_before=date(2027, 1, 4), names=NAMES)
+    assert q[0]["status"] == "due" and q[0]["council"] == "City of Barrie"
+    assert q[0]["fresh_items"] == 'python tools/council_report.py "City of Barrie" --since 2026-12-14'
+
+
+def test_seven_days_after_the_first_email():
+    q = fd.due([row("a@x.ca", "2026-12-30")], [], today=date(2027, 1, 4), not_before=date(2027, 1, 4), names=NAMES)
+    assert q[0]["status"] == "from 2027-01-06"
+
+
+def test_one_person_per_firm_per_run_and_suppression():
+    rows = [row("t@gowling.com", "2026-12-10", org="Gowling WLG (Michael Polowin)"),
+            row("m@gowling.com", "2026-12-17", org="Gowling WLG"),
+            row("x@blocked.ca", "2026-12-14", org="B")]
+    supp = [{"email_or_domain": "blocked.ca"}]
+    q = fd.due(rows, supp, today=date(2027, 1, 5), not_before=date(2027, 1, 4), names=NAMES)
+    assert [x["status"] for x in q] == ["due", "next run (same firm)"]
+
+
+def test_link_pitches_are_not_sales_followups_and_templates_map():
+    rows = [row("l@blog.ca", "2026-12-10", template="link_A", segment="links", org="Blog"),
+            row("a@dev.ca", "2026-12-10", template="A", segment="energy", org="Dev", src="")]
+    q = fd.due(rows, [], today=date(2027, 1, 4), not_before=date(2027, 1, 4), names=NAMES)
+    assert len(q) == 1 and q[0]["template"] == "Follow-up (A and B)" and q[0]["council"] == ""
+    assert fd.followup_template("H") == fd.followup_template("K") == "Follow-up K (K, E, H, J)"
+
+
+def test_rows_before_the_reset_were_held_on_purpose():
+    rows = [row("old@x.ca", "2026-11-16", template="A", src=""), row("new@y.ca", "2026-12-14", org="Y")]
+    q = fd.due(rows, [], today=date(2027, 1, 4), not_before=date(2027, 1, 4), names=NAMES)
+    assert [x["email"] for x in q] == ["new@y.ca"]

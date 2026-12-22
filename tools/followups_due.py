@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Who is due their one follow-up, oldest first, with the council to pull a fresh item from.
+
+Why (chief of staff, 2026-12-22): sending pauses Dec 23 to Jan 3, and from Jan 4 about 40 people emailed since Dec 10 become
+due their single follow-up at once. Working that out by hand from log.csv (who replied, who bounced, who already had a
+follow-up, which council each email was about, two people at one firm) is slow and easy to get wrong. This prints the queue.
+
+Rules it applies (ops/outreach_task.md):
+- one follow-up per person, ever: skips anyone with a follow-up or reply row, or status replied / bounced;
+- never contacts suppression.csv (email or domain);
+- 7+ days after the first email, and not before --not-before (holiday pacing: 2027-01-04);
+- one person per organization per run: a later colleague at the same firm is marked "next run";
+- only people first emailed since the Dec 10 reset (--first-since); earlier rows without a follow-up were held on purpose;
+- link-building pitches and association/media emails are not sales follow-ups and are left out.
+
+The council comes from the first email's personalization_source_url (pub-<slug>.escribemeetings.com), so the follow-up can
+carry one new item from that council since the first email: `python tools/council_report.py "<council>" --since <date>`.
+
+  python tools/followups_due.py [--today 2027-01-04] [--not-before 2027-01-04]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+from datetime import date, timedelta
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+LOG = ROOT / "outreach" / "log.csv"
+SUPPRESSION = ROOT / "outreach" / "suppression.csv"
+NOT_SALES_SEGMENTS = {"association", "media", "links"}
+SLUG = re.compile(r"pub-([a-z0-9-]+)\.escribemeetings\.com", re.I)
+NOT_BEFORE = "2027-01-04"
+FIRST_SINCE = "2026-12-10"  # the Dec 10 reset; earlier no-follow-up rows were held on purpose (on leave, unverified or filing-sourced addresses)
+
+
+def council_names() -> dict[str, str]:
+    names: dict[str, str] = {}
+    for f in (ROOT / "municipalities.yaml", ROOT / "data" / "discovered.yaml"):
+        if f.exists():
+            for m in yaml.safe_load(f.read_text()) or []:
+                if isinstance(m, dict) and m.get("slug"):
+                    names[m["slug"].lower()] = m.get("name", m["slug"])
+    return names
+
+
+def followup_template(first_template: str) -> str:
+    t = (first_template or "").strip().upper()
+    return "Follow-up (A and B)" if t in {"A", "B"} else "Follow-up K (K, E, H, J)"
+
+
+def due(rows: list[dict], suppression: list[dict], today: date, not_before: date,
+        names: dict[str, str] | None = None, first_since: date = date.fromisoformat(FIRST_SINCE)) -> list[dict]:
+    names = names if names is not None else council_names()
+    blocked = {(s.get("email_or_domain") or "").strip().lower() for s in suppression}
+    done: set[str] = set()
+    for r in rows:
+        email = r["email"].strip().lower()
+        if r["stage"] in {"followup", "reply"} or r["status"] in {"replied", "bounced"}:
+            done.add(email)
+    out, orgs_this_run = [], set()
+    firsts = sorted((r for r in rows if r["stage"] == "initial"), key=lambda r: r["date"])
+    for r in firsts:
+        email = r["email"].strip().lower()
+        domain = email.split("@")[-1]
+        if (date.fromisoformat(r["date"]) < first_since or email in done or email in blocked or domain in blocked or r["segment"] in NOT_SALES_SEGMENTS
+                or r["template"].lower().startswith("link")):
+            continue
+        first = date.fromisoformat(r["date"])
+        when = max(first + timedelta(days=7), not_before)
+        m = SLUG.search(r.get("personalization_source_url") or "")
+        council = names.get(m.group(1).lower(), m.group(1)) if m else ""
+        org = re.sub(r"\s*\(.*\)$", "", r["organization"]).strip().lower()
+        if when <= today:
+            status = "next run (same firm)" if org in orgs_this_run else "due"
+            if status == "due":
+                orgs_this_run.add(org)
+        else:
+            status = f"from {when.isoformat()}"
+        out.append({
+            "first_email": r["date"], "status": status, "email": r["email"].strip(), "name": r["name"],
+            "organization": r["organization"], "segment": r["segment"], "template": followup_template(r["template"]),
+            "council": council, "thread_id": r["thread_id"],
+            "fresh_items": f'python tools/council_report.py "{council}" --since {r["date"]}' if council else "",
+        })
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--today", default=date.today().isoformat())
+    ap.add_argument("--not-before", default=NOT_BEFORE)
+    ap.add_argument("--first-since", default=FIRST_SINCE, help="only people first emailed on or after this date")
+    a = ap.parse_args(argv)
+    rows = list(csv.DictReader(LOG.open()))
+    supp = list(csv.DictReader(SUPPRESSION.open())) if SUPPRESSION.exists() else []
+    queue = due(rows, supp, date.fromisoformat(a.today), date.fromisoformat(a.not_before),
+                first_since=date.fromisoformat(a.first_since))
+    for q in queue:
+        print(f'{q["status"]:<22} {q["first_email"]}  {q["template"]:<24} {q["segment"]:<11} '
+              f'{q["organization"]} <{q["email"]}>  council: {q["council"] or "-"}  thread {q["thread_id"]}')
+        if q["fresh_items"] and q["status"] == "due":
+            print(f'{"":<24}{q["fresh_items"]}')
+    n = sum(q["status"] == "due" for q in queue)
+    print(f"{n} follow-up(s) due on {a.today} (of {len(queue)} people still owed one; at most 20 per run)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

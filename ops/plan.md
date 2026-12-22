@@ -161,3 +161,10 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
 - **Still 0 paying, 0 trials, 0 calls, 1 reply** (Blakes, Nov 20). The Jan 9 review targets (10 reports, 5 calls, 2 paid) depend on the follow-ups
   that start Jan 4. Before then, Huxley decides on a paid mailbox for outreach (asked in the Dec 18 weekly review; it costs money, so it's his).
 - **For Dec 23 to Jan 3** (no sending): verify addresses and write ready K emails for the first week of January, using January's agendas.
+
+## Update, Dec 22, 2026
+- **Last sending day before the holiday pause** (Dec 23 to Jan 3). Five more named law-firm contacts get report-first (K) emails this
+  afternoon, at five councils not yet covered by a K email: Ottawa, London, Markham, Brampton and Hamilton. That makes 10 K emails in total. Still 0 replies to the 40 sales emails since Dec 10.
+- **January restart is prepared.** `python tools/followups_due.py` lists the 37 people owed their one follow-up from Jan 4 (two runs
+  at 20 a day), each with the council their first email was about; template Follow-up K brings one new item from that council.
+  The Jan 9 review (10 reports, 5 calls, 2 paid) stands, but almost all of it now depends on replies to those follow-ups in the week of Jan 4.

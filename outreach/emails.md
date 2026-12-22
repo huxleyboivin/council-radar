@@ -186,3 +186,29 @@ If you'd rather not hear from me again, just reply "no thanks" and I won't follo
 (Get the items with `python tools/council_report.py "<council>" --feed housing|energy`, then open each source document and
 write the status from it. Leave out any item you couldn't open. Never use the prospect's own application as one of the
 items: they already know it. No URLs. Five finished examples: outreach/ready/2026-12-21.md. "Every day" is true only for councils in site/councils.json, so K needs a council we read.)
+
+---
+
+## Follow-up K (one only, 7+ days later, for K, E, H and J; chief of staff, 2026-12-22)
+
+Why: the A/B follow-up quotes "this week's issue", which says nothing about the reader's own council, and after the holiday the
+Jan 4 issue will be thin. This one brings one new item from the council the first email was about, so it is still useful to
+someone who never replies. Send it in the same thread (`replyThreadId`), no URLs, and only once.
+
+**Subject:** Re: [original subject]
+
+Hi [first name],
+
+One more from [council] since my last note: [date, meeting]: [one new item in the document's own words, with its status].
+
+If you tell me which councils you work in, I'll send a one-page list for each, with the source documents. It's free, and this is
+the last time I'll follow up.
+
+Huxley Boivin
+Council Radar · 230 Regina Street North, Waterloo, ON
+If you'd rather not hear from me again, just reply "no thanks".
+
+(Who is due, and the command that finds a new item for each: `python tools/followups_due.py`. Open the source document and
+write the status from it. If the council has nothing new since the first email, use the A/B follow-up with an item from the
+latest issue instead. Never use the prospect's own application. For E prospects (the $990 pilot), keep the same text: the
+pilot is offered when they reply.)
