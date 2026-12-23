@@ -56,3 +56,25 @@ def test_rows_before_the_reset_were_held_on_purpose():
     rows = [row("old@x.ca", "2026-11-16", template="A", src=""), row("new@y.ca", "2026-12-14", org="Y")]
     q = fd.due(rows, [], today=date(2027, 1, 4), not_before=date(2027, 1, 4), names=NAMES)
     assert [x["email"] for x in q] == ["new@y.ca"]
+
+
+def test_auto_reply_hold_date_in_notes():
+    r = row("u@sw.ca", "2026-12-22", org="Soloway Wright")
+    r["notes"] = "Preview ... | 2026-12-23 chief of staff: auto-reply, away until Jan 4; follow-up no earlier than 2027-01-05."
+    q = fd.due([r], [], today=date(2027, 1, 4), not_before=date(2027, 1, 4), names=NAMES)
+    assert q[0]["status"] == "from 2027-01-05"
+    q = fd.due([r], [], today=date(2027, 1, 5), not_before=date(2027, 1, 4), names=NAMES)
+    assert q[0]["status"] == "due"
+
+
+def test_new_documents_counts_only_meetings_after_the_first_email(tmp_path):
+    import json
+    day = tmp_path / "2026-12-20"
+    day.mkdir()
+    for i, (muni, when) in enumerate([("City of Barrie", "2026-12-14"), ("City of Barrie", "2026-12-16"),
+                                      ("City of Barrie", "2026-12-16"), ("City of Hamilton", "2026-12-20")]):
+        key = "barrie:agenda:same" if i == 2 else f"k{i}"
+        (day / f"housing__{i}.json").write_text(json.dumps({"municipality": muni, "meeting_date": when, "feed": "housing",
+                                                              "doc_key": "barrie:agenda:same" if i == 1 else key}))
+    q = [{"council": "City of Barrie", "first_email": "2026-12-14"}, {"council": "", "first_email": "2026-12-14"}]
+    assert fd.new_documents(q, excerpts_dir=tmp_path) == {("City of Barrie", "2026-12-14"): 1}

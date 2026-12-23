@@ -168,3 +168,11 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
 - **January restart is prepared.** `python tools/followups_due.py` lists the 37 people owed their one follow-up from Jan 4 (two runs
   at 20 a day), each with the council their first email was about; template Follow-up K brings one new item from that council.
   The Jan 9 review (10 reports, 5 calls, 2 paid) stands, but almost all of it now depends on replies to those follow-ups in the week of Jan 4.
+
+## Update, Dec 23, 2026
+- **Sending is paused until Jan 4.** No replies, trials or payments over the break so far; three auto-replies to the Dec 22 emails.
+- **January is loaded:** 35 follow-ups due from Jan 4 (20 a run, Ursula Melinz held to Jan 5 by her auto-reply) and two new named K emails
+  ready (`outreach/ready/2027-01-04.md`: Kagan Shastri for Oshawa, MHBC for Cambridge).
+- **Most follow-ups have no fresh item yet:** 27 of the 35 councils have nothing newer than the first email, because councils barely met over
+  the holidays. `python tools/followups_due.py` now shows this per person. On Jan 4, re-run it after the morning collect; where a council
+  still has nothing, the A/B follow-up with a latest-issue item goes out rather than waiting, so the Jan 9 review still sees the replies.

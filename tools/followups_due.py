@@ -9,6 +9,7 @@ Rules it applies (ops/outreach_task.md):
 - one follow-up per person, ever: skips anyone with a follow-up or reply row, or status replied / bounced;
 - never contacts suppression.csv (email or domain);
 - 7+ days after the first email, and not before --not-before (holiday pacing: 2027-01-04);
+- not before a date written in the first email's notes as "follow-up no earlier than YYYY-MM-DD" (an auto-reply said they're away);
 - one person per organization per run: a later colleague at the same firm is marked "next run";
 - only people first emailed since the Dec 10 reset (--first-since); earlier rows without a follow-up were held on purpose;
 - link-building pitches and association/media emails are not sales follow-ups and are left out.
@@ -22,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import re
 from datetime import date, timedelta
 from pathlib import Path
@@ -33,6 +35,9 @@ LOG = ROOT / "outreach" / "log.csv"
 SUPPRESSION = ROOT / "outreach" / "suppression.csv"
 NOT_SALES_SEGMENTS = {"association", "media", "links"}
 SLUG = re.compile(r"pub-([a-z0-9-]+)\.escribemeetings\.com", re.I)
+# Set in log.csv notes when an auto-reply says the person is away (chief of staff, 2026-12-23):
+# "follow-up no earlier than 2027-01-05". Each person gets one follow-up ever, so don't spend it on an empty office.
+HOLD = re.compile(r"follow-?up no earlier than (\d{4}-\d{2}-\d{2})", re.I)
 NOT_BEFORE = "2027-01-04"
 FIRST_SINCE = "2026-12-10"  # the Dec 10 reset; earlier no-follow-up rows were held on purpose (on leave, unverified or filing-sourced addresses)
 
@@ -71,6 +76,9 @@ def due(rows: list[dict], suppression: list[dict], today: date, not_before: date
             continue
         first = date.fromisoformat(r["date"])
         when = max(first + timedelta(days=7), not_before)
+        held = [date.fromisoformat(d) for d in HOLD.findall(r.get("notes") or "")]
+        if held:
+            when = max([when, *held])
         m = SLUG.search(r.get("personalization_source_url") or "")
         council = names.get(m.group(1).lower(), m.group(1)) if m else ""
         org = re.sub(r"\s*\(.*\)$", "", r["organization"]).strip().lower()
@@ -89,6 +97,28 @@ def due(rows: list[dict], suppression: list[dict], today: date, not_before: date
     return out
 
 
+def new_documents(queue: list[dict], excerpts_dir: Path | None = None) -> dict[tuple[str, str], int]:
+    """(council, first_email) -> saved agenda/minutes documents for meetings AFTER the first email (chief of staff, 2026-12-23).
+
+    Why: Follow-up K needs one item from the council that is newer than the first email. Over the holidays most councils
+    had none, and finding that out meant running council_report.py 36 times. Zero means: use the A/B follow-up with an
+    item from the latest issue, or wait for that council's January agenda to be posted.
+    """
+    excerpts_dir = excerpts_dir or ROOT / "data" / "excerpts"
+    docs: dict[str, set[tuple[str, str]]] = {}
+    for f in excerpts_dir.glob("*/*.json"):
+        try:
+            d = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        docs.setdefault(d.get("municipality") or "", set()).add((d.get("meeting_date") or "", f'{d.get("feed")}|{d.get("doc_key")}'))
+    out = {}
+    for q in queue:
+        if q["council"]:
+            out[(q["council"], q["first_email"])] = len({k for when, k in docs.get(q["council"], set()) if when > q["first_email"]})
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--today", default=date.today().isoformat())
@@ -99,11 +129,15 @@ def main(argv: list[str] | None = None) -> int:
     supp = list(csv.DictReader(SUPPRESSION.open())) if SUPPRESSION.exists() else []
     queue = due(rows, supp, date.fromisoformat(a.today), date.fromisoformat(a.not_before),
                 first_since=date.fromisoformat(a.first_since))
+    fresh = new_documents([q for q in queue if q["status"] == "due"])
     for q in queue:
         print(f'{q["status"]:<22} {q["first_email"]}  {q["template"]:<24} {q["segment"]:<11} '
               f'{q["organization"]} <{q["email"]}>  council: {q["council"] or "-"}  thread {q["thread_id"]}')
         if q["fresh_items"] and q["status"] == "due":
-            print(f'{"":<24}{q["fresh_items"]}')
+            n_new = fresh.get((q["council"], q["first_email"]), 0)
+            hint = (f"{n_new} newer document(s): " if n_new else
+                    "nothing newer saved yet (use the A/B follow-up with a latest-issue item, or wait for the January agenda): ")
+            print(f'{"":<24}{hint}{q["fresh_items"]}')
     n = sum(q["status"] == "due" for q in queue)
     print(f"{n} follow-up(s) due on {a.today} (of {len(queue)} people still owed one; at most 20 per run)")
     return 0
