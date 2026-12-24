@@ -78,3 +78,26 @@ def test_new_documents_counts_only_meetings_after_the_first_email(tmp_path):
                                                               "doc_key": "barrie:agenda:same" if i == 1 else key}))
     q = [{"council": "City of Barrie", "first_email": "2026-12-14"}, {"council": "", "first_email": "2026-12-14"}]
     assert fd.new_documents(q, excerpts_dir=tmp_path) == {("City of Barrie", "2026-12-14"): 1}
+
+
+def test_next_meetings_picks_the_next_council_or_planning_meeting(tmp_path):
+    import sqlite3
+    db = tmp_path / "radar.db"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE meetings (meeting_id TEXT, municipality TEXT, slug TEXT, name TEXT, start TEXT, url TEXT, seen_at TEXT)")
+    con.executemany("INSERT INTO meetings (meeting_id, municipality, name, start) VALUES (?, ?, ?, ?)", [
+        ("1", "City of Hamilton", "Corporate Services Committee", "2027-01-11T09:30:00"),
+        ("2", "City of Hamilton", "Planning Committee", "2027-01-12T09:30:00"),
+        ("3", "City of Hamilton", "Planning Committee", "2026-12-01T09:30:00"),
+        ("4", "City of Markham", "CANCELLED Council", "2027-01-05T09:30:00"),
+        ("5", "City of Markham", "Heritage Markham Committee", "2027-01-06T09:30:00"),
+        ("6", "City of Markham", "Council", "2027-01-20T09:30:00"),
+        ("7", "Town of Elsewhere", "Council", "2027-01-05T09:30:00"),
+    ])
+    con.commit()
+    con.close()
+    q = [{"council": "City of Hamilton"}, {"council": "City of Markham"}, {"council": ""}]
+    assert fd.next_meetings(q, db=db, today="2027-01-04") == {
+        "City of Hamilton": ("2027-01-12", "Planning Committee"),
+        "City of Markham": ("2027-01-20", "Council"),
+    }

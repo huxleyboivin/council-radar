@@ -176,3 +176,9 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
 - **Most follow-ups have no fresh item yet:** 27 of the 35 councils have nothing newer than the first email, because councils barely met over
   the holidays. `python tools/followups_due.py` now shows this per person. On Jan 4, re-run it after the morning collect; where a council
   still has nothing, the A/B follow-up with a latest-issue item goes out rather than waiting, so the Jan 9 review still sees the replies.
+
+## Update, Dec 24, 2026
+- **Still paused until Jan 4; nothing came in over Dec 23 and 24** (no replies, trials or payments).
+- **First week of January now has 4 finished named K emails** (Oshawa, Cambridge, Mississauga, Oakville) on top of the 35 follow-ups.
+  `python tools/followups_due.py --today 2027-01-04` now also shows each council's next meeting, so the Jan 4 run can send the
+  follow-ups whose council won't meet until mid-January without waiting.

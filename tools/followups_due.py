@@ -119,6 +119,35 @@ def new_documents(queue: list[dict], excerpts_dir: Path | None = None) -> dict[t
     return out
 
 
+PLANNING_MEETING = re.compile(r"planning|council|committee of the whole|public meeting|development", re.I)
+SKIP_MEETING = re.compile(r"cancel|closed|police|library|heritage|advisory|appeal|audit|bia|awards|tour|orientation|nominating", re.I)
+
+
+def next_meetings(queue: list[dict], db: Path | None = None, today: str | None = None) -> dict[str, tuple[str, str]]:
+    """council -> (date, name) of its next council or planning meeting on or after today, from data/radar.db (chief of staff, 2026-12-24).
+
+    Why: on Jan 4 most follow-ups have no newer saved item yet. Whether to wait for the council's January agenda or send the
+    A/B follow-up now depends on when that council next meets, which meant looking it up in the db by hand for 30 councils.
+    """
+    import sqlite3
+    db = db or ROOT / "data" / "radar.db"
+    today = today or date.today().isoformat()
+    councils = {q["council"] for q in queue if q["council"]}
+    out: dict[str, tuple[str, str]] = {}
+    if not councils or not db.exists():
+        return out
+    con = sqlite3.connect(db)
+    try:
+        rows = con.execute("SELECT municipality, substr(start, 1, 10), name FROM meetings WHERE start >= ? ORDER BY start",
+                           (today,)).fetchall()
+    finally:
+        con.close()
+    for muni, when, name in rows:
+        if muni in councils and muni not in out and PLANNING_MEETING.search(name or "") and not SKIP_MEETING.search(name or ""):
+            out[muni] = (when, name)
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--today", default=date.today().isoformat())
@@ -130,6 +159,7 @@ def main(argv: list[str] | None = None) -> int:
     queue = due(rows, supp, date.fromisoformat(a.today), date.fromisoformat(a.not_before),
                 first_since=date.fromisoformat(a.first_since))
     fresh = new_documents([q for q in queue if q["status"] == "due"])
+    upcoming = next_meetings([q for q in queue if q["status"] == "due"], today=a.today)
     for q in queue:
         print(f'{q["status"]:<22} {q["first_email"]}  {q["template"]:<24} {q["segment"]:<11} '
               f'{q["organization"]} <{q["email"]}>  council: {q["council"] or "-"}  thread {q["thread_id"]}')
@@ -138,6 +168,9 @@ def main(argv: list[str] | None = None) -> int:
             hint = (f"{n_new} newer document(s): " if n_new else
                     "nothing newer saved yet (use the A/B follow-up with a latest-issue item, or wait for the January agenda): ")
             print(f'{"":<24}{hint}{q["fresh_items"]}')
+            if not n_new and q["council"] in upcoming:
+                when, name = upcoming[q["council"]]
+                print(f'{"":<24}next meeting in the db: {when} {name}')
     n = sum(q["status"] == "due" for q in queue)
     print(f"{n} follow-up(s) due on {a.today} (of {len(queue)} people still owed one; at most 20 per run)")
     return 0
