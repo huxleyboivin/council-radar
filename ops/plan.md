@@ -187,3 +187,4 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
 ## Update, Dec 25, 2026
 - **Still paused until Jan 4; nothing came in over the holiday** (no replies, trials or payments).
 - **First week of January now has 5 finished named K emails** (Oshawa, Cambridge, Mississauga, Oakville, Guelph) on top of the 35 follow-ups. `python tools/outreach_gaps.py --untouched --feed housing` lists the busiest councils not yet used (St. Thomas, Collingwood, Haldimand, Lakeshore, Renfrew today), for the next named contacts.
+- **Weekly review (afternoon):** the Jan 4 follow-ups are drafted by `python tools/agenda_watch.py draft`. Where a council has nothing new, the follow-up offers to send the planning items from its next dated meeting on a one-word "yes" (Follow-up W). "Yes" replies go in `outreach/agenda_watch.csv`; `python tools/agenda_watch.py due` says when to send.

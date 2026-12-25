@@ -212,3 +212,27 @@ If you'd rather not hear from me again, just reply "no thanks".
 write the status from it. If the council has nothing new since the first email, use the A/B follow-up with an item from the
 latest issue instead. Never use the prospect's own application. For E prospects (the $990 pilot), keep the same text: the
 pilot is offered when they reply.)
+
+## Follow-up W (one only, for K, E, H and J when the council has nothing new; weekly review, 2026-12-25)
+
+Why: over the holidays most councils had nothing newer than the first email, and the A/B fallback says nothing about the reader's
+own council and asks them to list councils, a bigger ask than a cold reader answers. This one names their council's next
+planning or council meeting (from data/radar.db) and asks for a one-word reply. Same thread, no URLs, only once.
+
+**Subject:** Re: [original subject]
+
+Hi [first name],
+
+[Council]'s next [meeting name] is on [weekday, month day]. When its agenda is posted, I'll send you the planning and development
+items on it, each with its source document, the same day. Just reply "yes".
+
+It's free, there's nothing to sign up for, and this is the last time I'll follow up.
+
+Huxley Boivin
+Council Radar · 230 Regina Street North, Waterloo, ON
+If you'd rather not hear from me again, just reply "no thanks".
+
+(`python tools/agenda_watch.py draft` writes every due follow-up, W or K, to `outreach/followups/<date>.md`; only meetings 3+ days
+away, not special meetings, and with no agenda posted yet. A "yes" goes in `outreach/agenda_watch.csv`; `python tools/agenda_watch.py due`
+says when the agenda is saved, and `tools/council_report.py "<council>" --since <meeting date>` drafts the list. If the agenda has
+no planning items, say so in one line: the promise was to look, and that answer is still useful. Then offer a free month.)

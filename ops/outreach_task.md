@@ -44,6 +44,8 @@ Each person gets one follow-up ever, so don't spend it on an empty office.
      and set their log status to `opted_out`. Don't reply.
    - Bounce: status `bounced`, add to suppression.
    - Out-of-office: note it, and push the follow-up past their return date.
+   - "Yes" to a Follow-up W: status `replied`, and add a row to `outreach/agenda_watch.csv` (email, name, council, meeting_id,
+     meeting_date, meeting_name, thread_id, requested). The chief of staff sends the list when `python tools/agenda_watch.py due` shows it.
    - Interested, asking a question, or wanting a trial: status `replied`. **Don't answer**; tell the
      owner (they reply personally). A trial request also goes through the weekly task's trial path.
 3. **Follow-ups.** Run `python tools/followups_due.py`: it lists everyone owed their one follow-up (7+ days, no reply, not
@@ -51,6 +53,11 @@ Each person gets one follow-up ever, so don't spend it on an empty office.
    Send each as a reply in the same thread (`replyThreadId` = `thread_id`). First emails on K, E, H or J get **Follow-up K**
    in `outreach/emails.md`: one new item from that council since the first email (the command is printed under each row).
    A and B get the A/B follow-up with one real item from the latest issue in `data/issues/`. Log stage `followup`.
+   **Since 2026-12-25, start from `python tools/agenda_watch.py draft`** (run it after the morning collect, on the day you send): it
+   writes `outreach/followups/<today>.md` with every due follow-up already drafted. **Follow-up W** (council has nothing newer, but a
+   dated meeting 3+ days away whose agenda isn't posted) is finished and goes as written, template `followup-W` in log.csv.
+   **Follow-up K** rows name the newest saved document: open it and replace the TODO with the item in the document's own words.
+   A/B rows: as above.
 4. **Find new prospects** until there are 20 good ones (fewer is fine; never pad the list):
    - Proponents and consultants named in this week's findings and pending excerpts
      (`data/issues/*-findings.json`, `python -m radar pending --feed energy --since <last week>`),
