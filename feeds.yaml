@@ -52,7 +52,7 @@ housing:
   # Launched 2026-11-24 (Huxley): same $59 founding / $249 team Stripe links, tagged ?client_reference_id=housing.
   enabled: true
   patterns:
-    - 'official plan amendment|\bOPA\b'
+    - 'official plan amendment|\bOPA\b(?!\)? (Proposed|Proposals|Separate|Statement))'   # not the Ontario Psychiatric Association
     - 'zoning by-?law amendment|\bZBLA\b|\bZBA\b|\bre-?zoning\b'
     - '(draft )?plan of (subdivision|condominium)|\b(subdivision|condominium) agreement|extension of draft (plan )?approval|lapsing of (draft )?approval'
     - 'site plan (approval|application|control|agreement)'
@@ -69,6 +69,21 @@ housing:
     - 'parkland dedication|cash[- ]in[- ]lieu of parkland'
     - 'servicing allocation|(water|wastewater) (servicing )?(capacity )?allocation'
     - 'additional residential units?'
+  # Housing follow-up 2026-12-24 (ops/expansion/2026-12-24-housing-follow-up.md): text that contains a pattern but is
+  # never news. Masked before matching; 13 of 447 excerpts saved Nov 24 to Dec 20 matched only these, none in an issue.
+  ignore:
+    - 'may (not )?(be )?appeal(ed)?\b[^.]{0,160}?\bto the Ontario Land Tribunal( \(OLT\))?'   # statutory notice of decision
+    - 'Ontario Land Tribunal( \(OLT\))? may dismiss'
+    - 'whether a plan of subdivision of the land[^.]{0,80}?is necessary'                       # s. 51(24) consent wording
+    - '\bdeem(s|ed|ing)?\b[^.\n]{0,80}?\bplans? of subdivision|not (to )?be (deemed )?a registered plan of subdivision'
+    - 'registered plan of (subdivision|condominium)( No\.?)? ?\d*[A-Z]{1,3}-? ?\d+'           # legal description, e.g. 2M-1997
+    - 'Ontario Psychiatric Association \(OPA\)'
+  # Committee of Adjustment agendas cite zoning, site plans, subdivisions and the OLT in nearly every file: 21 such
+  # meetings Nov 24 to Dec 20 gave 1 issue item (Kingston, 19 storeys, 480 units). There only a sizeable variance counts.
+  narrow:
+    meetings: 'Committee of Adjustment|Adjustment Committee'
+    patterns:
+      - 'minor variance[\s\S]{0,400}?\b\d{2,4}[- ](residential |dwelling |townhouse |apartment )?(units?|storeys?|dwellings)\b'
   categories:
     - opa                    # official plan amendment (new, recommended, adopted, refused)
     - zba                    # zoning by-law amendment / rezoning

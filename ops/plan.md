@@ -182,3 +182,4 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
 - **First week of January now has 4 finished named K emails** (Oshawa, Cambridge, Mississauga, Oakville) on top of the 35 follow-ups.
   `python tools/followups_due.py --today 2027-01-04` now also shows each council's next meeting, so the Jan 4 run can send the
   follow-ups whose council won't meet until mid-January without waiting.
+- **Housing filter tightened and sample refreshed (expansion run, evening).** Four weeks of data: about 112 excerpts and 28 issue items a week; Committee of Adjustment boilerplate and repeat copies were a quarter of the reading. Now skipped, with no issue item lost. `site/housing.html` shows December items. Memo: `ops/expansion/2026-12-24-housing-follow-up.md`. Next expansion run: aggregates.

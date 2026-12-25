@@ -53,12 +53,19 @@ def cmd_pending(args) -> int:
     # weekly task on the same day, so filtering on the issue date would lose everything saved later that day.
     marks = [config.DATA_DIR / "issues" / n for n in ("last_read.txt", "last_issue.txt")]
     since = args.since or next((m.read_text().strip() for m in marks if m.exists()), "0000-00-00")
-    out = []
+    latest = {}  # a revised agenda is saved again under the same doc_key: hand the reader only the newest copy
+    saves = 0
     if excerpt_dir().exists():
         for day in sorted(p for p in excerpt_dir().iterdir() if p.is_dir() and p.name > since):
             for f in sorted(day.glob(f"{args.feed}__*.json")):
-                out.append(json.loads(f.read_text()))
-    print(json.dumps({"since": since, "count": len(out), "excerpts": out}, indent=1))
+                e = json.loads(f.read_text())
+                saves += 1
+                key = e.get("doc_key") or f.name
+                latest.pop(key, None)  # re-insert so the newest copy keeps its place in date order
+                latest[key] = e
+    out = list(latest.values())
+    print(json.dumps({"since": since, "count": len(out), "older_copies_skipped": saves - len(out), "excerpts": out},
+                     indent=1))
     return 0
 
 
@@ -137,10 +144,10 @@ def cmd_run(args) -> int:
                 stats["documents"] += 1
                 for fkey, feed in feeds.items():
                     # a read is keyed on text + the feed's patterns, so editing feeds.yaml re-scans
-                    rh = store.sha(h + "|" + "|".join(p.pattern for p in feed.patterns))
+                    rh = store.sha(h + "|" + "|".join(p.pattern for p in feed.patterns + feed.ignore + feed.narrow_patterns))
                     if store.already_read(con, doc_key, fkey, rh):
                         continue
-                    hits, excerpt = prefilter.excerpt(text or "", feed)
+                    hits, excerpt = prefilter.excerpt(text or "", feed, m.name or "")
                     meta = {"doc_title": title, "municipality": name, "meeting_name": m.name,
                             "meeting_date": m.start.date().isoformat() if m.start else "unknown", "url": url}
                     if hits and client is None:

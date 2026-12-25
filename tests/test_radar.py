@@ -838,3 +838,80 @@ def test_energy_feed_catches_wording_missed_on_dec_21():
                  "Invitation to Membership on the Multi-Municipal Energy Working Group"):
         assert prefilter.excerpt(text, feeds["energy"])[0] >= 1, text
     assert prefilter.excerpt("Delegation: Bruce C. Smith re: snow clearing", feeds["energy"]) == (0, "")
+
+
+# --- housing follow-up (expansion research, 2026-12-24) ---
+
+def test_housing_sample_items_are_quoted_and_sourced():
+    """Every housing sample item quotes text that is really in the saved excerpt of a document it links to."""
+    import re
+    from radar import config
+    md = (config.ROOT / "samples" / "housing-sample.md").read_text()
+    texts = {}
+    for f in (config.ROOT / "data" / "excerpts").glob("*/*.json"):
+        d = json.loads(f.read_text())
+        texts[d["url"]] = texts.get(d["url"], "") + " " + " ".join(d["excerpt"].split())
+    items = re.split(r"\n### ", md)[1:]
+    councils = {i.split(":")[0] for i in items}
+    assert f"**{len(items)} items from {len(councils)} municipalities in this sample.**" in md
+    for item in items:
+        urls = re.findall(r"\((https://pub-[^)]+)\)", item)
+        quotes = re.findall(r'"([^"]+)"', item)
+        assert urls and quotes, item[:60]
+        for q in quotes:
+            assert any(q in texts.get(u, "") for u in urls), (item[:60], q)
+
+
+def test_housing_prefilter_masks_boilerplate():
+    from radar import prefilter
+    feed = prefilter.load_feeds()["housing"]
+    noise = [
+        "Any person or public body that has no interest in the matter may appeal the decision of the Committee of "
+        "Adjustment to the Ontario Land Tribunal.",
+        "otherwise, the Ontario Land Tribunal (OLT) may dismiss the appeal.",
+        "having considered whether a plan of subdivision of the land in accordance with Section 51 of the said Act is necessary",
+        "By-Law to Deem Part of a Plan of Subdivision, Previously Registered, Not to Be a Registered Plan of Subdivision",
+        "rename the portion of Clement Drive within Registered Plan of Subdivision 2M-1997 to Larry Kings Drive",
+        "Delegation re: Ontario Psychiatric Association (OPA) Proposed Reforms to Ontario Mental Health Law. OPA Proposals Statement",
+    ]
+    for text in noise:
+        assert prefilter.excerpt(text, feed) == (0, ""), text
+    news = [
+        "Council directs the City Solicitor to attend the Ontario Land Tribunal hearing in support of refusal",
+        "OPA 75 and ZBA-11-2026 for 15117 Medway Road",
+        "Draft Plan of Subdivision 19T-16V007, 5445 Kirby Road",
+        "Rezoning to permit 126 units on Logie Street",
+    ]
+    for text in news:
+        assert prefilter.excerpt(text, feed)[0] >= 1, text
+    # the window around a real hit still carries the original text, boilerplate included
+    _, ex = prefilter.excerpt("Appeals may be made to the Ontario Land Tribunal. Official Plan Amendment 12 adopted.", feed)
+    assert "Ontario Land Tribunal" in ex and "Official Plan Amendment 12" in ex
+
+
+def test_housing_committee_of_adjustment_counts_only_sizeable_variances():
+    from radar import prefilter
+    feed = prefilter.load_feeds()["housing"]
+    coa = "Committee of Adjustment - Panel 2"
+    routine = ("Minor Variance A-30-2026, 1380 Traditional Trail. Related Site Plan application SPC 24 159325 and "
+               "Zoning By-law Amendment file. Appeals go to the Ontario Land Tribunal (OLT).")
+    assert prefilter.excerpt(routine, feed, coa) == (0, "")
+    assert prefilter.excerpt(routine, feed, "Planning Committee")[0] >= 1      # same words elsewhere still count
+    big = "Minor variance to facilitate the construction of a 19-storey apartment building with 480 dwelling units"
+    assert prefilter.excerpt(big, feed, coa)[0] >= 1
+    # other feeds ignore meeting names
+    assert prefilter.excerpt("battery energy storage system", prefilter.load_feeds()["energy"], coa)[0] >= 1
+
+
+def test_pending_hands_over_only_the_newest_copy_of_a_document(tmp_path, monkeypatch, capsys):
+    from radar import __main__ as cli
+    monkeypatch.setattr(cli.config, "DATA_DIR", tmp_path)
+    for day, key, text in [("2026-12-15", "x:agenda:1", "first"), ("2026-12-16", "x:agenda:2", "other"),
+                           ("2026-12-17", "x:agenda:1", "revised")]:
+        d = tmp_path / "excerpts" / day
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"housing__{key.replace(':', '_')}.json").write_text(json.dumps({"doc_key": key, "excerpt": text}))
+    assert cli.main(["pending", "--feed", "housing", "--since", "2026-12-14"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["count"] == 2 and out["older_copies_skipped"] == 1
+    assert [e["excerpt"] for e in out["excerpts"]] == ["other", "revised"]

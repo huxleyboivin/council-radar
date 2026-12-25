@@ -58,6 +58,10 @@ Run the same steps for `--feed housing` after the energy issue:
   site plans for 10+ units; OLT appeals and settlements; MZOs; DC by-laws, CIPs, housing-target funding and servicing allocation.
   Drop routine minor variances, consent applications, ARU housekeeping and items with no project. Lead with the largest unit counts.
   Same evidence rules as energy: report only what the text says, one short exact quote, a source link.
+  Since 2026-12-24 the prefilter skips statutory boilerplate and, at Committees of Adjustment, keeps only variances with
+  10+ units or storeys; `pending` hands over only the newest copy of each document (`older_copies_skipped`). If a sizeable
+  Committee of Adjustment item turns up elsewhere that `pending` never showed, note it in ops/improvements.md so the
+  `narrow:` pattern in feeds.yaml can be widened.
 - **Render:** write /tmp/housing_findings.json, then `python -m radar render --feed housing --findings /tmp/housing_findings.json`
   (no `--mark-done`; the energy render sets last_issue.txt).
 - **Send:** one email per `active` or `trial` reader whose `feed` is `housing` or `both`, with the same trial line (housing

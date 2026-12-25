@@ -46,6 +46,8 @@ python -m radar digest                # writes data/issues/<date>-<feed>.md
 
 Add a block to `feeds.yaml` (patterns + categories). The same collected documents
 are read for every enabled feed; only matching passages are sent to the model.
+Optional: `ignore:` (boilerplate masked before matching) and `narrow:` (`meetings:` regex on the meeting name plus
+the only `patterns:` that count there), as the housing feed uses for Committee of Adjustment agendas.
 
 ## Ground rules
 
