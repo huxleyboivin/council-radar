@@ -58,6 +58,13 @@ Each person gets one follow-up ever, so don't spend it on an empty office.
    dated meeting 3+ days away whose agenda isn't posted) is finished and goes as written, template `followup-W` in log.csv.
    **Follow-up K** rows name the newest saved document: open it and replace the TODO with the item in the document's own words.
    A/B rows: as above.
+   **Since 2026-12-28 the file is finished end to end.** A K item written ahead of time goes in `outreach/followups/items.csv`
+   (thread_id, item, source_url, written) so the morning re-run keeps it ("Follow-up K, finished"); an item starting `ISSUE`
+   records that the newer documents were read and hold nothing worth sending. Everyone with no newer item and no next meeting
+   (and every A/B first email) gets **Follow-up I**: one real item from the newest issue of their edition, their own council
+   first, never an item whose council document names their firm or their surname. Newer documents now exclude the meeting the
+   first email was about and anything naming the prospect's own firm (on Dec 28, 5 of 7 K drafts pointed at the prospect's own
+   application). Log I as template `followup-I`. Send W, K-finished and I as written; read each once before sending.
 4. **Find new prospects** until there are 20 good ones (fewer is fine; never pad the list):
    - Proponents and consultants named in this week's findings and pending excerpts
      (`data/issues/*-findings.json`, `python -m radar pending --feed energy --since <last week>`),

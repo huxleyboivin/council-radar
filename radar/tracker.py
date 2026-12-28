@@ -249,9 +249,11 @@ def council_index(public: list[dict], today: date | None = None) -> dict:
             pass
     if db is not None:
         try:
+            skip = ",".join("?" * len(config.NOT_ONTARIO)) or "''"
             q = ("SELECT m.municipality, COUNT(DISTINCT m.meeting_id), COUNT(d.doc_key) "
-                 "FROM meetings m LEFT JOIN documents d ON d.meeting_id = m.meeting_id GROUP BY m.municipality")
-            for muni, meetings, docs in db.execute(q):
+                 "FROM meetings m LEFT JOIN documents d ON d.meeting_id = m.meeting_id "
+                 f"WHERE COALESCE(m.slug, '') NOT IN ({skip}) GROUP BY m.municipality")
+            for muni, meetings, docs in db.execute(q, tuple(config.NOT_ONTARIO)):
                 e = entry(muni)
                 e["m"], e["d"] = meetings, docs
             seen_meetings, upcoming = set(), {}

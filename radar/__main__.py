@@ -20,8 +20,7 @@ import yaml
 from . import tracker, analyze, config, deliver, digest, escribe, prefilter, store
 
 
-# eScribe slugs that match an Ontario name but belong to a council elsewhere (found by reading their agendas)
-NOT_ONTARIO = {"perry"}  # pub-perry is Perry, Georgia (O.C.G.A., Houston County), not the Township of Perry
+NOT_ONTARIO = config.NOT_ONTARIO  # pub-perry is Perry, Georgia, not the Township of Perry (see radar/config.py)
 
 
 def load_municipalities() -> list[dict]:

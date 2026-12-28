@@ -35,6 +35,7 @@ LOG = ROOT / "outreach" / "log.csv"
 SUPPRESSION = ROOT / "outreach" / "suppression.csv"
 NOT_SALES_SEGMENTS = {"association", "media", "links"}
 SLUG = re.compile(r"pub-([a-z0-9-]+)\.escribemeetings\.com", re.I)
+MEETING_ID = re.compile(r"[?&]Id=([0-9a-f-]{36})", re.I)
 # Set in log.csv notes when an auto-reply says the person is away (chief of staff, 2026-12-23):
 # "follow-up no earlier than 2027-01-05". Each person gets one follow-up ever, so don't spend it on an empty office.
 HOLD = re.compile(r"follow-?up no earlier than (\d{4}-\d{2}-\d{2})", re.I)
@@ -93,6 +94,8 @@ def due(rows: list[dict], suppression: list[dict], today: date, not_before: date
             "organization": r["organization"], "segment": r["segment"], "template": followup_template(r["template"]),
             "council": council, "thread_id": r["thread_id"],
             "fresh_items": f'python tools/council_report.py "{council}" --since {r["date"]}' if council else "",
+            # meetings the first email was already about (2026-12-28): their documents are not "newer"
+            "first_meetings": sorted(set(MEETING_ID.findall(r.get("personalization_source_url") or ""))),
         })
     return out
 
@@ -115,7 +118,9 @@ def new_documents(queue: list[dict], excerpts_dir: Path | None = None) -> dict[t
     out = {}
     for q in queue:
         if q["council"]:
-            out[(q["council"], q["first_email"])] = len({k for when, k in docs.get(q["council"], set()) if when > q["first_email"]})
+            same = {m.lower() for m in q.get("first_meetings") or []}
+            out[(q["council"], q["first_email"])] = len({k for when, k in docs.get(q["council"], set())
+                                                         if when > q["first_email"] and k.rsplit(":", 1)[-1].lower() not in same})
     return out
 
 

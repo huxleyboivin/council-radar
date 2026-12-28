@@ -26,6 +26,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+NOT_ONTARIO = {"perry"}  # same list as radar/config.py: pub-perry is Perry, Georgia
 FILE = re.compile(r"^(?P<feed>[a-z]+)__(?P<slug>[a-z0-9-]+?)_(?:agenda|postminutes|merged|addendum|postagenda|minutes)", re.I)
 PUB = re.compile(r"pub-([a-z0-9-]+)\.escribemeetings\.com", re.I)
 PREVIEW = re.compile(r"[?&]c=([a-z0-9,-]+)", re.I)
@@ -57,7 +58,7 @@ def activity(root: Path, since: date, feed: str | None = None) -> dict[str, dict
             continue
         for f in day.glob("*.json"):
             m = FILE.match(f.name)
-            if not m or (feed and m["feed"] != feed):
+            if not m or (feed and m["feed"] != feed) or m["slug"].lower() in NOT_ONTARIO:
                 continue
             try:
                 d = json.loads(f.read_text())

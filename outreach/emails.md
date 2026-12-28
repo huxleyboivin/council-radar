@@ -236,3 +236,27 @@ If you'd rather not hear from me again, just reply "no thanks".
 away, not special meetings, and with no agenda posted yet. A "yes" goes in `outreach/agenda_watch.csv`; `python tools/agenda_watch.py due`
 says when the agenda is saved, and `tools/council_report.py "<council>" --since <meeting date>` drafts the list. If the agenda has
 no planning items, say so in one line: the promise was to look, and that answer is still useful. Then offer a free month.)
+
+## Follow-up I (one only, when the council has nothing new and no dated next meeting, or the first email was A/B; chief of staff, 2026-12-28)
+
+Why: 22 of the 35 people owed a follow-up on Jan 4 had nothing newer from their council and no next meeting we could name, and
+the old instruction ("use the A/B follow-up with an item from the latest issue") left 18 emails unwritten. `tools/agenda_watch.py draft`
+now writes this one with a real item from the newest issue of their edition. Same thread, no URLs, only once.
+
+**Subject:** Re: [original subject]
+
+Hi [first name],
+
+Nothing new from [their council] since my last note, so here is one from this week's [edition] issue instead: [council], [date]
+([status]). [headline]. In the document's words: "[exact quote from the issue's evidence]"
+
+If you tell me which councils you work in, I'll send a one-page list for each, with the source documents. It's free, and this is
+the last time I'll follow up.
+
+Huxley Boivin
+Council Radar · 230 Regina Street North, Waterloo, ON
+If you'd rather not hear from me again, just reply "no thanks".
+
+(Never an item whose council document names their firm or their surname: they know their own files. Items come from
+data/issues/<date>-<feed>-findings.json, so they are already checked against the source.)
+

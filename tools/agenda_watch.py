@@ -97,22 +97,171 @@ def next_meeting_rows(councils: set[str], today: str, db: Path | None = None) ->
     return out
 
 
+ORG_STOP = {"ltd", "ltd.", "limited", "inc", "inc.", "llp", "corp", "corporation", "the", "and", "&", "co", "co.", "company",
+            "consultants", "consulting", "associates", "planning", "homes", "services", "group", "law"}
+
+
+def org_key(organization: str) -> str:
+    """The distinctive part of a firm's name, to spot its own application in a council document (2026-12-28).
+
+    "Zelinka Priamo Ltd." -> "zelinka priamo"; "Strik, Baldinelli, Moniz Ltd. (SBM)" -> "strik baldinelli";
+    "CountryWide Homes" -> "countrywide". Empty when nothing distinctive is left.
+    """
+    name = re.sub(r"\(.*?\)", " ", organization or "").lower()
+    words = [w.strip(",.") for w in name.split()]
+    words = [w for w in words if w and w not in ORG_STOP]
+    return " ".join(words[:2])
+
+
+def names_prospect(text: str, organization: str) -> bool:
+    key = org_key(organization)
+    if not key:
+        return False
+    flat = re.sub(r"[\s,]+", " ", (text or "").lower())
+    return key in flat
+
+
 def newest_documents(queue: list[dict], excerpts_dir: Path | None = None) -> dict[tuple[str, str], dict]:
-    """(council, first_email) -> the newest saved excerpt for a meeting after the first email."""
+    """(council, first_email) -> the newest saved excerpt for a meeting after the first email.
+
+    Skipped (chief of staff, 2026-12-28): documents of the meeting the first email was already about (its agenda, and its
+    minutes or a re-saved copy), and documents that name the prospect's own firm. On Dec 28 five of the seven K drafts
+    for Jan 4 pointed at the prospect's own application on the very agenda the first email quoted.
+    """
     excerpts_dir = excerpts_dir or ROOT / "data" / "excerpts"
-    wanted = {(q["council"], q["first_email"]) for q in queue if q["council"]}
+    wanted = {(q["council"], q["first_email"]): q for q in queue if q["council"]}
     out: dict[tuple[str, str], dict] = {}
     for f in sorted(excerpts_dir.glob("*/*.json")):
         try:
             d = json.loads(f.read_text())
         except (OSError, ValueError):
             continue
-        for council, first in wanted:
-            if d.get("municipality") == council and (d.get("meeting_date") or "") > first:
-                cur = out.get((council, first))
-                if not cur or (d.get("meeting_date") or "") >= (cur.get("meeting_date") or ""):
-                    out[(council, first)] = d
+        meeting = (d.get("doc_key") or "").rsplit(":", 1)[-1].lower()
+        for (council, first), q in wanted.items():
+            if d.get("municipality") != council or (d.get("meeting_date") or "") <= first:
+                continue
+            if meeting and meeting in {m.lower() for m in q.get("first_meetings") or []}:
+                continue
+            if names_prospect(d.get("excerpt") or "", q.get("organization") or ""):
+                continue
+            cur = out.get((council, first))
+            if not cur or (d.get("meeting_date") or "") >= (cur.get("meeting_date") or ""):
+                out[(council, first)] = d
     return out
+
+
+ITEMS = ROOT / "outreach" / "followups" / "items.csv"
+ITEM_FIELDS = ["thread_id", "item", "source_url", "written"]
+
+
+def load_items(path: Path | None = None) -> dict[str, dict]:
+    """thread_id -> a follow-up item already written and checked by hand (2026-12-28).
+
+    Why: `draft` rewrites outreach/followups/<date>.md on the morning of the send, which erased any TODO filled in
+    earlier. An item written here (in the document's own words, with its status) survives the re-run. An item starting
+    with ISSUE means "the newer documents were read and hold nothing worth sending": the follow-up uses a latest-issue item.
+    """
+    path = path or ITEMS
+    if not path.exists():
+        return {}
+    return {r["thread_id"]: r for r in csv.DictReader(path.open()) if (r.get("item") or "").strip()}
+
+
+FEED_FOR_SEGMENT = {"energy": "energy", "datacentres": "datacentres"}
+EDITION = {"energy": "energy", "housing": "housing", "datacentres": "data centres"}
+
+
+def latest_issue_items(issues_dir: Path | None = None) -> dict[str, list[dict]]:
+    """feed -> items of the newest issue of that feed in data/issues/ (newest first), each with its issue date."""
+    issues_dir = issues_dir or ROOT / "data" / "issues"
+    out: dict[str, list[dict]] = {}
+    for feed in ("energy", "housing", "datacentres"):
+        pat = "*-energy-findings.json" if feed == "energy" else f"*-{feed}-findings.json"
+        files = sorted(issues_dir.glob(pat))
+        if feed == "energy" and not files:
+            files = sorted(issues_dir.glob("*-findings.json"))
+        for f in reversed(files):
+            try:
+                items = json.loads(f.read_text())
+            except (OSError, ValueError):
+                continue
+            if items:
+                out[feed] = [{**i, "issue": f.name[:10]} for i in items]
+                break
+    texts = source_texts({i.get("source_url") for v in out.values() for i in v if i.get("source_url")})
+    for v in out.values():
+        for i in v:
+            i["_source_text"] = texts.get(i.get("source_url") or "", "")
+    return out
+
+
+def _meeting_of(url: str) -> str:
+    m = re.search(r"[?&]Id=([0-9a-f-]{36})", url or "", re.I)
+    return m.group(1).lower() if m else (url or "")
+
+
+def source_texts(urls: set[str], excerpts_dir: Path | None = None) -> dict[str, str]:
+    """source_url -> saved excerpt text of every document of that meeting (agenda and minutes), to check who it names."""
+    excerpts_dir = excerpts_dir or ROOT / "data" / "excerpts"
+    wanted = {_meeting_of(u): u for u in urls if u}
+    by_meeting: dict[str, str] = {}
+    if not wanted:
+        return {}
+    for f in excerpts_dir.glob("*/*.json"):
+        try:
+            d = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        m = _meeting_of(d.get("url") or "")
+        if m in wanted:
+            by_meeting[m] = by_meeting.get(m, "") + "\n" + (d.get("excerpt") or "")
+    return {u: by_meeting.get(m, "") for m, u in wanted.items()}
+
+
+def surname(name: str) -> str:
+    parts = [p for p in re.sub(r"\(.*?\)", " ", name or "").split() if not p.endswith(".")]
+    return parts[-1].lower() if len(parts) >= 2 else ""
+
+
+def about_prospect(item: dict, q: dict) -> bool:
+    """True when the item, or the council document it comes from, names the prospect's firm or (for a named person) their
+    surname. 2026-12-28: Pickering's 705 Kingston Road OLT item would have gone to Mark Joblin, who is the consultant
+    delegation listed on that very item."""
+    text = " ".join(str(item.get(k) or "") for k in ("proponent", "summary", "evidence", "headline", "_source_text"))
+    if names_prospect(text, q.get("organization") or ""):
+        return True
+    last = surname(q.get("name") or "")
+    return bool(last) and re.search(rf"\b{re.escape(last)}\b", text, re.I) is not None
+
+
+def pick_issue_item(q: dict, items: dict[str, list[dict]], used: dict[str, int]) -> dict | None:
+    """One latest-issue item for this prospect: their own council first, then the next unused item, never their own file."""
+    feed = FEED_FOR_SEGMENT.get(q.get("segment") or "", "housing")
+    pool = [i for i in items.get(feed, []) if not about_prospect(i, q)]
+    if not pool:
+        return None
+    same = [i for i in pool if i.get("municipality") == q.get("council")]
+    if same:
+        return {**same[0], "feed": feed}
+    n = used.get(feed, 0)
+    used[feed] = n + 1
+    return {**pool[n % len(pool)], "feed": feed}
+
+
+def email_i(q: dict, item: dict) -> str:
+    """Follow-up I: one real item from the latest issue, for anyone with nothing newer from their council and no next meeting."""
+    hi = f"Hi {first_name(q['name'])}," if first_name(q["name"]) else "Hello,"
+    md = item.get("meeting_date") or ""
+    when = datetime.fromisoformat(md).strftime("%B %-d") if md else ""
+    where = short_council(item.get("municipality") or "")
+    lead = (f"Nothing new from {short_council(q['council'])} since my last note, so here is one from this week's "
+            f"{EDITION[item['feed']]} issue instead" if q.get("council") and item.get("municipality") != q.get("council")
+            else f"One from this week's {EDITION[item['feed']]} issue")
+    status = {"decided": "decided", "on_agenda": "on the agenda", "presented": "presented"}.get(item.get("status") or "", "")
+    return (f"{hi}\n\n{lead}: {where}, {when}{' (' + status + ')' if status else ''}. {item.get('headline')}. "
+            f"In the document's words: \"{item.get('evidence')}\"\n\n"
+            "If you tell me which councils you work in, I'll send a one-page list for each, with the source documents. "
+            f"It's free, and this is the last time I'll follow up.\n\n{FOOTER}")
 
 
 def email_w(q: dict, meeting: dict) -> str:
@@ -123,47 +272,73 @@ def email_w(q: dict, meeting: dict) -> str:
             f"It's free, there's nothing to sign up for, and this is the last time I'll follow up.\n\n{FOOTER}")
 
 
-def email_k(q: dict, doc: dict) -> str:
+def email_k(q: dict, doc: dict, item: str = "") -> str:
     hi = f"Hi {first_name(q['name'])}," if first_name(q["name"]) else "Hello,"
     c = short_council(q["council"])
     md = doc.get("meeting_date") or ""
     when = datetime.fromisoformat(md).strftime("%B %-d") if md else "[date]"
-    return (f"{hi}\n\nOne more from {c} since my last note: {when}, {doc.get('meeting_name')}: "
-            f"[TODO: one item from \"{doc.get('doc_title')}\", in the document's own words, with its status].\n\n"
+    what = item.strip() or f"[TODO: one item from \"{doc.get('doc_title')}\", in the document's own words, with its status]"
+    return (f"{hi}\n\nOne more from {c} since my last note: {when}, {doc.get('meeting_name')}: {what}\n\n"
             "If you tell me which councils you work in, I'll send a one-page list for each, with the source documents. "
             f"It's free, and this is the last time I'll follow up.\n\n{FOOTER}")
 
 
-def render(queue: list[dict], meetings: dict[str, dict], docs: dict[tuple[str, str], dict], today: str) -> str:
+def render(queue: list[dict], meetings: dict[str, dict], docs: dict[tuple[str, str], dict], today: str,
+           items: dict[str, dict] | None = None, issue_items: dict[str, list[dict]] | None = None) -> str:
+    """Every due follow-up as a finished email where we can (2026-12-28: hand-written items and latest-issue items too).
+
+    Order of choice: an item already written in outreach/followups/items.csv (finished K); a newer document from the
+    council (K, item still to write); the council's next meeting (W); otherwise one real item from the latest issue (I),
+    never the prospect's own file. True A/B first emails also get I (the A/B follow-up quotes the latest issue).
+    """
+    items = items or {}
+    issue_items = issue_items or {}
+    used: dict[str, int] = {}
     due_now = [q for q in queue if q["status"] == "due"]
-    counts = {"W": 0, "K": 0, "A/B": 0}
+    counts = {"W": 0, "K": 0, "K-todo": 0, "I": 0, "open": 0}
     blocks = []
     for i, q in enumerate(due_now, 1):
         key = (q["council"], q["first_email"])
         head = (f"## {i}. {q['name'] or q['organization']}, {q['organization']} ({q['email']}) · {q['segment']} · "
                 f"{q['council'] or 'no council on file'}\n\nReply in thread `{q['thread_id']}` (first email {q['first_email']}). ")
-        if q["template"].startswith("Follow-up (A"):
-            counts["A/B"] += 1
-            blocks.append(head + "First email was A or B: use the A/B follow-up with an item from the latest issue in data/issues/.")
-        elif key in docs:
+        subj = "**Subject:** Re: (the first email's subject)\n\n"
+        manual = items.get(q["thread_id"])
+        use_issue = bool(manual) and manual["item"].strip().upper().startswith("ISSUE")  # newer docs checked: nothing worth sending
+        if manual and not use_issue and not q["template"].startswith("Follow-up (A"):
             counts["K"] += 1
+            hi = f"Hi {first_name(q['name'])}," if first_name(q["name"]) else "Hello,"
+            body = (f"{hi}\n\nOne more from {short_council(q['council'])} since my last note: {manual['item'].strip()}\n\n"
+                    "If you tell me which councils you work in, I'll send a one-page list for each, with the source documents. "
+                    f"It's free, and this is the last time I'll follow up.\n\n{FOOTER}")
+            blocks.append(head + f"**Follow-up K, finished** (item from outreach/followups/items.csv, written {manual.get('written')}; "
+                          f"source {manual.get('source_url')}). Template `followup-K` in log.csv.\n\n{subj}{body}")
+        elif key in docs and not use_issue and not q["template"].startswith("Follow-up (A"):
+            counts["K-todo"] += 1
             d = docs[key]
-            blocks.append(head + f"**Follow-up K.** Write the item from the source first: {d.get('url')}\n\n"
-                          f"**Subject:** Re: (the first email's subject)\n\n{email_k(q, d)}")
-        elif q["council"] in meetings:
+            blocks.append(head + f"**Follow-up K.** Write the item from the source first: {d.get('url')} "
+                          f"(or add it to outreach/followups/items.csv so a re-run keeps it)\n\n{subj}{email_k(q, d)}")
+        elif q["council"] in meetings and not use_issue and not q["template"].startswith("Follow-up (A"):
             counts["W"] += 1
             m = meetings[q["council"]]
             blocks.append(head + f"**Follow-up W.** Meeting: {m['start'][:10]} {m['name']} (meeting_id {m['meeting_id']}; "
                           f"{m['url']}). If they reply \"yes\", add them to outreach/agenda_watch.csv.\n\n"
-                          f"**Subject:** Re: (the first email's subject)\n\n{email_w(q, m)}")
+                          f"{subj}{email_w(q, m)}")
         else:
-            counts["A/B"] += 1
-            blocks.append(head + "No newer item and no upcoming meeting saved: use the A/B follow-up with an item from the latest issue.")
+            it = pick_issue_item(q, issue_items, used)
+            if it:
+                counts["I"] += 1
+                blocks.append(head + f"**Follow-up I** (item from the {it['issue']} {it['feed']} issue; source {it.get('source_url')}). "
+                              f"Template `followup-I` in log.csv.\n\n{subj}{email_i(q, it)}")
+            else:
+                counts["open"] += 1
+                blocks.append(head + "No newer item, no upcoming meeting and no usable latest-issue item: write the A/B follow-up by hand.")
     top = [f"# Follow-ups for {today} (drafted by tools/agenda_watch.py)", "",
-           f"{len(due_now)} due: {counts['W']} Follow-up W (next-meeting offer), {counts['K']} Follow-up K (item to write from the "
-           f"source), {counts['A/B']} A/B. At most 20 per run; one person per firm per run is already applied.",
-           "Re-run `python tools/agenda_watch.py draft` on the morning you send, after the daily collect: a newly posted agenda "
-           "turns a W into a K. Run `tools/outreach_check.py` before each send. No URLs in the emails.", ""]
+           f"{len(due_now)} due: {counts['K']} Follow-up K finished, {counts['K-todo']} Follow-up K (item to write from the source), "
+           f"{counts['W']} Follow-up W (next-meeting offer), {counts['I']} Follow-up I (latest-issue item), {counts['open']} to write by hand. "
+           "At most 20 per run; one person per firm per run is already applied.",
+           "Re-run `python tools/agenda_watch.py draft` on the morning you send, after the daily collect and the weekly issue: a newly "
+           "posted agenda turns a W or I into a K, and I items come from the newest issue. Run `tools/outreach_check.py` before each "
+           "send. No URLs in the emails.", ""]
     return "\n".join(top) + "\n---\n\n" + "\n\n---\n\n".join(blocks) + "\n"
 
 
@@ -206,7 +381,8 @@ def main(argv: list[str] | None = None) -> int:
     supp = list(csv.DictReader(SUPPRESSION.open())) if SUPPRESSION.exists() else []
     queue = fd.due(rows, supp, date.fromisoformat(a.today), date.fromisoformat(a.not_before))
     due_now = [q for q in queue if q["status"] == "due"]
-    text = render(queue, next_meeting_rows({q["council"] for q in due_now if q["council"]}, a.today), newest_documents(due_now), a.today)
+    text = render(queue, next_meeting_rows({q["council"] for q in due_now if q["council"]}, a.today), newest_documents(due_now), a.today,
+                  items=load_items(), issue_items=latest_issue_items())
     if a.stdout:
         print(text, end="")
     else:

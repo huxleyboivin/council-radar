@@ -37,6 +37,11 @@ def analytics_snippet() -> str:
 DATA_DIR = Path(os.environ.get("RADAR_DATA_DIR", ROOT / "data"))
 DB_PATH = Path(os.environ.get("RADAR_DB", DATA_DIR / "radar.db"))
 
+# eScribe slugs that match an Ontario name but belong to a council elsewhere (found by reading their agendas).
+# pub-perry is Perry, Georgia (O.C.G.A., Houston County), not the Township of Perry. Its old excerpts and meetings stay
+# on disk, so every page builder that reads them must skip these slugs too (2026-12-28).
+NOT_ONTARIO = {"perry"}
+
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 # Cheap model for the per-document read; override with RADAR_MODEL if needed.
 MODEL = os.environ.get("RADAR_MODEL", "claude-haiku-5-5")

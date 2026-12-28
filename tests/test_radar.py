@@ -915,3 +915,32 @@ def test_pending_hands_over_only_the_newest_copy_of_a_document(tmp_path, monkeyp
     out = json.loads(capsys.readouterr().out)
     assert out["count"] == 2 and out["older_copies_skipped"] == 1
     assert [e["excerpt"] for e in out["excerpts"]] == ["other", "revised"]
+
+
+def test_not_ontario_slugs_stay_off_the_housing_page_and_gaps_list(tmp_path):
+    """2026-12-28: Perry, Georgia's old excerpts still showed as 'Township of Perry' with 4 housing meetings on the site."""
+    import importlib.util
+    import json
+    from datetime import date
+    from radar import config
+    assert "perry" in config.NOT_ONTARIO
+    root = config.ROOT
+    spec = importlib.util.spec_from_file_location("bh", root / "samples" / "build_housing_html.py")
+    bh = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bh)
+    day = tmp_path / "2026-12-14"
+    day.mkdir()
+    for slug, muni in (("perry", "Township of Perry"), ("collingwood", "Town of Collingwood")):
+        (day / f"housing__{slug}_agenda_x.json").write_text(json.dumps(
+            {"doc_key": f"{slug}:agenda:x", "municipality": muni, "meeting_date": "2026-12-14", "meeting_name": "Council"}))
+    act = bh.housing_activity(date(2026, 12, 28), excerpts=tmp_path)
+    assert "Town of Collingwood" in act and "Township of Perry" not in act
+    spec = importlib.util.spec_from_file_location("og", root / "tools" / "outreach_gaps.py")
+    og = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(og)
+    ex = tmp_path / "data" / "excerpts" / "2026-12-14"
+    ex.mkdir(parents=True)
+    for f in day.iterdir():
+        (ex / f.name).write_text(f.read_text())
+    got = og.activity(tmp_path, date(2026, 12, 1))
+    assert "collingwood" in got and "perry" not in got

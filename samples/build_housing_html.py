@@ -25,6 +25,11 @@ from pathlib import Path
 
 import markdown
 
+try:
+    from radar.config import NOT_ONTARIO
+except Exception:  # noqa: BLE001
+    NOT_ONTARIO = {"perry"}
+
 ROOT = Path(__file__).resolve().parent.parent
 FOUNDING = "https://buy.stripe.com/eVqeVfcwceIv5Ds4Px8Vi02?client_reference_id=housing"
 TEAM = "https://buy.stripe.com/4gM00l67O6bZ5DschZ8Vi03?client_reference_id=housing"
@@ -104,6 +109,8 @@ def housing_activity(today: date, excerpts: Path | None = None, days: int = WIND
         except (ValueError, OSError):
             continue
         if when < today - timedelta(days=days) or not d.get("municipality"):
+            continue
+        if (d.get("doc_key") or "").split(":", 1)[0].lower() in NOT_ONTARIO:  # e.g. Perry, Georgia (2026-12-28)
             continue
         seen.add((d["municipality"], when.isoformat(), (d.get("meeting_name") or "Meeting").strip()))
     out: dict[str, list] = {}
