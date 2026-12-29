@@ -196,3 +196,9 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
   offers a prospect their own application as news, and re-runs keep hand-written items (`outreach/followups/items.csv`).
 - **Housing and home pages no longer count Perry, Georgia** as an Ontario council (178 meetings at 98 councils in 30 days, was 182 at 99).
 
+## Update, Dec 29, 2026
+- **Still paused until Jan 4; nothing came in over Dec 28 and 29** (no replies, trials or payments; Lerners' David Woodward is back today, follow-up stays Jan 4).
+- **First week of January now has 7 finished named K emails** (two added today: Siskinds for Strathroy-Caradoc, Pallett Valo for Milton, both councils untouched) on top of the 35 follow-ups.
+  `python tools/email_lint.py` now checks all of them before sending (links, footer, suppression, and whether a ready email's council has posted anything newer); all pass for Jan 4.
+- **LinkedIn:** January's 3 personalized invitations are picked and fit the 200-character limit (`ops/linkedin_january.md`); Bruce Power's should go before Jan 7.
+

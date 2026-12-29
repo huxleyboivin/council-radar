@@ -126,6 +126,12 @@ or E. Keep A, B and J for energy and data centre prospects, and H or E only when
 When a `prospects.csv` row's notes say `ready: outreach/ready/<date>.md`, the whole email is already written there with its items
 checked against the council's document. Run `outreach_check.py` as usual, then send that text unchanged (without the "Sources" line).
 Log it with the template and segment given there. If the file is more than 7 days old, refresh the council items first.
+**Before any send (since 2026-12-29): `python tools/email_lint.py`.** It checks every email in `outreach/ready/*.md` and
+`outreach/followups/*.md`: no URL, bare domain or email address in the text, the CASL footer and "no thanks" line, no em dash,
+nobody in `suppression.csv`. For ready emails it prints SENT (already in log.csv), OK, or **STALE**: the file is over 7 days old
+*and* its council has posted documents since it was written, so refresh the items from those. An old ready email whose council
+has posted nothing since (most of the holiday-written ones) says "send as written". Never send an email the lint marks ERROR;
+fix the text and re-run. Run it again after `python tools/agenda_watch.py draft` rewrites the day's follow-up file.
 
 ## Pipeline depth
 `python tools/outreach_check.py --pipeline` lists every prospect that passes the pre-send checks today
