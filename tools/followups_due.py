@@ -100,6 +100,22 @@ def due(rows: list[dict], suppression: list[dict], today: date, not_before: date
     return out
 
 
+def retired(rows: list[dict]) -> list[dict]:
+    """First emails that went to a retired mailbox (status address_retired), with no follow-up or reply logged for that
+    person under any address (chief of staff, 2026-12-30).
+
+    Why: due() skips them, because the old address is in suppression.csv, so they dropped out of sight. Kim Mullin's Dec 22
+    email hit a Wood Bull mailbox retired in the Davies Howe merger; a week later her new address was on her Davies Howe
+    bio. These people never got the first email, so look for a published new address and send them their one follow-up
+    there, in the same thread.
+    """
+    def who(r: dict) -> str:
+        return (r.get("name") or "").strip().lower() or r["email"].strip().lower()
+
+    handled = {who(r) for r in rows if r["stage"] in {"followup", "reply"}}
+    return [r for r in rows if r["stage"] == "initial" and r["status"] == "address_retired" and who(r) not in handled]
+
+
 def new_documents(queue: list[dict], excerpts_dir: Path | None = None) -> dict[tuple[str, str], int]:
     """(council, first_email) -> saved agenda/minutes documents for meetings AFTER the first email (chief of staff, 2026-12-23).
 
@@ -176,6 +192,9 @@ def main(argv: list[str] | None = None) -> int:
             if not n_new and q["council"] in upcoming:
                 when, name = upcoming[q["council"]]
                 print(f'{"":<24}next meeting in the db: {when} {name}')
+    for r in retired(rows):
+        print(f'{"address retired":<22} {r["date"]}  {r["name"]}, {r["organization"]} <{r["email"]}>  thread {r["thread_id"]}: '
+              "first email never arrived; find a published new address, then send the one follow-up there")
     n = sum(q["status"] == "due" for q in queue)
     print(f"{n} follow-up(s) due on {a.today} (of {len(queue)} people still owed one; at most 20 per run)")
     return 0

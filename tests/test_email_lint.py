@@ -101,3 +101,27 @@ def test_repo_files_have_no_errors_today():
     files = sorted((el.ROOT / "outreach" / "ready").glob("*.md")) + sorted((el.ROOT / "outreach" / "followups").glob("*.md"))
     errors = [r for r in el.lint(files, date(2027, 1, 4)) if r[0] == "ERROR"]
     assert errors == []
+
+
+def test_same_firm_lists_unsent_colleagues_only(tmp_path):
+    tmp = make_repo(tmp_path)
+    ready = tmp / "outreach" / "ready" / "2027-01-07.md"
+    ready.write_text("# Ready (chief of staff, 2026-12-29)\n\n"
+                     + email(1, "Ann", "ann@law.ca", "- item")
+                     + email(2, "Sam", "sam@firm.ca", "- item"))
+    fu = tmp / "outreach" / "followups" / "x-2027-01-05.md"
+    fu.write_text("# Follow-ups\n\n" + email(1, "Bo", "bo@law.ca", "- item") + email(2, "Cy", "cy@firm.ca", "- item")
+                  + email(3, "Di", "di@gmail.com", "- item") + email(4, "Ed", "ed@gmail.com", "- item"))
+    # Sam is not in log.csv as an initial, so firm.ca has two pending emails (Sam, Cy); gmail.com is ignored
+    firms = el.same_firm([ready, fu], root=tmp)
+    assert set(firms) == {"law.ca", "firm.ca"}
+    assert len(firms["law.ca"]) == 2 and "gmail.com" not in firms
+
+
+def test_same_firm_skips_already_sent_ready_email(tmp_path):
+    tmp = make_repo(tmp_path)
+    ready = tmp / "outreach" / "ready" / "2026-12-21.md"
+    ready.write_text("# Ready (chief of staff, 2026-12-20)\n\n" + email(1, "S", "sent@firm.ca", "- item"))
+    fu = tmp / "outreach" / "followups" / "2027-01-04.md"
+    fu.write_text("# Follow-ups\n\n" + email(1, "S", "sent@firm.ca", "- item"))
+    assert el.same_firm([ready, fu], root=tmp) == {}

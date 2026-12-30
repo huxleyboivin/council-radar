@@ -202,3 +202,7 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
   `python tools/email_lint.py` now checks all of them before sending (links, footer, suppression, and whether a ready email's council has posted anything newer); all pass for Jan 4.
 - **LinkedIn:** January's 3 personalized invitations are picked and fit the 200-character limit (`ops/linkedin_january.md`); Bruce Power's should go before Jan 7.
 
+## Update, Dec 30, 2026
+- **Still paused until Jan 4; nothing came in over Dec 29 and 30** (no replies, trials or payments).
+- **First week of January now has 8 finished named K emails** (added: Cohen Highley's Joe Hoffer for St. Thomas, an untouched council, Jan 6 to 8) on top of the 35 follow-ups, plus Kim Mullin's follow-up at her new Davies Howe address (her first email hit a mailbox retired in a firm merger).
+  `python tools/email_lint.py` now also lists colleagues at one firm so they go out on different days; `python tools/followups_due.py` lists anyone whose first email hit a retired mailbox.

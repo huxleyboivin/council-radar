@@ -101,3 +101,14 @@ def test_next_meetings_picks_the_next_council_or_planning_meeting(tmp_path):
         "City of Hamilton": ("2027-01-12", "Planning Committee"),
         "City of Markham": ("2027-01-20", "Council"),
     }
+
+
+def test_retired_mailboxes_are_listed_until_a_followup_is_logged_under_their_name():
+    first = dict(row("kim@old.ca", "2026-12-22", status="address_retired"), name="Kim M")
+    other = row("x@acme.ca", "2026-12-22")
+    assert [r["email"] for r in fd.retired([first, other])] == ["kim@old.ca"]
+    # her follow-up goes to the new published address, logged under the same name
+    fu = dict(row("kim@new.ca", "2027-01-05", stage="followup"), name="Kim M")
+    assert fd.retired([first, other, fu]) == []
+    # retired people never show up as due (the old address is suppressed)
+    assert fd.due([first], [{"email_or_domain": "kim@old.ca"}], date(2027, 1, 5), date(2027, 1, 4), names=NAMES) == []

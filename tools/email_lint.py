@@ -16,6 +16,10 @@ was written: refresh the items from those first), or ERROR with the reasons. A r
 council has posted nothing since (the usual case over the holidays) stays OK, with a note, because there is nothing
 newer to refresh it with.
 Exits 1 if any email has an ERROR.
+
+Then a SAME FIRM list (chief of staff, 2026-12-30): unsent emails, ready or follow-up, whose addresses share a domain, e.g.
+Davies Howe's Mark Flowers (follow-up) and Kim Mullin (follow-up to her new address), or two MHBC planners. The rule is one
+person per organization per run, so send them on different days. It's a reminder, not an error.
 """
 from __future__ import annotations
 
@@ -181,6 +185,26 @@ def lint(files: list[Path], today: date, root: Path = ROOT) -> list[tuple[str, P
     return results
 
 
+FREEMAIL = {"gmail.com", "outlook.com", "hotmail.com", "yahoo.com", "yahoo.ca", "rogers.com", "bell.net", "icloud.com"}
+
+
+def same_firm(files: list[Path], root: Path = ROOT) -> dict[str, list[str]]:
+    """domain -> headings of unsent emails at that domain, only where 2 or more share it."""
+    initials = load_initials(root)
+    by_domain: dict[str, list[str]] = {}
+    for f in files:
+        is_ready = f.parent.name == "ready"
+        for e in split_emails(f.read_text(encoding="utf-8")):
+            addr = e["email"]
+            if not addr or (is_ready and addr in initials):
+                continue
+            domain = addr.split("@")[-1]
+            if domain in FREEMAIL:
+                continue
+            by_domain.setdefault(domain, []).append(f"{f.parent.name}/{f.name}: {e['heading'][:70]}")
+    return {d: h for d, h in sorted(by_domain.items()) if len(h) > 1}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*", type=Path)
@@ -192,6 +216,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{status:5} {f.parent.name}/{f.name}  {heading[:90]}" + (f"  -- {why}" if why else ""))
     counts = {s: sum(1 for r in res if r[0] == s) for s in ("OK", "SENT", "STALE", "ERROR")}
     print(" ".join(f"{k} {v}" for k, v in counts.items()))
+    firms = same_firm(files)
+    if firms:
+        print("SAME FIRM (one person per organization per run: send these on different days)")
+        for d, heads in firms.items():
+            print(f"  {d}")
+            for h in heads:
+                print(f"    {h}")
     return 1 if counts["ERROR"] else 0
 
 
