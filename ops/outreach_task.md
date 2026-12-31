@@ -132,6 +132,8 @@ nobody in `suppression.csv`. For ready emails it prints SENT (already in log.csv
 *and* its council has posted documents since it was written, so refresh the items from those. An old ready email whose council
 has posted nothing since (most of the holiday-written ones) says "send as written". Never send an email the lint marks ERROR;
 fix the text and re-run. Run it again after `python tools/agenda_watch.py draft` rewrites the day's follow-up file.
+**HOLD** (since 2026-12-31) means the heading says "(address pending ...)": the email is written but its address still waits
+on a check, usually a browser-desk row. Don't send it until the confirmed address is in the heading and the lint says OK.
 
 ## Pipeline depth
 `python tools/outreach_check.py --pipeline` lists every prospect that passes the pre-send checks today

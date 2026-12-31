@@ -206,3 +206,8 @@ existing connections, or upgrade to Premium (a spending decision for Huxley).
 - **Still paused until Jan 4; nothing came in over Dec 29 and 30** (no replies, trials or payments).
 - **First week of January now has 8 finished named K emails** (added: Cohen Highley's Joe Hoffer for St. Thomas, an untouched council, Jan 6 to 8) on top of the 35 follow-ups, plus Kim Mullin's follow-up at her new Davies Howe address (her first email hit a mailbox retired in a firm merger).
   `python tools/email_lint.py` now also lists colleagues at one firm so they go out on different days; `python tools/followups_due.py` lists anyone whose first email hit a retired mailbox.
+
+## Update, Dec 31, 2026
+- **Still paused until Jan 4; nothing came in over Dec 30 and 31** (no replies, trials or payments).
+- **First week of January has 9 written named K emails** (added: Fogler Rubinoff's Joel Farber for Cobourg, an untouched council, Jan 6 to 8), on top of the 35 follow-ups and Kim Mullin's. Farber's is on HOLD until the browser desk reads his Cloudflare-protected address; `python tools/email_lint.py` now shows such emails as HOLD instead of failing.
+- Finding named people with a published individual address is now the slow step: today's searches at Haldimand, Lakeshore and Thunder Bay found only general inboxes or non-planning lawyers.

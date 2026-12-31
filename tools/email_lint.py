@@ -15,6 +15,9 @@ has gone out), STALE (ready file older than 7 days AND its council has saved doc
 was written: refresh the items from those first), or ERROR with the reasons. A ready file older than 7 days whose
 council has posted nothing since (the usual case over the holidays) stays OK, with a note, because there is nothing
 newer to refresh it with.
+HOLD (chief of staff, 2026-12-31): the heading says "(address pending ...)" instead of an address, because the address
+still waits on a check (usually a browser-desk row: Cloudflare-protected bios can't be read from a cloud run). The text
+is still checked; once the address is confirmed, put it in the heading and the email becomes OK. Not an error.
 Exits 1 if any email has an ERROR.
 
 Then a SAME FIRM list (chief of staff, 2026-12-30): unsent emails, ready or follow-up, whose addresses share a domain, e.g.
@@ -41,6 +44,7 @@ URL_RE = re.compile(r"https?://|www\.", re.I)
 DOMAIN_RE = re.compile(r"\b[a-z0-9][a-z0-9-]*\.(?:ca|com|org|net|law|info|io|co|gov|on\.ca)\b", re.I)
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 HEAD_EMAIL_RE = re.compile(r"\(([^()\s]+@[^()\s]+)\)")
+PENDING_RE = re.compile(r"\(address pending\b[^()]*\)", re.I)
 WRITTEN_RE = re.compile(r"\((?:[^()]*?,\s*)?(\d{4}-\d{2}-\d{2})\)")
 
 
@@ -55,7 +59,8 @@ def split_emails(text: str) -> list[dict]:
         body = rest[m.start():] if m else ""
         body = re.split(r"(?m)^Sources?:", body)[0]
         hm = HEAD_EMAIL_RE.search(heading)
-        out.append({"heading": heading.strip(), "email": (hm.group(1).lower() if hm else ""), "body": body})
+        out.append({"heading": heading.strip(), "email": (hm.group(1).lower() if hm else ""), "body": body,
+                    "pending": bool(PENDING_RE.search(heading)) and not hm})
     return out
 
 
@@ -165,10 +170,12 @@ def lint(files: list[Path], today: date, root: Path = ROOT) -> list[tuple[str, P
             errs = problems(e["body"])
             if addr and (addr in sup_emails or addr.split("@")[-1] in sup_domains):
                 errs.append("address is in suppression.csv")
-            if not addr:
+            if not addr and not e.get("pending"):
                 errs.append("no (address) in the heading")
             if errs:
                 results.append(("ERROR", f, e["heading"], "; ".join(errs)))
+            elif not addr:
+                results.append(("HOLD", f, e["heading"], "address not confirmed yet: don't send until it is in the heading"))
             elif is_ready and written and (today - written).days > MAX_AGE_DAYS:
                 age = (today - written).days
                 slugs = heading_slugs(e["heading"], names)
@@ -214,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
     res = lint(files, a.today)
     for status, f, heading, why in res:
         print(f"{status:5} {f.parent.name}/{f.name}  {heading[:90]}" + (f"  -- {why}" if why else ""))
-    counts = {s: sum(1 for r in res if r[0] == s) for s in ("OK", "SENT", "STALE", "ERROR")}
+    counts = {s: sum(1 for r in res if r[0] == s) for s in ("OK", "HOLD", "SENT", "STALE", "ERROR")}
     print(" ".join(f"{k} {v}" for k, v in counts.items()))
     firms = same_firm(files)
     if firms:

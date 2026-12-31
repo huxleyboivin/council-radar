@@ -125,3 +125,15 @@ def test_same_firm_skips_already_sent_ready_email(tmp_path):
     fu = tmp / "outreach" / "followups" / "2027-01-04.md"
     fu.write_text("# Follow-ups\n\n" + email(1, "S", "sent@firm.ca", "- item"))
     assert el.same_firm([ready, fu], root=tmp) == {}
+
+
+def test_address_pending_is_hold_not_error_and_text_is_still_checked(tmp_path):
+    tmp = make_repo(tmp_path)
+    good = email(1, "Wait", "x@y.ca", "- Dec 16: on the agenda.").replace("(x@y.ca)", "(address pending: browser desk 2026-12-31)")
+    bad = email(2, "Link", "x@y.ca", "See https://getcouncilradar.ca").replace("(x@y.ca)", "(address pending)")
+    plain = email(3, "None", "x@y.ca", "item").replace("(x@y.ca)", "")
+    r = run(tmp, "2027-01-08.md", "# Ready (chief of staff, 2026-12-31)\n\n" + good + bad + plain)
+    assert r["Wait"][0] == "HOLD"
+    assert r["Link"][0] == "ERROR" and "URL" in r["Link"][1]
+    none = next(v for k, v in r.items() if k.startswith("None"))
+    assert none[0] == "ERROR" and "no (address)" in none[1]
