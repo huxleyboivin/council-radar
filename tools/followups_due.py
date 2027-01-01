@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "outreach" / "log.csv"
 SUPPRESSION = ROOT / "outreach" / "suppression.csv"
 NOT_SALES_SEGMENTS = {"association", "media", "links"}
-SLUG = re.compile(r"pub-([a-z0-9-]+)\.escribemeetings\.com", re.I)
+SLUG = re.compile(r"//([a-z0-9-]+)\.escribemeetings\.com", re.I)  # pub-<slug>, or a custom host (municipalities.yaml `host:`)
 MEETING_ID = re.compile(r"[?&]Id=([0-9a-f-]{36})", re.I)
 # Set in log.csv notes when an auto-reply says the person is away (chief of staff, 2026-12-23):
 # "follow-up no earlier than 2027-01-05". Each person gets one follow-up ever, so don't spend it on an empty office.
@@ -53,6 +53,29 @@ def council_names() -> dict[str, str]:
     return names
 
 
+def portal_hosts(root: Path = ROOT) -> dict[str, str]:
+    """custom portal subdomain (e.g. burlingtonpublishing) -> slug, from municipalities.yaml `host:` rows."""
+    out: dict[str, str] = {}
+    for f in (root / "municipalities.yaml", root / "data" / "discovered.yaml"):
+        if f.exists():
+            for m in yaml.safe_load(f.read_text()) or []:
+                if isinstance(m, dict) and m.get("slug") and m.get("host"):
+                    out[str(m["host"]).lower().removeprefix("https://").split(".", 1)[0]] = m["slug"].lower()
+    return out
+
+
+def url_slug(url: str, hosts: dict[str, str] | None = None) -> str:
+    """Council slug of an eScribe URL ('' if none): a custom host from portal_hosts(), else pub-<slug>."""
+    m = SLUG.search(url or "")
+    if not m:
+        return ""
+    sub = m.group(1).lower()
+    hosts = portal_hosts() if hosts is None else hosts
+    if sub in hosts:
+        return hosts[sub]
+    return sub[4:] if sub.startswith("pub-") else ""
+
+
 def followup_template(first_template: str) -> str:
     t = (first_template or "").strip().upper()
     return "Follow-up (A and B)" if t in {"A", "B"} else "Follow-up K (K, E, H, J)"
@@ -61,6 +84,7 @@ def followup_template(first_template: str) -> str:
 def due(rows: list[dict], suppression: list[dict], today: date, not_before: date,
         names: dict[str, str] | None = None, first_since: date = date.fromisoformat(FIRST_SINCE)) -> list[dict]:
     names = names if names is not None else council_names()
+    hosts = portal_hosts()
     blocked = {(s.get("email_or_domain") or "").strip().lower() for s in suppression}
     done: set[str] = set()
     for r in rows:
@@ -80,8 +104,8 @@ def due(rows: list[dict], suppression: list[dict], today: date, not_before: date
         held = [date.fromisoformat(d) for d in HOLD.findall(r.get("notes") or "")]
         if held:
             when = max([when, *held])
-        m = SLUG.search(r.get("personalization_source_url") or "")
-        council = names.get(m.group(1).lower(), m.group(1)) if m else ""
+        slug = url_slug(r.get("personalization_source_url") or "", hosts)
+        council = names.get(slug, slug) if slug else ""
         org = re.sub(r"\s*\(.*\)$", "", r["organization"]).strip().lower()
         if when <= today:
             status = "next run (same firm)" if org in orgs_this_run else "due"

@@ -50,8 +50,37 @@ class Meeting:
     html_pages: list[tuple[str, str]] = field(default_factory=list)  # (type, url) e.g. Agenda, PostMinutes
 
 
+# Most portals live at pub-<slug>.escribemeetings.com, but some councils use another host name
+# (burlingtonpublishing., yorkpublishing., pelham-pub., coe-pub. ...). A municipalities.yaml row may give
+# `host:`; the slug stays the key in the database, excerpts and site. Added 2027-01-01 (weekly review):
+# discovery only probed pub-<slug>, so Burlington, York Region and others were never read.
+HOSTS: dict[str, str] = {}
+PORTAL_HOST_RE = re.compile(r"https?://([a-z0-9-]+\.escribemeetings\.com)", re.I)
+
+
+def register_hosts(munis) -> None:
+    """Remember the custom portal host of every municipality row that has one."""
+    for m in munis or []:
+        if isinstance(m, dict) and m.get("slug") and m.get("host"):
+            HOSTS[m["slug"]] = str(m["host"]).strip().lower().removeprefix("https://").strip("/")
+
+
 def base_url(slug: str) -> str:
-    return f"https://pub-{slug}.escribemeetings.com"
+    host = HOSTS.get(slug)
+    return f"https://{host}" if host else f"https://pub-{slug}.escribemeetings.com"
+
+
+def slug_from_url(url: str, hosts: dict[str, str] | None = None) -> str:
+    """The council slug of an eScribe URL: a registered custom host, else pub-<slug>. '' when it is neither."""
+    m = PORTAL_HOST_RE.search(url or "")
+    if not m:
+        return ""
+    host = m.group(1).lower()
+    for slug, h in (HOSTS if hosts is None else hosts).items():
+        if h == host:
+            return slug
+    sub = host.split(".", 1)[0]
+    return sub[4:] if sub.startswith("pub-") else ""
 
 
 class Fetcher:

@@ -28,7 +28,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 NOT_ONTARIO = {"perry"}  # same list as radar/config.py: pub-perry is Perry, Georgia
 FILE = re.compile(r"^(?P<feed>[a-z]+)__(?P<slug>[a-z0-9-]+?)_(?:agenda|postminutes|merged|addendum|postagenda|minutes)", re.I)
-PUB = re.compile(r"pub-([a-z0-9-]+)\.escribemeetings\.com", re.I)
+PUB = re.compile(r"//([a-z0-9-]+)\.escribemeetings\.com", re.I)  # pub-<slug>, or a custom `host:` subdomain
 PREVIEW = re.compile(r"[?&]c=([a-z0-9,-]+)", re.I)
 READY = re.compile(r"^##\s.*·\s*(?P<munis>[^·\n]+)$")
 NOT_SALES = {"association", "media", "links"}
@@ -89,11 +89,18 @@ def touches(root: Path, names: dict[str, str]) -> dict[str, list[str]]:
                     for k, v in names.items()})
     out: dict[str, list[str]] = defaultdict(list)
     log = root / "outreach" / "log.csv"
+    hosts: dict[str, str] = {}
+    for f in (root / "municipalities.yaml", root / "data" / "discovered.yaml"):
+        if f.exists():
+            for m in yaml.safe_load(f.read_text()) or []:
+                if isinstance(m, dict) and m.get("slug") and m.get("host"):
+                    hosts[str(m["host"]).lower().removeprefix("https://").split(".", 1)[0]] = m["slug"].lower()
     if log.exists():
         for r in csv.DictReader(log.open()):
             if r.get("stage") != "initial" or (r.get("segment") or "") in NOT_SALES:
                 continue
-            slugs = {s.lower() for s in PUB.findall(r.get("personalization_source_url") or "")}
+            slugs = {hosts.get(s.lower(), s.lower()[4:] if s.lower().startswith("pub-") else "")
+                     for s in PUB.findall(r.get("personalization_source_url") or "")} - {""}
             for grp in PREVIEW.findall(r.get("notes") or ""):
                 slugs.update(by_page.get(s.lower(), s.lower()) for s in grp.split(",") if s)
             for s in slugs:

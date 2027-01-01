@@ -29,7 +29,9 @@ def load_municipalities() -> list[dict]:
     if extra.exists():
         known = {m["slug"] for m in munis}
         munis += [m for m in (yaml.safe_load(extra.read_text()) or []) if m["slug"] not in known]
-    return [m for m in munis if m["slug"] not in NOT_ONTARIO]
+    munis = [m for m in munis if m["slug"] not in NOT_ONTARIO]
+    escribe.register_hosts(munis)
+    return munis
 
 
 def excerpt_dir() -> Path:
@@ -359,6 +361,7 @@ def cmd_debug(args) -> int:
     """Print a raw calendar item and the links found on one agenda page (for parser repairs)."""
     f = escribe.Fetcher()
     today = date.today()
+    load_municipalities()  # registers custom portal hosts
     base = escribe.base_url(args.slug)
     r = f.post_json(base + "/MeetingsCalendarView.aspx/GetCalendarMeetings",
                     {"calendarStartDate": (today - timedelta(days=21)).isoformat(),

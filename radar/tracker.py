@@ -97,7 +97,9 @@ def _portals() -> dict[str, str]:
     extra = config.DATA_DIR / "discovered.yaml"
     if extra.exists():
         munis += yaml.safe_load(extra.read_text()) or []
-    return {m["name"]: f"https://pub-{m['slug']}.escribemeetings.com" for m in munis
+    from . import escribe
+    escribe.register_hosts(munis)
+    return {m["name"]: escribe.base_url(m["slug"]) for m in munis
             if m.get("platform", "escribe") == "escribe" and m.get("slug")}
 
 

@@ -24,3 +24,45 @@
 - name: Haldimand County
   platform: escribe
   slug: haldimandcounty
+# 2027-01-01 (weekly review): eScribe portals that discovery could not find, because the portal's host is not
+# pub-<name>.escribemeetings.com or the slug isn't one discovery guesses. Found by search, then checked from a
+# GitHub runner with tools/probe.py (robots.txt allows our bot, portal answers 200). `host:` is the portal's real host.
+- name: City of Burlington
+  platform: escribe
+  slug: burlington
+  host: burlingtonpublishing.escribemeetings.com
+- name: Region of York
+  platform: escribe
+  slug: yorkregion
+  host: yorkpublishing.escribemeetings.com
+- name: Town of Pelham
+  platform: escribe
+  slug: pelham
+  host: pelham-pub.escribemeetings.com
+- name: Town of Tecumseh
+  platform: escribe
+  slug: tecumseh
+  host: tecumseh-pub.escribemeetings.com
+- name: County of Essex
+  platform: escribe
+  slug: essexcounty
+  host: coe-pub.escribemeetings.com
+- name: Town of Essex
+  platform: escribe
+  slug: townofessex
+  host: townofessex-pub.escribemeetings.com
+- name: Town of Aurora
+  platform: escribe
+  slug: auroraon
+- name: Town of Whitchurch-Stouffville
+  platform: escribe
+  slug: townofws
+- name: City of Sault Ste. Marie
+  platform: escribe
+  slug: ssm
+- name: Town of Niagara-on-the-Lake
+  platform: escribe
+  slug: notl
+- name: Town of Mississippi Mills
+  platform: escribe
+  slug: mississippimills

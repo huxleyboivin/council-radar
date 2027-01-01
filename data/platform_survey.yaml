@@ -286,9 +286,6 @@
 - name: Township of Tay
   platform: civicweb
   slug: tay
-- name: Town of Tecumseh
-  platform: civicweb
-  slug: tecumseh
 - name: Township of Terrace Bay
   platform: civicweb
   slug: terracebay

@@ -14,4 +14,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
-      - run: python tools/probe.py ${{ github.event.inputs.urls }}
+      # URLs arrive through env, not pasted into the script: a "&" in a URL used to end the command (2027-01-01),
+      # and pasting inputs into run: lets an input run shell code.
+      - name: probe
+        env:
+          URLS: ${{ github.event.inputs.urls }}
+        run: |
+          read -r -a list <<< "$URLS"
+          python tools/probe.py "${list[@]}"
