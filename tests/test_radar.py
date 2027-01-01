@@ -944,3 +944,39 @@ def test_not_ontario_slugs_stay_off_the_housing_page_and_gaps_list(tmp_path):
         (ex / f.name).write_text(f.read_text())
     got = og.activity(tmp_path, date(2026, 12, 1))
     assert "collingwood" in got and "perry" not in got
+
+
+# --- aggregates beta feed (collect-only, 2026-12-31) ---
+
+def test_aggregates_feed_is_collect_only():
+    feeds = prefilter.load_feeds()
+    ag = feeds["aggregates"]
+    assert ag.collect and not ag.enabled          # excerpts saved daily, never built or sent
+    assert {"licence_application", "policy_pause", "provincial_response", "other_relevant"} <= set(ag.categories)
+    # a beta feed must not change what the live editions match
+    assert prefilter.excerpt("Proposed Provincial Aggregate Licensing Changes", feeds["energy"]) == (0, "")
+
+
+def test_aggregates_feed_matches_real_agenda_wording():
+    feed = prefilter.load_feeds()["aggregates"]
+    # wording copied from agendas saved in data/excerpts (Dec 2026)
+    for text in ("8.1.3 ARA Application, Dumond Aggregate Pit 1. Email Notice on ARA Application.pdf",
+                 "rezone the southern portion of the subject property from M1 (General Industrial Zone) to M3 "
+                 "(Mineral Aggregate Resource Zone), for limited aggregate processing",
+                 "THAT Council award the RFP Aggregate Resource Policy Review to Nethery Planning",
+                 "Niagara Escarpment Plan Amendment PS-229-25 Walker Duntroon Quarry",
+                 "Proposed Aggregate Licensing changes Comments December 2026 ERO 026-1112.pdf",
+                 "to redesignate a portion of the subject lands from Extractive Industrial to Agricultural",
+                 "Feedback on Proposed Changes to Aggregate Resources Act and O. Reg 244/97",
+                 "Top Aggregate Producing Municipalities of Ontario (TAPMO) - Executive Committee Election",
+                 "application for a Class A licence for a below-water extraction sand and gravel pit",
+                 "MNR - Notification Letter to Municipalities - Permit Transformation under the ARA.pdf",
+                 "Proposed Provincial Aggregate Licensing Changes and Energy Planning Guideline"):
+        assert prefilter.excerpt(text, feed)[0] >= 1, text
+    for text in ("Tender for Granular A and Granular B supply, 2027 road program",
+                 "Road resurfacing on Quarry Road from Main Street to Side Road 5",
+                 "Site plan for 1250 Quarry Lane, a 12-unit townhouse block",
+                 "Quarry Park washroom replacement",
+                 "the aggregate of all grants shall not exceed $50,000",
+                 "battery energy storage system support resolution"):
+        assert prefilter.excerpt(text, feed) == (0, ""), text

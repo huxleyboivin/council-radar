@@ -126,3 +126,36 @@ datacentres:
     - provincial_response   # comments on the Playbook, ERO 026-0853, Bills 40 and 158; circulated resolutions
     - delegation            # proponent or residents present; early signal
     - other_relevant
+aggregates:
+  title: "Council Radar: Ontario Aggregates, Pits & Quarries"
+  audience: >-
+    Aggregate producers (pit and quarry operators), the planning, hydrogeology and engineering consultants who file
+    their licence applications, the land-use and environmental lawyers who take them to the Ontario Land Tribunal,
+    and the municipal staff and residents' groups on the other side, who need every council move on new or expanded
+    pits and quarries: official plan and zoning amendments for extraction, council positions on Aggregate Resources
+    Act licence applications, interim control and aggregate policy reviews, haul routes and road agreements,
+    rehabilitation, aggregate fee revenue, and municipal comments on Ontario's ARA overhaul (ERO 026-1112).
+  # Collect-only beta from 2026-12-31 (memo ops/expansion/2026-12-31-aggregates.md): excerpts are saved daily, no issue
+  # is built or sent. Launch bar (ops/approvals.md): 2+ weeks of excerpts, a real sample, and the memo's volume check.
+  enabled: false
+  collect: true
+  patterns:
+    - 'Aggregate Resources Act|\bO\. ?Reg\.? ?244/97|Aggregate Resources of Ontario|Pits and Quarries Online|(Permit Transformation|changes?) under the ARA\b'
+    - '(mineral )?aggregate (resources?|extraction|operations?|operators?|licen[cs](es?|ing)|applications?|pits?|quarr(y|ies)|policy|policies|review|master plan|study|producers?|haul(ing)?|fees?|levy)\b'
+    - '\b(gravel|sand( and gravel)?|aggregate|limestone|dolostone|bedrock) pits?\b|\bpits? (and|or|&) quarr(y|ies)\b'
+    - '\bquarr(y|ies)\b(?! ?(road|rd|street|st|drive|dr|avenue|ave|park|lake|lane|ridge|trail|way|crescent|cres|golf|heights)\b)'
+    - 'below[- ]water(table)? extraction|extraction below the (ground ?)?water ?table|\bextractive (industr(y|ial)|zone|resource)'
+    - 'wayside (pit|permit|quarr(y|ies))|\b026-1112\b|Top Aggregate Producing Municipalities|\bTAPMO\b'
+    - 'Ontario Stone,? Sand (and|&) Gravel|\bOSSGA\b|Gravel Watch'
+  ignore:
+    # a scanned agenda's street address ("1250 Quarry Lane") or a park name is never aggregate news
+    - '\b(the )?(former )?quarry (road|rd|street|st|drive|dr|park|lake|lane|ridge|trail|crescent|golf)\b'
+  categories:
+    - licence_application   # a specific new or expanded pit or quarry: ARA licence, OPA/ZBA for extraction, NEC plan amendment
+    - council_position      # council supports, objects to, peer-reviews or joins an OLT hearing on an application
+    - policy_pause          # OP aggregate policy, aggregate resource review, interim control by-law or pause, master plan
+    - operations_roads      # haul routes, road-use agreements, complaints, compliance, rehabilitation, dormant sites
+    - fees_revenue          # ARA fee revenue, TAPMO, aggregate property assessment and taxes
+    - provincial_response   # comments on the ARA changes (ERO 026-1112), permit-by-rule, circulated resolutions
+    - delegation            # proponent or residents present; early signal
+    - other_relevant
